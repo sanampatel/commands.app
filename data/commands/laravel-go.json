@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "laravel-go-install",
+    "name": "Install the Laravel CLI",
+    "description": "Install the standalone Laravel CLI that creates Laravel for Go apps and runs their commands",
+    "category": "Project Setup",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "curl -fsSL https://laravel.com/install.sh | sh",
+        "description": "Install on macOS or Linux (puts laravel in ~/.laravel/bin)"
+      },
+      {
+        "command": "powershell -ExecutionPolicy Bypass -c \"irm https://laravel.com/install.ps1 | iex\"",
+        "description": "Install on Windows from PowerShell"
+      },
+      {
+        "command": "laravel --version",
+        "description": "Confirm the right binary is first on PATH: the output should start with \"Laravel CLI\""
+      },
+      {
+        "command": "which -a laravel",
+        "description": "List every laravel binary on PATH (Herd and the Composer installer also ship one)"
+      }
+    ],
+    "notes": [
+      "Open a new terminal after installing so the PATH change takes effect",
+      "If laravel --version prints a Herd or Composer installer version, move the ~/.laravel/bin PATH line below those entries in ~/.zshrc or ~/.bashrc",
+      "laravel new tells you when a newer CLI is out and offers to update it",
+      "Laravel for Go needs Go 1.27 or later, plus Node.js and Git for the frontend"
+    ],
+    "relatedCommands": [
+      "laravel-go-new",
+      "laravel-go-dev"
+    ]
+  },
+  {
+    "id": "laravel-go-new",
+    "name": "laravel new",
+    "description": "Create a new Laravel for Go application with Inertia, React, TypeScript, Tailwind and Vite Plus",
+    "category": "Project Setup",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--go",
+        "description": "Pick Go without being asked which language to use",
+        "example": "laravel new example-app --go"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel new example-app",
+        "description": "Create an app and choose Go when asked for a language"
+      },
+      {
+        "command": "laravel new example-app --go",
+        "description": "Skip the language question, for scripts and CI"
+      }
+    ],
+    "notes": [
+      "Creates .env, generates APP_KEY, installs frontend dependencies and compiles the app so the first command starts right away",
+      "The Go module is always named app, so your own imports look like app/models whatever the project is called",
+      "New apps default to PostgreSQL (DATABASE_URL=postgres://postgres@127.0.0.1/laravel); run laravel migrate next",
+      "Laravel for Go is in beta (v0.3): releases before 1.0 may include breaking changes"
+    ],
+    "relatedCommands": [
+      "laravel-go-install",
+      "laravel-go-migrate",
+      "laravel-go-dev"
+    ]
+  },
+  {
+    "id": "laravel-go-dev",
+    "name": "laravel dev",
+    "description": "Run the web server, a queue worker and Vite together, rebuilding and restarting on code changes",
+    "category": "Development",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel dev",
+        "description": "Start everything; the app is served at http://127.0.0.1:8000"
+      },
+      {
+        "command": "npm run dev:server",
+        "description": "Run only the server (also dev:queue and dev:vite)"
+      }
+    ],
+    "notes": [
+      "Saving a .go file, go.mod, go.sum or .env rebuilds and restarts the server and queue worker, then refreshes the browser",
+      "Frontend edits in resources/ hot-reload through Vite; templates in resources/views/ reload the page",
+      "Run laravel reverb:start in another terminal if the app broadcasts over WebSockets"
+    ],
+    "relatedCommands": [
+      "laravel-go-serve",
+      "laravel-go-queue-work",
+      "laravel-go-reverb-start"
+    ]
+  },
+  {
+    "id": "laravel-go-serve",
+    "name": "laravel serve",
+    "description": "Serve the application with its own HTTP server",
+    "category": "Development",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--host",
+        "description": "Listen on this address instead of the server configuration's",
+        "example": "laravel serve --host=0.0.0.0"
+      },
+      {
+        "flag": "--port",
+        "description": "Listen on this port instead of the server configuration's (0 picks a free port)",
+        "example": "laravel serve --port=9000"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel serve",
+        "description": "Serve on 127.0.0.1:8000 (the default)"
+      },
+      {
+        "command": "laravel serve --host=0.0.0.0 --port=8080",
+        "description": "Accept connections from other machines, e.g. in a container"
+      },
+      {
+        "command": "./app",
+        "description": "In production, running the compiled binary with no command serves the app"
+      }
+    ],
+    "notes": [
+      "Unlike laravel dev, serve does not rebuild on changes or start a queue worker or Vite",
+      "Build for production with: go build -o app ."
+    ],
+    "relatedCommands": [
+      "laravel-go-dev",
+      "laravel-go-route-list"
+    ]
+  },
+  {
+    "id": "laravel-go-list",
+    "name": "laravel list",
+    "description": "List every console command the application has, built-in and your own",
+    "category": "Utility",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel list",
+        "description": "List all commands"
+      },
+      {
+        "command": "laravel help route:list",
+        "description": "Show one command's arguments and options"
+      },
+      {
+        "command": "laravel route:list --help",
+        "description": "Same as help route:list"
+      },
+      {
+        "command": "go run . list",
+        "description": "Run a command through Go where the laravel CLI isn't installed"
+      }
+    ],
+    "notes": [
+      "The laravel CLI compiles your app first, from any directory inside the project, and only shows compiler output when the build fails",
+      "In production, pass the same arguments to the binary you built, e.g. ./app list",
+      "Every command accepts -q/--quiet, -v/-vv/-vvv for verbosity, and -n/--no-interaction for scripts"
+    ],
+    "relatedCommands": [
+      "laravel-go-route-list"
+    ]
+  },
+  {
+    "id": "laravel-go-route-list",
+    "name": "laravel route:list",
+    "description": "List the registered routes with their methods, URIs, names and handlers",
+    "category": "Development",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--json",
+        "description": "Print the routes as JSON"
+      },
+      {
+        "flag": "--path",
+        "description": "Only include URIs containing this text",
+        "example": "laravel route:list --path=api"
+      },
+      {
+        "flag": "--name",
+        "description": "Only include route names containing this text",
+        "example": "laravel route:list --name=posts"
+      },
+      {
+        "flag": "--handler",
+        "description": "Only include handlers containing this text"
+      },
+      {
+        "flag": "--method",
+        "description": "Only include routes that answer this HTTP method",
+        "example": "laravel route:list --method=POST"
+      },
+      {
+        "flag": "--middleware",
+        "description": "Show each route's middleware under its handler (same as -v)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel route:list",
+        "description": "List every route, with the health check first"
+      },
+      {
+        "command": "laravel route:list --method=POST --path=api",
+        "description": "Filter by method and URI"
+      },
+      {
+        "command": "laravel route:list -vv",
+        "description": "Show full handler and middleware names"
+      },
+      {
+        "command": "laravel route:list --json",
+        "description": "Machine-readable output"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-serve",
+      "laravel-go-list"
+    ]
+  },
+  {
+    "id": "laravel-go-key-generate",
+    "name": "laravel key:generate",
+    "description": "Generate the application encryption key and write it to APP_KEY in .env",
+    "category": "Project Setup",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--show",
+        "description": "Print the key without changing .env"
+      },
+      {
+        "flag": "--force",
+        "description": "Replace an existing key, which makes previously encrypted data unreadable"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel key:generate",
+        "description": "Set APP_KEY when it is empty"
+      },
+      {
+        "command": "./app key:generate --show",
+        "description": "Print a fresh key for a production environment without touching .env"
+      },
+      {
+        "command": "laravel key:generate --force",
+        "description": "Replace the key (cookies, sessions and encrypted values stop decrypting)"
+      }
+    ],
+    "notes": [
+      "laravel new already sets APP_KEY",
+      "To change a key without breaking existing data, follow the key rotation guide in the encryption docs instead of --force"
+    ],
+    "relatedCommands": [
+      "laravel-go-new"
+    ]
+  },
+  {
+    "id": "laravel-go-make-command",
+    "name": "laravel make:command",
+    "description": "Create a console command in the commands package and register it",
+    "category": "Code Generation",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel make:command posts:prune",
+        "description": "Write commands/prune_posts.go and add it to the All list in commands/commands.go"
+      },
+      {
+        "command": "laravel posts:prune --days=90",
+        "description": "Run the new command"
+      }
+    ],
+    "notes": [
+      "A command is a type with Name, Description and Run methods; add a Flags method to declare options",
+      "Commands get a context carrying the app, so config, queries and logging work as in handlers (no session or cookies)"
+    ],
+    "relatedCommands": [
+      "laravel-go-make-job",
+      "laravel-go-list"
+    ]
+  },
+  {
+    "id": "laravel-go-make-job",
+    "name": "laravel make:job",
+    "description": "Create a queued job",
+    "category": "Code Generation",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel make:job ProcessPodcast",
+        "description": "Create a job in the jobs package"
+      },
+      {
+        "command": "laravel make:job store.FulfillOrder",
+        "description": "Create the job in another package"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-work",
+      "laravel-go-make-command"
+    ]
+  },
+  {
+    "id": "laravel-go-make-migration",
+    "name": "laravel make:migration",
+    "description": "Create a timestamped migration in database/migrations",
+    "category": "Database",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--create",
+        "description": "The table the migration creates",
+        "example": "laravel make:migration create_posts_table --create=posts"
+      },
+      {
+        "flag": "--table",
+        "description": "The table the migration changes",
+        "example": "laravel make:migration add_featured_flag --table=posts"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel make:migration create_posts_table",
+        "description": "Scaffold a new posts table"
+      },
+      {
+        "command": "laravel make:migration add_featured_flag --table=posts",
+        "description": "Scaffold a change to an existing table"
+      }
+    ],
+    "notes": [
+      "Each migration is a Go function; make:migration registers it in the All list, and migrations compile into the binary",
+      "Migrations only run forward: there is no down function or rollback command. Undo a change by writing a new migration"
+    ],
+    "relatedCommands": [
+      "laravel-go-migrate",
+      "laravel-go-migrate-status"
+    ]
+  },
+  {
+    "id": "laravel-go-migrate",
+    "name": "laravel migrate",
+    "description": "Run every migration that hasn't run yet, creating the database first if it's missing",
+    "category": "Database",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--force",
+        "description": "Run without asking in production (and create a missing database without asking)"
+      },
+      {
+        "flag": "--database",
+        "description": "Migrate this named connection instead of the default database",
+        "example": "laravel migrate --database=reporting"
+      },
+      {
+        "flag": "--seed",
+        "description": "Run the default seeder after migrating"
+      },
+      {
+        "flag": "--seeder",
+        "description": "Run this seeder after migrating",
+        "example": "laravel migrate --seeder=posts"
+      },
+      {
+        "flag": "--schema-path",
+        "description": "Load this schema dump instead of the connection's"
+      },
+      {
+        "flag": "--schema-only",
+        "description": "Load the schema dump without running any migrations"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel migrate",
+        "description": "Run pending migrations against DATABASE_URL"
+      },
+      {
+        "command": "laravel migrate --database reporting",
+        "description": "Migrate another connection"
+      },
+      {
+        "command": "./app migrate --force",
+        "description": "In a deploy script, run the compiled binary rather than laravel"
+      }
+    ],
+    "notes": [
+      "Each migration and its migrations-table row run in one transaction, so a failure on PostgreSQL or SQLite leaves no partial schema",
+      "Asks for confirmation when APP_ENV is production or unset; without --force a deploy script with no terminal fails instead of migrating",
+      "Holds a database lock while it runs, so concurrent deploys still run each migration once",
+      "There is no migrate:rollback; write a new forward migration instead"
+    ],
+    "relatedCommands": [
+      "laravel-go-migrate-fresh",
+      "laravel-go-migrate-status",
+      "laravel-go-make-migration",
+      "laravel-go-schema-dump",
+      "laravel-go-db-seed"
+    ]
+  },
+  {
+    "id": "laravel-go-migrate-fresh",
+    "name": "laravel migrate:fresh",
+    "description": "Drop every table and view in the database, then run all migrations from the start",
+    "category": "Database",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--force",
+        "description": "Run without asking in production"
+      },
+      {
+        "flag": "--database",
+        "description": "Rebuild this named connection instead of the default database"
+      },
+      {
+        "flag": "--seed",
+        "description": "Run the default seeder afterwards"
+      },
+      {
+        "flag": "--seeder",
+        "description": "Run this seeder afterwards",
+        "example": "laravel migrate:fresh --seeder=posts"
+      },
+      {
+        "flag": "--schema-path",
+        "description": "Load this schema dump instead of the connection's",
+        "example": "laravel migrate:fresh --schema-path=database/schema/archive-schema.sql"
+      },
+      {
+        "flag": "--schema-only",
+        "description": "Load the schema dump without running pending migrations"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel migrate:fresh",
+        "description": "Rebuild the local database"
+      },
+      {
+        "command": "laravel migrate:fresh --seed",
+        "description": "Rebuild and seed it"
+      }
+    ],
+    "notes": [
+      "Drops tables no migration created too, so never point it at a database another app shares",
+      "On PostgreSQL it also drops views, functions, types, sequences and domains on the search path, but leaves extensions such as PostGIS intact"
+    ],
+    "relatedCommands": [
+      "laravel-go-migrate",
+      "laravel-go-db-seed"
+    ]
+  },
+  {
+    "id": "laravel-go-migrate-status",
+    "name": "laravel migrate:status",
+    "description": "List migrations, whether each has run, and its batch",
+    "category": "Database",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--database",
+        "description": "Read this named connection instead of the default database"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel migrate:status",
+        "description": "Show ran and pending migrations"
+      }
+    ],
+    "notes": [
+      "\"pending, out of order\" marks a pending migration older than one that already ran, e.g. merged from another branch; migrate still runs it",
+      "\"ran, not registered\" marks a migration the database ran that the All list no longer contains",
+      "Migrations squashed into a schema dump are summarised on one line"
+    ],
+    "relatedCommands": [
+      "laravel-go-migrate",
+      "laravel-go-schema-dump"
+    ]
+  },
+  {
+    "id": "laravel-go-schema-dump",
+    "name": "laravel schema:dump",
+    "description": "Dump the database schema to a SQL file, optionally squashing the migrations it contains",
+    "category": "Database",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--database",
+        "description": "Dump this named connection instead of the default database"
+      },
+      {
+        "flag": "--path",
+        "description": "Write the dump here instead of database/schema/<connection>-schema.sql"
+      },
+      {
+        "flag": "--prune",
+        "description": "Delete every migration file after dumping"
+      },
+      {
+        "flag": "--without-migration-data",
+        "description": "Leave out the rows of the migrations table"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel schema:dump",
+        "description": "Write database/schema/<connection>-schema.sql"
+      },
+      {
+        "command": "laravel schema:dump --prune",
+        "description": "Squash: dump the schema and delete the migrations it holds"
+      },
+      {
+        "command": "laravel schema:dump --database=testing --prune",
+        "description": "Dump the test connection used by RefreshDatabase"
+      }
+    ],
+    "notes": [
+      "On an empty migrations table, migrate loads the schema file first and then runs migrations added since the dump",
+      "Rebuild the binary after dumping, as you would after adding a migration"
+    ],
+    "relatedCommands": [
+      "laravel-go-migrate",
+      "laravel-go-migrate-status"
+    ]
+  },
+  {
+    "id": "laravel-go-db-seed",
+    "name": "laravel db:seed",
+    "description": "Seed the database with every seeder, or one seeder by name",
+    "category": "Database",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--database",
+        "description": "Seed this named connection instead of the default database",
+        "example": "laravel db:seed --database=reporting"
+      },
+      {
+        "flag": "--force",
+        "description": "Run without asking in production"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel db:seed",
+        "description": "Run every seeder"
+      },
+      {
+        "command": "laravel db:seed posts",
+        "description": "Run one seeder"
+      },
+      {
+        "command": "./app db:seed roles --force",
+        "description": "Seed reference data in production"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-migrate",
+      "laravel-go-migrate-fresh"
+    ]
+  },
+  {
+    "id": "laravel-go-cache-clear",
+    "name": "laravel cache:clear",
+    "description": "Clear the application cache",
+    "category": "Cache",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel cache:clear",
+        "description": "Clear the CACHE_STORE store"
+      },
+      {
+        "command": "laravel cache:clear database",
+        "description": "Clear a named store"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-cache-prune"
+    ]
+  },
+  {
+    "id": "laravel-go-cache-prune",
+    "name": "laravel cache:prune",
+    "description": "Delete expired cache entries from stores that don't expire them on their own",
+    "category": "Cache",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel cache:prune",
+        "description": "Prune the CACHE_STORE store"
+      },
+      {
+        "command": "laravel cache:prune database",
+        "description": "Prune a named store"
+      }
+    ],
+    "notes": [
+      "Useful for the database and file stores; schedule it to keep the cache table small"
+    ],
+    "relatedCommands": [
+      "laravel-go-cache-clear",
+      "laravel-go-schedule-list"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-work",
+    "name": "laravel queue:work",
+    "description": "Process jobs on the queue until stopped",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--queue",
+        "description": "The queues to work, in priority order",
+        "example": "laravel queue:work --queue=high,default"
+      },
+      {
+        "flag": "--concurrency",
+        "description": "How many jobs to run at the same time (default 1)",
+        "example": "laravel queue:work --concurrency=8"
+      },
+      {
+        "flag": "--sleep",
+        "description": "Seconds to wait before checking again when no job is available (default 3)"
+      },
+      {
+        "flag": "--max-jobs",
+        "description": "Stop after taking this many jobs, once they finish"
+      },
+      {
+        "flag": "--max-time",
+        "description": "Stop after this many seconds, once running jobs finish"
+      },
+      {
+        "flag": "--stop-when-empty",
+        "description": "Stop once the queues are empty"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel queue:work",
+        "description": "Work the default connection"
+      },
+      {
+        "command": "laravel queue:work redis --queue=high,default",
+        "description": "Work a named connection, high-priority queue first"
+      },
+      {
+        "command": "laravel queue:work --concurrency=8",
+        "description": "Run up to eight jobs at once in one worker"
+      },
+      {
+        "command": "./app queue:work",
+        "description": "Run a worker from the compiled binary in production"
+      }
+    ],
+    "notes": [
+      "laravel dev already runs a worker in development",
+      "Workers keep running old code until restarted; run queue:restart after each deploy"
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-restart",
+      "laravel-go-queue-failed",
+      "laravel-go-queue-pause",
+      "laravel-go-queue-clear"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-restart",
+    "name": "laravel queue:restart",
+    "description": "Tell every queue worker to exit after its current jobs, so a supervisor restarts it on the new code",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel queue:restart",
+        "description": "Restart workers after a deploy"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-work"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-pause",
+    "name": "laravel queue:pause",
+    "description": "Stop workers taking new jobs from a queue, without stopping the workers",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--all",
+        "description": "Pause every queue on every connection"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel queue:pause database:emails",
+        "description": "Pause the emails queue on the database connection"
+      },
+      {
+        "command": "laravel queue:pause emails",
+        "description": "Pause a queue on the default connection"
+      },
+      {
+        "command": "laravel queue:pause --all",
+        "description": "Pause everything"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-continue",
+      "laravel-go-queue-work"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-continue",
+    "name": "laravel queue:continue",
+    "description": "Resume a paused queue",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--all",
+        "description": "Continue every queue that queue:pause --all paused"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel queue:continue database:emails",
+        "description": "Resume one queue"
+      },
+      {
+        "command": "laravel queue:continue --all",
+        "description": "Resume everything paused with --all"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-pause"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-clear",
+    "name": "laravel queue:clear",
+    "description": "Delete all jobs waiting on a queue",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--queue",
+        "description": "The queue to clear instead of the connection's default queue"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel queue:clear",
+        "description": "Clear the default queue"
+      },
+      {
+        "command": "laravel queue:clear database --queue=emails",
+        "description": "Clear one queue on a named connection"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-work",
+      "laravel-go-queue-flush"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-failed",
+    "name": "laravel queue:failed",
+    "description": "List failed queue jobs",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel queue:failed",
+        "description": "Show failed jobs with their IDs"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-retry",
+      "laravel-go-queue-forget",
+      "laravel-go-queue-flush"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-retry",
+    "name": "laravel queue:retry",
+    "description": "Push failed jobs back onto their queues",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel queue:retry 01a1cd68-56b9-7d71-b378-e1ee2d238aa1",
+        "description": "Retry one failed job by ID"
+      },
+      {
+        "command": "laravel queue:retry all",
+        "description": "Retry every failed job"
+      }
+    ],
+    "notes": [
+      "Also accepts a Laravel Cloud URL for failed jobs that Cloud kept"
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-failed",
+      "laravel-go-queue-retry-batch"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-forget",
+    "name": "laravel queue:forget",
+    "description": "Delete one failed queue job",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel queue:forget 01a1cd68-56b9-7d71-b378-e1ee2d238aa1",
+        "description": "Remove a failed job by ID"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-failed",
+      "laravel-go-queue-flush"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-flush",
+    "name": "laravel queue:flush",
+    "description": "Delete failed queue jobs",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--hours",
+        "description": "Only delete jobs that failed more than this many hours ago"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel queue:flush",
+        "description": "Delete every failed job"
+      },
+      {
+        "command": "laravel queue:flush --hours=48",
+        "description": "Keep the last two days of failures"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-failed",
+      "laravel-go-queue-forget"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-retry-batch",
+    "name": "laravel queue:retry-batch",
+    "description": "Retry the failed jobs of one or more batches",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel queue:retry-batch 01a1cd68-56b9-78a0-97cb-35ffb6a41b05",
+        "description": "Retry a batch's failed jobs"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-retry",
+      "laravel-go-queue-prune-batches"
+    ]
+  },
+  {
+    "id": "laravel-go-queue-prune-batches",
+    "name": "laravel queue:prune-batches",
+    "description": "Delete old job batch records",
+    "category": "Queue",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--hours",
+        "description": "Delete batches that finished more than this many hours ago (default 24)"
+      },
+      {
+        "flag": "--unfinished",
+        "description": "Also delete unfinished batches created more than this many hours ago"
+      },
+      {
+        "flag": "--cancelled",
+        "description": "Also delete cancelled batches created more than this many hours ago"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel queue:prune-batches",
+        "description": "Delete batches finished over a day ago"
+      },
+      {
+        "command": "laravel queue:prune-batches --hours=48 --unfinished=72",
+        "description": "Keep two days, and clear stuck batches after three"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-queue-retry-batch"
+    ]
+  },
+  {
+    "id": "laravel-go-schedule-run",
+    "name": "laravel schedule:run",
+    "description": "Run the scheduled tasks that are due now",
+    "category": "Scheduling",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "* * * * * cd /srv/app && ./app schedule:run",
+        "description": "Cron entry that runs the scheduler every minute"
+      }
+    ],
+    "notes": [
+      "Locally, use schedule:work instead of cron"
+    ],
+    "relatedCommands": [
+      "laravel-go-schedule-work",
+      "laravel-go-schedule-list",
+      "laravel-go-schedule-interrupt"
+    ]
+  },
+  {
+    "id": "laravel-go-schedule-work",
+    "name": "laravel schedule:work",
+    "description": "Run the scheduler every minute in the foreground",
+    "category": "Scheduling",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel schedule:work",
+        "description": "Run scheduled tasks locally without cron"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-schedule-run",
+      "laravel-go-schedule-list"
+    ]
+  },
+  {
+    "id": "laravel-go-schedule-list",
+    "name": "laravel schedule:list",
+    "description": "List scheduled tasks and when each runs next",
+    "category": "Scheduling",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--json",
+        "description": "Print the tasks as JSON"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel schedule:list",
+        "description": "Show the schedule"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-schedule-run",
+      "laravel-go-schedule-work"
+    ]
+  },
+  {
+    "id": "laravel-go-schedule-clear-cache",
+    "name": "laravel schedule:clear-cache",
+    "description": "Clear scheduled task overlap locks",
+    "category": "Scheduling",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel schedule:clear-cache",
+        "description": "Release locks left by a task that crashed"
+      }
+    ],
+    "notes": [
+      "Use when a task that prevents overlapping never runs again because a crashed run kept its lock"
+    ],
+    "relatedCommands": [
+      "laravel-go-schedule-list"
+    ]
+  },
+  {
+    "id": "laravel-go-schedule-interrupt",
+    "name": "laravel schedule:interrupt",
+    "description": "Interrupt the current scheduler run, e.g. during a deploy",
+    "category": "Scheduling",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "./app schedule:interrupt",
+        "description": "Stop the running schedule:run/schedule:work cycle"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-schedule-run",
+      "laravel-go-schedule-work"
+    ]
+  },
+  {
+    "id": "laravel-go-search-index",
+    "name": "laravel search:index",
+    "description": "Create each searchable model's index and update its settings",
+    "category": "Search",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel search:index",
+        "description": "Sync every searchable model's index"
+      },
+      {
+        "command": "laravel search:index Post",
+        "description": "Sync one model's index"
+      }
+    ],
+    "notes": [
+      "Models can be named Post or models.Post"
+    ],
+    "relatedCommands": [
+      "laravel-go-search-import",
+      "laravel-go-search-flush",
+      "laravel-go-search-delete-index"
+    ]
+  },
+  {
+    "id": "laravel-go-search-import",
+    "name": "laravel search:import",
+    "description": "Import a searchable model's records into its search index",
+    "category": "Search",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--fresh",
+        "description": "Remove every document from the index before importing"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel search:import Post",
+        "description": "Index every post"
+      },
+      {
+        "command": "laravel search:import Post --fresh",
+        "description": "Rebuild the index from scratch"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-search-index",
+      "laravel-go-search-flush"
+    ]
+  },
+  {
+    "id": "laravel-go-search-flush",
+    "name": "laravel search:flush",
+    "description": "Remove all of a model's documents from its search index",
+    "category": "Search",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel search:flush Post",
+        "description": "Empty the posts index"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-search-import",
+      "laravel-go-search-delete-index"
+    ]
+  },
+  {
+    "id": "laravel-go-search-delete-index",
+    "name": "laravel search:delete-index",
+    "description": "Delete a search index",
+    "category": "Search",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel search:delete-index Post",
+        "description": "Delete a model's index"
+      },
+      {
+        "command": "laravel search:delete-index old_posts",
+        "description": "Delete an index by name (SEARCH_PREFIX is added in front)"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-search-index",
+      "laravel-go-search-flush"
+    ]
+  },
+  {
+    "id": "laravel-go-workflow-list",
+    "name": "laravel workflow:list",
+    "description": "List durable workflow runs, newest first",
+    "category": "Workflows",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--status",
+        "description": "Only runs with this status: pending, running, waiting, completed, failed or cancelled",
+        "example": "laravel workflow:list --status=failed"
+      },
+      {
+        "flag": "--name",
+        "description": "Only runs of the workflow with this registered name"
+      },
+      {
+        "flag": "--attribute",
+        "description": "Only runs with this attribute, as name=value; repeat to require several",
+        "example": "laravel workflow:list --attribute tenant=acme"
+      },
+      {
+        "flag": "--limit",
+        "description": "Select at most this many runs (default 50)"
+      },
+      {
+        "flag": "--json",
+        "description": "Print the runs as JSON"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel workflow:list",
+        "description": "Show recent runs"
+      },
+      {
+        "command": "laravel workflow:list --status=failed --limit=20",
+        "description": "Recent failures"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-workflow-show",
+      "laravel-go-workflow-retry",
+      "laravel-go-workflow-cancel"
+    ]
+  },
+  {
+    "id": "laravel-go-workflow-show",
+    "name": "laravel workflow:show",
+    "description": "Show a workflow run with its steps",
+    "category": "Workflows",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--json",
+        "description": "Print the run as JSON"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel workflow:show 01a1cd68-56b9-7d71-b378-e1ee2d238aa1",
+        "description": "Inspect one run step by step"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-workflow-list"
+    ]
+  },
+  {
+    "id": "laravel-go-workflow-retry",
+    "name": "laravel workflow:retry",
+    "description": "Continue failed workflow runs from the step that failed; earlier steps keep their results",
+    "category": "Workflows",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel workflow:retry 01a1cd68-56b9-7d71-b378-e1ee2d238aa1",
+        "description": "Retry a failed run"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-workflow-list",
+      "laravel-go-workflow-show"
+    ]
+  },
+  {
+    "id": "laravel-go-workflow-cancel",
+    "name": "laravel workflow:cancel",
+    "description": "Cancel workflow runs by ID, or every unfinished run a filter selects",
+    "category": "Workflows",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--reason",
+        "description": "Why the runs are cancelled, shown by workflow:show"
+      },
+      {
+        "flag": "--force",
+        "description": "Cancel the runs a filter selects without asking"
+      },
+      {
+        "flag": "--status / --name / --attribute / --limit",
+        "description": "Select runs the same way as workflow:list"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel workflow:cancel 01a1cd68-56b9-7d71-b378-e1ee2d238aa1",
+        "description": "Cancel one run"
+      },
+      {
+        "command": "laravel workflow:cancel --attribute tenant=acme --reason \"the tenant closed their account\"",
+        "description": "Cancel every unfinished run for a tenant"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-workflow-list"
+    ]
+  },
+  {
+    "id": "laravel-go-workflow-recover",
+    "name": "laravel workflow:recover",
+    "description": "Queue workflow runs whose sleep, timeout, retry or resume is due but have no wake-up queued",
+    "category": "Workflows",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel workflow:recover",
+        "description": "Re-queue runs that missed their wake-up, e.g. after an outage"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-workflow-list",
+      "laravel-go-workflow-prune"
+    ]
+  },
+  {
+    "id": "laravel-go-workflow-prune",
+    "name": "laravel workflow:prune",
+    "description": "Delete finished workflow runs with their steps and resume values",
+    "category": "Workflows",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--hours",
+        "description": "Delete runs that finished more than this many hours ago (default 24)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel workflow:prune --hours=168",
+        "description": "Keep a week of finished runs"
+      }
+    ],
+    "relatedCommands": [
+      "laravel-go-workflow-list",
+      "laravel-go-workflow-recover"
+    ]
+  },
+  {
+    "id": "laravel-go-reverb-start",
+    "name": "laravel reverb:start",
+    "description": "Start a local Reverb WebSocket server for broadcasting",
+    "category": "Broadcasting",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--host",
+        "description": "Listen on this address instead of the Reverb configuration's"
+      },
+      {
+        "flag": "--port",
+        "description": "Listen on this port instead of the Reverb configuration's"
+      },
+      {
+        "flag": "--path",
+        "description": "Prefix every route with this path",
+        "example": "laravel reverb:start --path=/reverb"
+      },
+      {
+        "flag": "--debug",
+        "description": "Show each connection, subscription and message"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel reverb:start",
+        "description": "Run Reverb next to laravel dev"
+      },
+      {
+        "command": "laravel reverb:start --host=127.0.0.1 --port=9000",
+        "description": "Listen on a custom address"
+      },
+      {
+        "command": "laravel reverb:start --debug",
+        "description": "Log WebSocket traffic"
+      }
+    ],
+    "notes": [
+      "Pair it with laravel-echo and @laravel/echo-react on the frontend"
+    ],
+    "relatedCommands": [
+      "laravel-go-dev"
+    ]
+  },
+  {
+    "id": "laravel-go-feature-purge",
+    "name": "laravel feature:purge",
+    "description": "Delete stored feature flag values so they are resolved again",
+    "category": "Feature Flags",
+    "technologyId": "laravel-go",
+    "flags": [
+      {
+        "flag": "--except",
+        "description": "Keep this feature; repeat to keep several",
+        "example": "laravel feature:purge --except=new_api"
+      },
+      {
+        "flag": "--except-defined",
+        "description": "Keep every feature the application still defines"
+      }
+    ],
+    "examples": [
+      {
+        "command": "laravel feature:purge new_api purchase-button",
+        "description": "Purge specific features"
+      },
+      {
+        "command": "laravel feature:purge",
+        "description": "Purge every stored feature"
+      },
+      {
+        "command": "laravel feature:purge --except-defined",
+        "description": "Clean up values for features removed from the code"
+      }
+    ]
+  },
+  {
+    "id": "laravel-go-vendor-publish",
+    "name": "laravel vendor:publish",
+    "description": "Copy Laravel or package views into resources/views/vendor so you can customise them",
+    "category": "Utility",
+    "technologyId": "laravel-go",
+    "examples": [
+      {
+        "command": "laravel vendor:publish mail button",
+        "description": "Publish only the mail button view"
+      },
+      {
+        "command": "laravel vendor:publish pagination",
+        "description": "Publish every pagination view"
+      },
+      {
+        "command": "laravel vendor:publish auth reset-password",
+        "description": "Publish the password reset view"
+      }
+    ],
+    "notes": [
+      "The first argument is the views' namespace; omit the view names to copy every view in it"
+    ]
+  }
+]

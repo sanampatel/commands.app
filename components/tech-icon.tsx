@@ -21,6 +21,8 @@ const iconMap: Record<string, IconName> = {
   homebrew: "homebrew",
   kubernetes: "kubernetes",
   laravel: "laravel",
+  "laravel-go": "laravel",
+  "laravel-rust": "laravel",
   linux: "linux",
   mongodb: "mongodb",
   nextjs: "nextjs2",

@@ -8,7 +8,7 @@ A modern, comprehensive command-line reference for developers. Search, explore, 
 
 ## ✨ Features
 
-- 📚 **850+ Commands** across 28 technologies, with flags, real-world examples and gotchas
+- 📚 **1,150+ Commands** across 30 technologies, with flags, real-world examples and gotchas
 - 🔎 **Global Command Palette** - press `⌘K` / `Ctrl+K` (or `/`) anywhere to search every command
 - 🔍 **Fuzzy Search** per technology, with category filters and shareable `?q=` / `?category=` URLs
 - ⚖️ **Command Comparison** - compare up to 3 commands side by side, with shareable links

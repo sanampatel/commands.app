@@ -808,6 +808,81 @@
     ]
   },
   {
+    "id": "govulncheck",
+    "name": "govulncheck",
+    "description": "Report known vulnerabilities that your code actually reaches, using the Go vulnerability database",
+    "category": "Code Quality",
+    "technologyId": "go",
+    "flags": [
+      {
+        "flag": "-mode",
+        "description": "source (default), binary to scan a compiled binary, or extract",
+        "example": "govulncheck -mode=binary ./bin/server"
+      },
+      {
+        "flag": "-scan",
+        "description": "Precision: symbol (default, only reachable calls), package or module"
+      },
+      {
+        "flag": "-show",
+        "description": "Extra detail: traces, color, version, verbose",
+        "example": "govulncheck -show traces ./..."
+      },
+      {
+        "flag": "-format",
+        "description": "Output format: text (default), json, sarif or openvex"
+      },
+      {
+        "flag": "-test",
+        "description": "Also analyse test files (source mode only)"
+      },
+      {
+        "flag": "-tags",
+        "description": "Comma-separated build tags"
+      },
+      {
+        "flag": "-C",
+        "description": "Change to this directory before running"
+      },
+      {
+        "flag": "-db",
+        "description": "Vulnerability database URL (default https://vuln.go.dev)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "go install golang.org/x/vuln/cmd/govulncheck@latest",
+        "description": "Install it (it ships separately from the go command)"
+      },
+      {
+        "command": "govulncheck ./...",
+        "description": "Scan the module's packages"
+      },
+      {
+        "command": "govulncheck -mode=binary ./bin/server",
+        "description": "Scan a built binary, e.g. one already deployed"
+      },
+      {
+        "command": "govulncheck -format sarif ./... > govulncheck.sarif",
+        "description": "SARIF output for GitHub code scanning"
+      },
+      {
+        "command": "go get -tool golang.org/x/vuln/cmd/govulncheck && go tool govulncheck ./...",
+        "description": "Pin it as a module tool (Go 1.24+)"
+      }
+    ],
+    "notes": [
+      "Official Go team tool from golang.org/x/vuln",
+      "Text mode exits with status 3 when it finds vulnerabilities, which fails CI; json, sarif and openvex exit 0",
+      "Symbol-level scanning only reports a vulnerability when your code calls the affected function, so there is far less noise than module-level scanners"
+    ],
+    "relatedCommands": [
+      "go-vet",
+      "go-tool",
+      "go-get"
+    ]
+  },
+  {
     "id": "go-work",
     "name": "go work",
     "description": "Manage multi-module workspaces with a go.work file",
@@ -1231,6 +1306,62 @@
     ],
     "relatedCommands": [
       "go-build"
+    ]
+  },
+  {
+    "id": "go-help",
+    "name": "go help",
+    "description": "Show built-in help for a go command or a topic such as modules, testflag or environment",
+    "category": "Environment & Tooling",
+    "technologyId": "go",
+    "examples": [
+      {
+        "command": "go help build",
+        "description": "Full help for a command"
+      },
+      {
+        "command": "go help testflag",
+        "description": "Every flag go test and the test binary accept"
+      },
+      {
+        "command": "go help modules",
+        "description": "How modules, versions and go.mod work"
+      },
+      {
+        "command": "go help environment",
+        "description": "Every GO* environment variable"
+      },
+      {
+        "command": "go help importpath",
+        "description": "Import path and vanity import rules"
+      }
+    ],
+    "notes": [
+      "Topics are listed at the end of plain go help; they cover things that aren't commands, such as buildmode, gopath-get and packages"
+    ],
+    "relatedCommands": [
+      "go-doc",
+      "go-env"
+    ]
+  },
+  {
+    "id": "go-bug",
+    "name": "go bug",
+    "description": "Open a new Go issue in the browser, pre-filled with your Go version, OS and environment",
+    "category": "Environment & Tooling",
+    "technologyId": "go",
+    "examples": [
+      {
+        "command": "go bug",
+        "description": "Start a bug report for the Go project with system details filled in"
+      }
+    ],
+    "notes": [
+      "Check go version and the issue tracker first; it files against golang/go, not your own project"
+    ],
+    "relatedCommands": [
+      "go-version",
+      "go-env"
     ]
   }
 ]

@@ -32,6 +32,22 @@
     "group": "Frameworks"
   },
   {
+    "id": "laravel-go",
+    "name": "Laravel for Go",
+    "description": "Laravel for Go (v0.3 beta) CLI and console commands",
+    "icon": "⚡",
+    "color": "#FF2D20",
+    "group": "Frameworks"
+  },
+  {
+    "id": "laravel-rust",
+    "name": "Laravel for Rust",
+    "description": "Laravel for Rust (v0.3 beta) CLI and console commands",
+    "icon": "⚡",
+    "color": "#FF2D20",
+    "group": "Frameworks"
+  },
+  {
     "id": "nextjs",
     "name": "Next.js",
     "description": "Next.js CLI commands for React application development",

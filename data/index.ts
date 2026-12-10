@@ -13,6 +13,8 @@ import go from "./commands/go.json";
 import homebrew from "./commands/homebrew.json";
 import kubernetes from "./commands/kubernetes.json";
 import laravel from "./commands/laravel.json";
+import laravelGo from "./commands/laravel-go.json";
+import laravelRust from "./commands/laravel-rust.json";
 import linux from "./commands/linux.json";
 import mongodb from "./commands/mongodb.json";
 import mysql from "./commands/mysql.json";
@@ -49,6 +51,8 @@ const commandFiles: Record<string, unknown[]> = {
   homebrew,
   kubernetes,
   laravel,
+  "laravel-go": laravelGo,
+  "laravel-rust": laravelRust,
   linux,
   mongodb,
   mysql,

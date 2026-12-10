@@ -218,6 +218,54 @@
     ]
   },
   {
+    "id": "rust-cargo-rustc",
+    "name": "cargo rustc",
+    "description": "Build one target of the current package, passing extra flags straight to the compiler",
+    "category": "Build & Run",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--print",
+        "description": "Print compiler information instead of compiling",
+        "example": "cargo rustc --print cfg"
+      },
+      {
+        "flag": "--crate-type",
+        "description": "Override the crate types to emit",
+        "example": "cargo rustc --lib --crate-type cdylib"
+      },
+      {
+        "flag": "--lib / --bin / --example / --test / --bench",
+        "description": "Pick the single target to build"
+      },
+      {
+        "flag": "--release",
+        "description": "Build with the release profile"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo rustc --release -- -C target-cpu=native",
+        "description": "Build tuned for this machine's CPU"
+      },
+      {
+        "command": "cargo rustc --lib --release -- --emit=asm",
+        "description": "Emit assembly for inspection"
+      },
+      {
+        "command": "cargo rustc --print cfg",
+        "description": "Show the cfg values the compiler sets for the target"
+      }
+    ],
+    "notes": [
+      "Flags after -- only apply to the selected target, not to dependencies; use RUSTFLAGS to affect the whole build"
+    ],
+    "relatedCommands": [
+      "cargo-build",
+      "rust-rustc-explain"
+    ]
+  },
+  {
     "id": "cargo-test",
     "name": "cargo test",
     "description": "Compile and run unit, integration, and doc tests",
@@ -246,7 +294,7 @@
         "description": "Run tests with optimizations"
       },
       {
-        "flag": "-- --nocapture",
+        "flag": "-- --no-capture",
         "description": "Show println! output from passing tests"
       },
       {
@@ -268,7 +316,7 @@
         "description": "Run tests whose name contains parse_"
       },
       {
-        "command": "cargo test -- --nocapture",
+        "command": "cargo test -- --no-capture",
         "description": "Run tests and show stdout"
       },
       {
@@ -277,7 +325,8 @@
       }
     ],
     "notes": [
-      "Arguments before -- go to cargo; arguments after -- go to the test binary"
+      "Arguments before -- go to cargo; arguments after -- go to the test binary",
+      "The test harness spells it --no-capture now; the old --nocapture still works as a hidden alias. Run cargo test -- --help to see every test binary option"
     ],
     "relatedCommands": [
       "cargo-bench",
@@ -591,6 +640,132 @@
     ]
   },
   {
+    "id": "rust-cargo-fetch",
+    "name": "cargo fetch",
+    "description": "Download every dependency so later builds can run offline",
+    "category": "Dependencies",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--target",
+        "description": "Only fetch dependencies needed for this target triple",
+        "example": "cargo fetch --target x86_64-unknown-linux-gnu"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo fetch",
+        "description": "Download everything Cargo.lock lists"
+      },
+      {
+        "command": "cargo fetch --locked && cargo build --offline",
+        "description": "Pre-fetch in one Docker layer, build without network in the next"
+      }
+    ],
+    "notes": [
+      "Creates Cargo.lock if missing; use --locked in CI so the lockfile can't change"
+    ],
+    "relatedCommands": [
+      "cargo-build",
+      "rust-cargo-vendor",
+      "rust-cargo-generate-lockfile"
+    ]
+  },
+  {
+    "id": "rust-cargo-generate-lockfile",
+    "name": "cargo generate-lockfile",
+    "description": "Resolve all dependencies from scratch and write a fresh Cargo.lock",
+    "category": "Dependencies",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--ignore-rust-version",
+        "description": "Ignore rust-version when picking dependency versions"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo generate-lockfile",
+        "description": "Create Cargo.lock, or re-resolve every dependency to its newest compatible version"
+      }
+    ],
+    "notes": [
+      "Equivalent to cargo update with no arguments; use cargo update -p <crate> to bump just one dependency"
+    ],
+    "relatedCommands": [
+      "cargo-update",
+      "rust-cargo-fetch"
+    ]
+  },
+  {
+    "id": "rust-cargo-metadata",
+    "name": "cargo metadata",
+    "description": "Print the workspace's packages, targets and resolved dependency graph as JSON",
+    "category": "Dependencies",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--format-version",
+        "description": "Output format version; pass 1 to avoid a warning and stay stable",
+        "example": "cargo metadata --format-version 1"
+      },
+      {
+        "flag": "--no-deps",
+        "description": "Only describe workspace members, without fetching or resolving dependencies"
+      },
+      {
+        "flag": "--filter-platform",
+        "description": "Only include dependencies that apply to this target triple"
+      },
+      {
+        "flag": "--all-features / -F",
+        "description": "Choose the features to resolve with"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo metadata --format-version 1 --no-deps | jq -r '.packages[].name'",
+        "description": "List workspace package names"
+      },
+      {
+        "command": "cargo metadata --format-version 1 | jq -r .target_directory",
+        "description": "Find the target directory for scripts"
+      }
+    ],
+    "notes": [
+      "The stable interface for tools and scripts; avoid parsing Cargo.toml yourself"
+    ],
+    "relatedCommands": [
+      "cargo-tree",
+      "rust-cargo-locate-project",
+      "rust-cargo-pkgid"
+    ]
+  },
+  {
+    "id": "rust-cargo-pkgid",
+    "name": "cargo pkgid",
+    "description": "Print the fully qualified package ID spec of a package in the workspace or dependency graph",
+    "category": "Dependencies",
+    "technologyId": "rust",
+    "examples": [
+      {
+        "command": "cargo pkgid",
+        "description": "ID of the current package, e.g. path+file:///src/app#0.1.0"
+      },
+      {
+        "command": "cargo pkgid serde",
+        "description": "Disambiguate a dependency that appears at several versions"
+      }
+    ],
+    "notes": [
+      "Use the printed spec with -p when a crate name matches more than one version, e.g. cargo update -p serde@1.0.200"
+    ],
+    "relatedCommands": [
+      "rust-cargo-metadata",
+      "cargo-update"
+    ]
+  },
+  {
     "id": "cargo-clippy",
     "name": "cargo clippy",
     "description": "Run the Clippy linter to catch common mistakes and non-idiomatic code",
@@ -707,6 +882,40 @@
       "--allow-dirty implies --allow-staged since Rust 1.86"
     ],
     "relatedCommands": [
+      "cargo-clippy"
+    ]
+  },
+  {
+    "id": "rust-cargo-report",
+    "name": "cargo report future-incompatibilities",
+    "description": "Show which dependencies trigger warnings that will become hard errors in a future Rust release",
+    "category": "Code Quality",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--id",
+        "description": "Show a specific report by the ID printed at the end of a build"
+      },
+      {
+        "flag": "-p, --package",
+        "description": "Only show the report for one package"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo report future-incompatibilities",
+        "description": "Show the most recent report"
+      },
+      {
+        "command": "cargo report future-incompatibilities --id 1",
+        "description": "Show a report by ID"
+      }
+    ],
+    "notes": [
+      "Cargo prints a hint to run this after any build with such warnings; fix it by updating or patching the named crates"
+    ],
+    "relatedCommands": [
+      "cargo-update",
       "cargo-clippy"
     ]
   },
@@ -869,6 +1078,108 @@
     ]
   },
   {
+    "id": "rust-cargo-login",
+    "name": "cargo login",
+    "description": "Save an API token for crates.io or another registry",
+    "category": "Publishing",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--registry",
+        "description": "Registry to log in to instead of crates.io",
+        "example": "cargo login --registry my-registry"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo login",
+        "description": "Paste a token from crates.io/settings/tokens when prompted"
+      },
+      {
+        "command": "echo \"$CARGO_REGISTRY_TOKEN\" | cargo login",
+        "description": "Read the token from stdin, e.g. in CI"
+      }
+    ],
+    "notes": [
+      "Tokens are stored by the configured credential provider (cargo:token keeps them in ~/.cargo/credentials.toml)",
+      "In CI prefer setting CARGO_REGISTRY_TOKEN, or crates.io trusted publishing, over logging in"
+    ],
+    "relatedCommands": [
+      "rust-cargo-logout",
+      "cargo-publish",
+      "rust-cargo-owner"
+    ]
+  },
+  {
+    "id": "rust-cargo-logout",
+    "name": "cargo logout",
+    "description": "Remove a saved registry API token from this machine",
+    "category": "Publishing",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--registry",
+        "description": "Registry to log out of instead of crates.io"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo logout",
+        "description": "Forget the crates.io token"
+      }
+    ],
+    "notes": [
+      "This doesn't revoke the token; revoke it on crates.io/settings/tokens too if it leaked"
+    ],
+    "relatedCommands": [
+      "rust-cargo-login"
+    ]
+  },
+  {
+    "id": "rust-cargo-owner",
+    "name": "cargo owner",
+    "description": "List, add or remove the owners of a published crate",
+    "category": "Publishing",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "-l, --list",
+        "description": "List the crate's owners"
+      },
+      {
+        "flag": "-a, --add",
+        "description": "Invite a user or team as an owner",
+        "example": "cargo owner --add github:my-org:maintainers"
+      },
+      {
+        "flag": "-r, --remove",
+        "description": "Remove a user or team"
+      },
+      {
+        "flag": "--registry",
+        "description": "Registry to use instead of crates.io"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo owner --list my-crate",
+        "description": "Show who can publish"
+      },
+      {
+        "command": "cargo owner --add alice my-crate",
+        "description": "Invite a user (they must accept on crates.io)"
+      },
+      {
+        "command": "cargo owner --add github:my-org:maintainers my-crate",
+        "description": "Add a GitHub team, which can publish but not manage owners"
+      }
+    ],
+    "relatedCommands": [
+      "cargo-publish",
+      "rust-cargo-login"
+    ]
+  },
+  {
     "id": "cargo-install",
     "name": "cargo install",
     "description": "Build and install a Rust binary into ~/.cargo/bin",
@@ -977,6 +1288,67 @@
     ],
     "relatedCommands": [
       "cargo-build"
+    ]
+  },
+  {
+    "id": "rust-cargo-uninstall",
+    "name": "cargo uninstall",
+    "description": "Remove a binary installed with cargo install",
+    "category": "Tooling",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--bin",
+        "description": "Only remove this binary of the package"
+      },
+      {
+        "flag": "--root",
+        "description": "Remove from this install root instead of ~/.cargo"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo uninstall ripgrep",
+        "description": "Remove an installed crate"
+      },
+      {
+        "command": "cargo install --list",
+        "description": "See what is installed first"
+      }
+    ],
+    "relatedCommands": [
+      "cargo-install"
+    ]
+  },
+  {
+    "id": "rust-cargo-locate-project",
+    "name": "cargo locate-project",
+    "description": "Print the path of the current package's or workspace's Cargo.toml",
+    "category": "Tooling",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--workspace",
+        "description": "Locate the workspace root's Cargo.toml"
+      },
+      {
+        "flag": "--message-format",
+        "description": "json (default) or plain",
+        "example": "cargo locate-project --message-format plain"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo locate-project --workspace --message-format plain",
+        "description": "Print the workspace root manifest path"
+      },
+      {
+        "command": "cd \"$(dirname \"$(cargo locate-project --workspace --message-format plain)\")\"",
+        "description": "Jump to the workspace root in a script"
+      }
+    ],
+    "relatedCommands": [
+      "rust-cargo-metadata"
     ]
   },
   {
@@ -1246,6 +1618,161 @@
     ],
     "relatedCommands": [
       "rustup-show"
+    ]
+  },
+  {
+    "id": "rust-rustup-run",
+    "name": "rustup run",
+    "description": "Run any command with a specific toolchain's environment",
+    "category": "Toolchains",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--install",
+        "description": "Install the toolchain first if it is missing"
+      }
+    ],
+    "examples": [
+      {
+        "command": "cargo +nightly build",
+        "description": "Shorthand for running cargo or rustc on another toolchain"
+      },
+      {
+        "command": "rustup run nightly cargo build",
+        "description": "Same thing, works for any program"
+      },
+      {
+        "command": "rustup run --install 1.85.0 cargo test",
+        "description": "Test against your minimum supported Rust version"
+      }
+    ],
+    "notes": [
+      "Doesn't change the default or the directory override; it only affects this one command"
+    ],
+    "relatedCommands": [
+      "rustup-toolchain",
+      "rustup-override",
+      "rust-rustup-which"
+    ]
+  },
+  {
+    "id": "rust-rustup-which",
+    "name": "rustup which",
+    "description": "Show the real path of the binary rustup will run for a command",
+    "category": "Toolchains",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--toolchain",
+        "description": "Resolve against this toolchain instead of the active one"
+      }
+    ],
+    "examples": [
+      {
+        "command": "rustup which cargo",
+        "description": "Path of the active toolchain's cargo"
+      },
+      {
+        "command": "rustup which rustc --toolchain nightly",
+        "description": "Path of nightly's rustc"
+      }
+    ],
+    "notes": [
+      "Handy when an IDE or script picks up the wrong toolchain, or when Homebrew's rustup doesn't link cargo into PATH"
+    ],
+    "relatedCommands": [
+      "rustup-show",
+      "rust-rustup-run"
+    ]
+  },
+  {
+    "id": "rust-rustup-doc",
+    "name": "rustup doc",
+    "description": "Open the offline documentation of the active toolchain in a browser",
+    "category": "Toolchains",
+    "technologyId": "rust",
+    "flags": [
+      {
+        "flag": "--std",
+        "description": "Standard library API docs"
+      },
+      {
+        "flag": "--book",
+        "description": "The Rust Programming Language book"
+      },
+      {
+        "flag": "--cargo",
+        "description": "The Cargo Book"
+      },
+      {
+        "flag": "--reference",
+        "description": "The Rust Reference"
+      },
+      {
+        "flag": "--error-codes",
+        "description": "The error codes index"
+      },
+      {
+        "flag": "--path",
+        "description": "Only print the path to the documentation"
+      },
+      {
+        "flag": "--serve",
+        "description": "Serve the docs over a local HTTP server instead of file://"
+      },
+      {
+        "flag": "--toolchain",
+        "description": "Open another toolchain's docs"
+      }
+    ],
+    "examples": [
+      {
+        "command": "rustup doc --std",
+        "description": "Open the standard library docs"
+      },
+      {
+        "command": "rustup doc std::fs::read_dir",
+        "description": "Jump straight to an item"
+      },
+      {
+        "command": "rustup doc --book",
+        "description": "Read the book offline"
+      }
+    ],
+    "notes": [
+      "Needs the rust-docs component, which the default profile installs"
+    ],
+    "relatedCommands": [
+      "cargo-doc",
+      "rust-rustc-explain"
+    ]
+  },
+  {
+    "id": "rust-rustc-explain",
+    "name": "rustc --explain",
+    "description": "Print a detailed explanation and examples for a compiler error code",
+    "category": "Toolchains",
+    "technologyId": "rust",
+    "examples": [
+      {
+        "command": "rustc --explain E0382",
+        "description": "Explain \"use of moved value\""
+      },
+      {
+        "command": "rustc --print target-list",
+        "description": "Related: list every target triple rustc supports"
+      },
+      {
+        "command": "rustc --print cfg",
+        "description": "Related: show the cfg values for the host target"
+      }
+    ],
+    "notes": [
+      "Compiler errors print the code to pass, e.g. \"For more information about this error, try rustc --explain E0502\""
+    ],
+    "relatedCommands": [
+      "rust-rustup-doc",
+      "rustc-version"
     ]
   }
 ]
