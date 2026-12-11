@@ -72,7 +72,6 @@ export default function RootLayout({
         <Script
           src="https://cdn.invoker.app/script.js"
           data-site="PKU6XYMS"
-          data-tracker="https://t.invoker.app"
           data-spa="auto"
           strategy="afterInteractive"
         />
