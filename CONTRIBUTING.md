@@ -195,6 +195,8 @@ Each technology has its own file in `data/commands/` (for example `data/commands
 
    This checks JSON syntax, required fields, unique ids and that every related command exists. CI runs it on every pull request, and the build fails if it doesn't pass.
 
+   Then run `npm run lastmod` and commit the updated `data/lastmod.json`. It records when each command last changed, for the `<lastmod>` dates in the sitemap.
+
 6. **Test locally**
 
    ```bash
@@ -247,6 +249,7 @@ Technologies are defined in `data/technologies.json`:
 
 - [ ] Test your changes locally
 - [ ] `npm run validate` passes
+- [ ] `npm run lastmod` run and `data/lastmod.json` committed
 - [ ] `npm run lint` passes
 - [ ] Verify no typos in descriptions
 - [ ] Check that examples work correctly

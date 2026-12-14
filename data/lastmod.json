@@ -1,0 +1,4906 @@
+{
+  "aws": {
+    "hash": "138f176914af",
+    "date": "2026-11-11"
+  },
+  "aws/aws-cloudformation-deploy": {
+    "hash": "1ff235e54d60",
+    "date": "2026-11-11"
+  },
+  "aws/aws-configure": {
+    "hash": "7dea20c8702a",
+    "date": "2026-11-13"
+  },
+  "aws/aws-configure-sso": {
+    "hash": "df86b673b900",
+    "date": "2026-11-11"
+  },
+  "aws/aws-dynamodb": {
+    "hash": "95c2247cfba3",
+    "date": "2026-11-11"
+  },
+  "aws/aws-ec2-describe-instances": {
+    "hash": "890429390adc",
+    "date": "2026-11-11"
+  },
+  "aws/aws-ec2-instance-connect-ssh": {
+    "hash": "0b1863ede36d",
+    "date": "2026-11-13"
+  },
+  "aws/aws-ec2-start-stop": {
+    "hash": "6f041190955d",
+    "date": "2026-11-11"
+  },
+  "aws/aws-ecr-login": {
+    "hash": "640f573c98c6",
+    "date": "2026-11-11"
+  },
+  "aws/aws-global-options": {
+    "hash": "65cea019e4ee",
+    "date": "2026-11-13"
+  },
+  "aws/aws-iam-attach-user-policy": {
+    "hash": "55e4ef1d7e82",
+    "date": "2026-11-11"
+  },
+  "aws/aws-iam-create-user": {
+    "hash": "68817c216d4c",
+    "date": "2026-11-11"
+  },
+  "aws/aws-iam-list-users": {
+    "hash": "4198361a7804",
+    "date": "2026-11-11"
+  },
+  "aws/aws-lambda-invoke": {
+    "hash": "ce84059e58e4",
+    "date": "2026-11-11"
+  },
+  "aws/aws-lambda-list-functions": {
+    "hash": "e637fe0b29a7",
+    "date": "2026-11-11"
+  },
+  "aws/aws-lambda-update-function-code": {
+    "hash": "097b61b46429",
+    "date": "2026-11-11"
+  },
+  "aws/aws-login": {
+    "hash": "e6ea64e2e577",
+    "date": "2026-11-13"
+  },
+  "aws/aws-logs-tail": {
+    "hash": "d0195489b6dc",
+    "date": "2026-11-13"
+  },
+  "aws/aws-s3-cp": {
+    "hash": "281ab20051d7",
+    "date": "2026-11-13"
+  },
+  "aws/aws-s3-ls": {
+    "hash": "1f1ce274c866",
+    "date": "2026-11-13"
+  },
+  "aws/aws-s3-mb": {
+    "hash": "3b3934a17ba8",
+    "date": "2026-11-13"
+  },
+  "aws/aws-s3-mv": {
+    "hash": "5ca01ae6cd12",
+    "date": "2026-11-11"
+  },
+  "aws/aws-s3-presign": {
+    "hash": "2a50a9bf8255",
+    "date": "2026-11-11"
+  },
+  "aws/aws-s3-rm": {
+    "hash": "11153a3f75e4",
+    "date": "2026-11-11"
+  },
+  "aws/aws-s3-sync": {
+    "hash": "b30b5d07663a",
+    "date": "2026-11-13"
+  },
+  "aws/aws-s3api": {
+    "hash": "f7f4a0c3a982",
+    "date": "2026-11-11"
+  },
+  "aws/aws-secretsmanager-get-secret-value": {
+    "hash": "085c6b9b2d39",
+    "date": "2026-11-11"
+  },
+  "aws/aws-ssm-start-session": {
+    "hash": "10c68feb30c5",
+    "date": "2026-11-13"
+  },
+  "aws/aws-sso-login": {
+    "hash": "9cf66a00dbf8",
+    "date": "2026-11-13"
+  },
+  "aws/aws-sts-assume-role": {
+    "hash": "95da90107e61",
+    "date": "2026-11-11"
+  },
+  "aws/aws-sts-get-caller-identity": {
+    "hash": "55a66dad06b0",
+    "date": "2026-11-11"
+  },
+  "aws/aws-update": {
+    "hash": "fc6b5d233f49",
+    "date": "2026-11-13"
+  },
+  "bun": {
+    "hash": "72fd43df5c3b",
+    "date": "2026-11-11"
+  },
+  "bun/bun-add": {
+    "hash": "e15ba33a40ff",
+    "date": "2026-11-13"
+  },
+  "bun/bun-audit": {
+    "hash": "bd38a25d85c3",
+    "date": "2026-11-13"
+  },
+  "bun/bun-build": {
+    "hash": "6b68ed240514",
+    "date": "2026-11-13"
+  },
+  "bun/bun-check": {
+    "hash": "68ed5060beca",
+    "date": "2026-11-13"
+  },
+  "bun/bun-create": {
+    "hash": "33e1b91f5154",
+    "date": "2026-11-11"
+  },
+  "bun/bun-dedupe": {
+    "hash": "c20a7d835c3a",
+    "date": "2026-11-13"
+  },
+  "bun/bun-filter": {
+    "hash": "c72c7b03bd1f",
+    "date": "2026-11-13"
+  },
+  "bun/bun-fmt": {
+    "hash": "5801238eda56",
+    "date": "2026-11-13"
+  },
+  "bun/bun-info": {
+    "hash": "a8667361885c",
+    "date": "2026-11-13"
+  },
+  "bun/bun-init": {
+    "hash": "eaac57a9b5b6",
+    "date": "2026-11-13"
+  },
+  "bun/bun-inspect": {
+    "hash": "949f212ff0e3",
+    "date": "2026-11-11"
+  },
+  "bun/bun-install": {
+    "hash": "bf9718691acf",
+    "date": "2026-11-13"
+  },
+  "bun/bun-link": {
+    "hash": "85c116a9ea86",
+    "date": "2026-11-13"
+  },
+  "bun/bun-outdated": {
+    "hash": "d1b5feb1db69",
+    "date": "2026-11-13"
+  },
+  "bun/bun-patch": {
+    "hash": "d5102596ef50",
+    "date": "2026-11-13"
+  },
+  "bun/bun-pm": {
+    "hash": "176d0b0a98eb",
+    "date": "2026-11-13"
+  },
+  "bun/bun-pm-diff": {
+    "hash": "df5419988d0d",
+    "date": "2026-11-13"
+  },
+  "bun/bun-prune": {
+    "hash": "a5aa9254b60e",
+    "date": "2026-11-13"
+  },
+  "bun/bun-publish": {
+    "hash": "2655582b1f63",
+    "date": "2026-11-13"
+  },
+  "bun/bun-remove": {
+    "hash": "7b77e0210d19",
+    "date": "2026-11-13"
+  },
+  "bun/bun-repl": {
+    "hash": "27c698d25cb8",
+    "date": "2026-11-11"
+  },
+  "bun/bun-run": {
+    "hash": "219b11a9e2de",
+    "date": "2026-11-13"
+  },
+  "bun/bun-test": {
+    "hash": "10f0fe3ed8ab",
+    "date": "2026-11-13"
+  },
+  "bun/bun-update": {
+    "hash": "4c3fd74bf644",
+    "date": "2026-11-13"
+  },
+  "bun/bun-upgrade": {
+    "hash": "1ec933497b4b",
+    "date": "2026-11-11"
+  },
+  "bun/bun-why": {
+    "hash": "1a9d0b729757",
+    "date": "2026-11-13"
+  },
+  "bun/bunx": {
+    "hash": "17ace943ee6f",
+    "date": "2026-11-13"
+  },
+  "composer": {
+    "hash": "f27e297b94be",
+    "date": "2026-11-11"
+  },
+  "composer/composer-audit": {
+    "hash": "7a1a6ab87a82",
+    "date": "2026-11-13"
+  },
+  "composer/composer-bump": {
+    "hash": "f5a0ebe8c9d2",
+    "date": "2026-11-11"
+  },
+  "composer/composer-check-platform-reqs": {
+    "hash": "65914287a477",
+    "date": "2026-11-13"
+  },
+  "composer/composer-clear-cache": {
+    "hash": "33a333a07f51",
+    "date": "2026-11-13"
+  },
+  "composer/composer-config": {
+    "hash": "4da1cb78a60e",
+    "date": "2026-11-13"
+  },
+  "composer/composer-create-project": {
+    "hash": "2fe814a393e3",
+    "date": "2026-11-13"
+  },
+  "composer/composer-diagnose": {
+    "hash": "ccc28be7de35",
+    "date": "2026-11-11"
+  },
+  "composer/composer-dump-autoload": {
+    "hash": "75c11eae891d",
+    "date": "2026-11-13"
+  },
+  "composer/composer-exec": {
+    "hash": "e366ab91d092",
+    "date": "2026-11-11"
+  },
+  "composer/composer-global-require": {
+    "hash": "d4be7f9f2637",
+    "date": "2026-11-11"
+  },
+  "composer/composer-init": {
+    "hash": "3385dadb3d9d",
+    "date": "2026-11-11"
+  },
+  "composer/composer-install": {
+    "hash": "2d5818515896",
+    "date": "2026-11-13"
+  },
+  "composer/composer-licenses": {
+    "hash": "bffffaace06e",
+    "date": "2026-11-13"
+  },
+  "composer/composer-outdated": {
+    "hash": "182801fc3442",
+    "date": "2026-11-13"
+  },
+  "composer/composer-policy": {
+    "hash": "3a3945a18a7f",
+    "date": "2026-11-13"
+  },
+  "composer/composer-reinstall": {
+    "hash": "0e3582c56a2f",
+    "date": "2026-11-13"
+  },
+  "composer/composer-remove": {
+    "hash": "7a2a9b44eec0",
+    "date": "2026-11-11"
+  },
+  "composer/composer-repository": {
+    "hash": "460f09fa9ed5",
+    "date": "2026-11-13"
+  },
+  "composer/composer-require": {
+    "hash": "7e051e0a7bf3",
+    "date": "2026-11-13"
+  },
+  "composer/composer-run-script": {
+    "hash": "dea2f22e71d0",
+    "date": "2026-11-11"
+  },
+  "composer/composer-self-update": {
+    "hash": "91e67661cdc1",
+    "date": "2026-11-13"
+  },
+  "composer/composer-show": {
+    "hash": "2442288187b2",
+    "date": "2026-11-13"
+  },
+  "composer/composer-update": {
+    "hash": "e8ef82630985",
+    "date": "2026-11-13"
+  },
+  "composer/composer-validate": {
+    "hash": "bc9f7855d117",
+    "date": "2026-11-11"
+  },
+  "composer/composer-why": {
+    "hash": "66ba28717206",
+    "date": "2026-11-13"
+  },
+  "composer/composer-why-not": {
+    "hash": "486473eefda2",
+    "date": "2026-11-13"
+  },
+  "docker": {
+    "hash": "df60ee947231",
+    "date": "2026-11-11"
+  },
+  "docker/docker-build": {
+    "hash": "22232aac369c",
+    "date": "2026-11-13"
+  },
+  "docker/docker-buildx-bake": {
+    "hash": "1be608e8ecdc",
+    "date": "2026-11-13"
+  },
+  "docker/docker-buildx-build": {
+    "hash": "b7822a07cf22",
+    "date": "2026-11-13"
+  },
+  "docker/docker-commit": {
+    "hash": "ea2d286ebf10",
+    "date": "2026-11-11"
+  },
+  "docker/docker-compose-build": {
+    "hash": "3eb145729924",
+    "date": "2026-11-13"
+  },
+  "docker/docker-compose-config": {
+    "hash": "7f10b69413b7",
+    "date": "2026-11-13"
+  },
+  "docker/docker-compose-down": {
+    "hash": "661aecb2edfb",
+    "date": "2026-11-11"
+  },
+  "docker/docker-compose-exec": {
+    "hash": "aaada549f2c0",
+    "date": "2026-11-11"
+  },
+  "docker/docker-compose-logs": {
+    "hash": "70850deb1d30",
+    "date": "2026-11-11"
+  },
+  "docker/docker-compose-ps": {
+    "hash": "2d9074edba80",
+    "date": "2026-11-11"
+  },
+  "docker/docker-compose-pull": {
+    "hash": "db81e487b232",
+    "date": "2026-11-11"
+  },
+  "docker/docker-compose-run": {
+    "hash": "e9fa11f51d9c",
+    "date": "2026-11-11"
+  },
+  "docker/docker-compose-up": {
+    "hash": "47558757e9a4",
+    "date": "2026-11-13"
+  },
+  "docker/docker-compose-watch": {
+    "hash": "b1a1eefec780",
+    "date": "2026-11-13"
+  },
+  "docker/docker-container-prune": {
+    "hash": "1e46ad94a2a2",
+    "date": "2026-11-11"
+  },
+  "docker/docker-context": {
+    "hash": "bb1050073be4",
+    "date": "2026-11-11"
+  },
+  "docker/docker-cp": {
+    "hash": "a732c398c4e0",
+    "date": "2026-11-11"
+  },
+  "docker/docker-debug": {
+    "hash": "2a672e06bdb5",
+    "date": "2026-11-13"
+  },
+  "docker/docker-exec": {
+    "hash": "4fed8617bc32",
+    "date": "2026-11-11"
+  },
+  "docker/docker-image-prune": {
+    "hash": "88a54671d4e2",
+    "date": "2026-11-11"
+  },
+  "docker/docker-images": {
+    "hash": "5e2e05cb3da8",
+    "date": "2026-11-13"
+  },
+  "docker/docker-init": {
+    "hash": "3cad1b496044",
+    "date": "2026-11-13"
+  },
+  "docker/docker-inspect": {
+    "hash": "c403abd8adc6",
+    "date": "2026-11-11"
+  },
+  "docker/docker-load": {
+    "hash": "b149cda8c625",
+    "date": "2026-11-13"
+  },
+  "docker/docker-login": {
+    "hash": "b965e59c4787",
+    "date": "2026-11-11"
+  },
+  "docker/docker-logs": {
+    "hash": "d387fd9bcc3d",
+    "date": "2026-11-11"
+  },
+  "docker/docker-model": {
+    "hash": "c75800a8e91b",
+    "date": "2026-11-13"
+  },
+  "docker/docker-network-create": {
+    "hash": "54dbe219b46c",
+    "date": "2026-11-11"
+  },
+  "docker/docker-network-ls": {
+    "hash": "52201fece02e",
+    "date": "2026-11-11"
+  },
+  "docker/docker-ps": {
+    "hash": "f6e6ca94a335",
+    "date": "2026-11-11"
+  },
+  "docker/docker-pull": {
+    "hash": "1ac99b03d881",
+    "date": "2026-11-11"
+  },
+  "docker/docker-push": {
+    "hash": "399abc45f1a3",
+    "date": "2026-11-11"
+  },
+  "docker/docker-restart": {
+    "hash": "a0170a690901",
+    "date": "2026-11-11"
+  },
+  "docker/docker-rm": {
+    "hash": "5645bdcf49ca",
+    "date": "2026-11-13"
+  },
+  "docker/docker-rmi": {
+    "hash": "d6e3cec2d0ff",
+    "date": "2026-11-11"
+  },
+  "docker/docker-run": {
+    "hash": "bde54e1ba8e0",
+    "date": "2026-11-11"
+  },
+  "docker/docker-save": {
+    "hash": "bd9c8f6b0f16",
+    "date": "2026-11-13"
+  },
+  "docker/docker-scout": {
+    "hash": "0c7437f89881",
+    "date": "2026-11-13"
+  },
+  "docker/docker-start": {
+    "hash": "2ced8de49b26",
+    "date": "2026-11-11"
+  },
+  "docker/docker-stats": {
+    "hash": "07bf3c2b776c",
+    "date": "2026-11-11"
+  },
+  "docker/docker-stop": {
+    "hash": "3b47e6546dc7",
+    "date": "2026-11-13"
+  },
+  "docker/docker-system-prune": {
+    "hash": "f66192a5e823",
+    "date": "2026-11-11"
+  },
+  "docker/docker-tag": {
+    "hash": "cf98d6fd6ba6",
+    "date": "2026-11-11"
+  },
+  "docker/docker-top": {
+    "hash": "79ced7530ec4",
+    "date": "2026-11-11"
+  },
+  "docker/docker-volume-create": {
+    "hash": "7e031f7d8224",
+    "date": "2026-11-11"
+  },
+  "docker/docker-volume-ls": {
+    "hash": "ce8cd9f1f9bb",
+    "date": "2026-11-11"
+  },
+  "docker/docker-volume-prune": {
+    "hash": "b0362361b6fd",
+    "date": "2026-11-11"
+  },
+  "docker/docker-volume-rm": {
+    "hash": "1db89519ea27",
+    "date": "2026-11-11"
+  },
+  "filament": {
+    "hash": "f4330da2e3f9",
+    "date": "2026-11-13"
+  },
+  "filament/filament-about": {
+    "hash": "42ee7f80b086",
+    "date": "2026-11-13"
+  },
+  "filament/filament-assets": {
+    "hash": "bd8ffa09d3c8",
+    "date": "2026-11-11"
+  },
+  "filament/filament-cache-components": {
+    "hash": "990c64503d79",
+    "date": "2026-11-11"
+  },
+  "filament/filament-check-translations": {
+    "hash": "d859f26b2a46",
+    "date": "2026-11-13"
+  },
+  "filament/filament-clear-cached-components": {
+    "hash": "ff08825b8484",
+    "date": "2026-11-11"
+  },
+  "filament/filament-install": {
+    "hash": "f76b4ad3ca1c",
+    "date": "2026-11-13"
+  },
+  "filament/filament-issue": {
+    "hash": "9bb99de0e700",
+    "date": "2026-11-13"
+  },
+  "filament/filament-make-cluster": {
+    "hash": "2e881b391597",
+    "date": "2026-11-11"
+  },
+  "filament/filament-make-exporter": {
+    "hash": "4d365d0767fc",
+    "date": "2026-11-11"
+  },
+  "filament/filament-make-form-field": {
+    "hash": "82d109c1a849",
+    "date": "2026-11-13"
+  },
+  "filament/filament-make-importer": {
+    "hash": "fd762d237f6a",
+    "date": "2026-11-11"
+  },
+  "filament/filament-make-infolist-entry": {
+    "hash": "71d3d6ec1b4c",
+    "date": "2026-11-13"
+  },
+  "filament/filament-make-livewire-form": {
+    "hash": "2fa25d1a5ebb",
+    "date": "2026-11-13"
+  },
+  "filament/filament-make-livewire-table": {
+    "hash": "babd208ba88c",
+    "date": "2026-11-13"
+  },
+  "filament/filament-make-panel": {
+    "hash": "25b5dc23a9fb",
+    "date": "2026-11-11"
+  },
+  "filament/filament-make-rich-content-block": {
+    "hash": "6d7fad8113ed",
+    "date": "2026-11-13"
+  },
+  "filament/filament-make-schema": {
+    "hash": "dfe6e13b5bf5",
+    "date": "2026-11-13"
+  },
+  "filament/filament-make-schema-component": {
+    "hash": "90c723511029",
+    "date": "2026-11-13"
+  },
+  "filament/filament-make-settings-page": {
+    "hash": "a769c91194a1",
+    "date": "2026-11-13"
+  },
+  "filament/filament-make-table-column": {
+    "hash": "8d1e2f4e74d8",
+    "date": "2026-11-13"
+  },
+  "filament/filament-optimize": {
+    "hash": "c8c8514a7938",
+    "date": "2026-11-11"
+  },
+  "filament/filament-optimize-clear": {
+    "hash": "0355d5c9cc8f",
+    "date": "2026-11-11"
+  },
+  "filament/filament-page": {
+    "hash": "0dd4fd1c50d1",
+    "date": "2026-11-13"
+  },
+  "filament/filament-panel": {
+    "hash": "a4c9aaba3853",
+    "date": "2026-11-13"
+  },
+  "filament/filament-relation-manager": {
+    "hash": "0085f6d947f6",
+    "date": "2026-11-13"
+  },
+  "filament/filament-resource": {
+    "hash": "9981b8d4f1e6",
+    "date": "2026-11-13"
+  },
+  "filament/filament-theme": {
+    "hash": "1e5789a5667f",
+    "date": "2026-11-13"
+  },
+  "filament/filament-upgrade": {
+    "hash": "8117e0b11b4f",
+    "date": "2026-11-13"
+  },
+  "filament/filament-user": {
+    "hash": "351aa6ef56c4",
+    "date": "2026-11-11"
+  },
+  "filament/filament-v4-upgrade": {
+    "hash": "1cba9973b9da",
+    "date": "2026-11-13"
+  },
+  "filament/filament-v5-upgrade": {
+    "hash": "f4fb219dfdd2",
+    "date": "2026-11-13"
+  },
+  "filament/filament-widget": {
+    "hash": "b3a94c4026cb",
+    "date": "2026-11-13"
+  },
+  "git": {
+    "hash": "85f0dc4f7494",
+    "date": "2026-11-11"
+  },
+  "git/git-add": {
+    "hash": "e45d8be3c149",
+    "date": "2026-11-11"
+  },
+  "git/git-backfill": {
+    "hash": "51390c9c7415",
+    "date": "2026-11-13"
+  },
+  "git/git-bisect": {
+    "hash": "6fc2e5c82fb7",
+    "date": "2026-11-11"
+  },
+  "git/git-blame": {
+    "hash": "f1ff5e3b3d00",
+    "date": "2026-11-13"
+  },
+  "git/git-branch": {
+    "hash": "7c59875e8df7",
+    "date": "2026-11-11"
+  },
+  "git/git-checkout": {
+    "hash": "67bf6e71e29b",
+    "date": "2026-11-13"
+  },
+  "git/git-cherry-pick": {
+    "hash": "4b7da1186551",
+    "date": "2026-11-13"
+  },
+  "git/git-clean": {
+    "hash": "52d1cb582897",
+    "date": "2026-11-13"
+  },
+  "git/git-clone": {
+    "hash": "7ab41cf03d5a",
+    "date": "2026-11-13"
+  },
+  "git/git-commit": {
+    "hash": "5244c8d144ce",
+    "date": "2026-11-11"
+  },
+  "git/git-config": {
+    "hash": "f6ea2c415a8e",
+    "date": "2026-11-13"
+  },
+  "git/git-diff": {
+    "hash": "a8d4d61b3044",
+    "date": "2026-11-11"
+  },
+  "git/git-fetch": {
+    "hash": "8d181d5a343d",
+    "date": "2026-11-11"
+  },
+  "git/git-grep": {
+    "hash": "ad456fe47e21",
+    "date": "2026-11-11"
+  },
+  "git/git-history": {
+    "hash": "eb07e69250cf",
+    "date": "2026-11-13"
+  },
+  "git/git-init": {
+    "hash": "2cafde8419ef",
+    "date": "2026-11-13"
+  },
+  "git/git-last-modified": {
+    "hash": "44e3085f9b66",
+    "date": "2026-11-13"
+  },
+  "git/git-log": {
+    "hash": "2b27a3d28754",
+    "date": "2026-11-13"
+  },
+  "git/git-maintenance": {
+    "hash": "2094bb94f542",
+    "date": "2026-11-13"
+  },
+  "git/git-merge": {
+    "hash": "a45390aa62b0",
+    "date": "2026-11-11"
+  },
+  "git/git-mv": {
+    "hash": "db5a7ed2b578",
+    "date": "2026-11-11"
+  },
+  "git/git-pull": {
+    "hash": "8b1ceaec75d4",
+    "date": "2026-11-11"
+  },
+  "git/git-push": {
+    "hash": "89e5cf5602c4",
+    "date": "2026-11-11"
+  },
+  "git/git-range-diff": {
+    "hash": "500af92ebe47",
+    "date": "2026-11-13"
+  },
+  "git/git-rebase": {
+    "hash": "4ee5df42ec1b",
+    "date": "2026-11-13"
+  },
+  "git/git-reflog": {
+    "hash": "5b758dc5c9b4",
+    "date": "2026-11-11"
+  },
+  "git/git-remote": {
+    "hash": "ffb1709ad166",
+    "date": "2026-11-11"
+  },
+  "git/git-repo": {
+    "hash": "c4005217a1da",
+    "date": "2026-11-13"
+  },
+  "git/git-reset": {
+    "hash": "e772b9fe9d51",
+    "date": "2026-11-13"
+  },
+  "git/git-restore": {
+    "hash": "a21b0f858f29",
+    "date": "2026-11-13"
+  },
+  "git/git-revert": {
+    "hash": "f25a95a78d11",
+    "date": "2026-11-11"
+  },
+  "git/git-rm": {
+    "hash": "035b3d92a017",
+    "date": "2026-11-11"
+  },
+  "git/git-shortlog": {
+    "hash": "47801d7a0f3f",
+    "date": "2026-11-11"
+  },
+  "git/git-show": {
+    "hash": "477a2013822a",
+    "date": "2026-11-11"
+  },
+  "git/git-sparse-checkout": {
+    "hash": "c73c1e08e844",
+    "date": "2026-11-13"
+  },
+  "git/git-stash": {
+    "hash": "83b0c0978929",
+    "date": "2026-11-13"
+  },
+  "git/git-status": {
+    "hash": "015a6e099ebc",
+    "date": "2026-11-11"
+  },
+  "git/git-submodule": {
+    "hash": "f0852694a575",
+    "date": "2026-11-13"
+  },
+  "git/git-switch": {
+    "hash": "99987abb77be",
+    "date": "2026-11-13"
+  },
+  "git/git-tag": {
+    "hash": "1730eb678d63",
+    "date": "2026-11-11"
+  },
+  "git/git-worktree": {
+    "hash": "9a1f5065c238",
+    "date": "2026-11-11"
+  },
+  "github-cli": {
+    "hash": "34ec03a88bf7",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-api": {
+    "hash": "e9aa6a576435",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-auth-login": {
+    "hash": "e756c5497a16",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-auth-status": {
+    "hash": "15af2f3044ad",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-browse": {
+    "hash": "42183461f8b7",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-codespace": {
+    "hash": "6de1bf0e6ebd",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-extension-install": {
+    "hash": "f0c6d95ee0f5",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-gist-create": {
+    "hash": "705f652040aa",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-issue-close": {
+    "hash": "afe35485d8f7",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-issue-create": {
+    "hash": "bcc157864ad9",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-issue-list": {
+    "hash": "c6581a76a03a",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-issue-view": {
+    "hash": "7be98083571e",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-pr-checkout": {
+    "hash": "f950e8f697c3",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-pr-checks": {
+    "hash": "2e4abac46bce",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-pr-create": {
+    "hash": "06f21dd74b41",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-pr-diff": {
+    "hash": "c60e63f3b92d",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-pr-list": {
+    "hash": "a6262ef60fe9",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-pr-merge": {
+    "hash": "1b6fcc08ea70",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-pr-review": {
+    "hash": "ef971d66fbbc",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-pr-view": {
+    "hash": "7de9898e98db",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-release-create": {
+    "hash": "dec1e1e5ba10",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-release-download": {
+    "hash": "9d19e6218d61",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-release-list": {
+    "hash": "ac9f4d682c74",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-repo-clone": {
+    "hash": "aca92b3c852e",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-repo-create": {
+    "hash": "c51dfe3f9979",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-repo-fork": {
+    "hash": "e728e29b31fe",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-repo-view": {
+    "hash": "018c52cc7240",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-run-list": {
+    "hash": "2ee146b838f2",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-run-rerun": {
+    "hash": "b03c77cb7225",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-run-view": {
+    "hash": "ee5f708a9c93",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-run-watch": {
+    "hash": "e0e0894ad157",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-search": {
+    "hash": "bc4bbcbbe69c",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-secret-set": {
+    "hash": "1dedf2c4a405",
+    "date": "2026-11-13"
+  },
+  "github-cli/gh-workflow-list": {
+    "hash": "6d60b5d2cc88",
+    "date": "2026-11-11"
+  },
+  "github-cli/gh-workflow-run": {
+    "hash": "e589baefcc9a",
+    "date": "2026-11-11"
+  },
+  "github-cli/github-cli-agent-task": {
+    "hash": "1edbce0df5ef",
+    "date": "2026-11-13"
+  },
+  "github-cli/github-cli-attestation-verify": {
+    "hash": "505521efae44",
+    "date": "2026-11-13"
+  },
+  "github-cli/github-cli-cache": {
+    "hash": "bb2303c411cd",
+    "date": "2026-11-13"
+  },
+  "github-cli/github-cli-copilot": {
+    "hash": "e91f1bc673e7",
+    "date": "2026-11-13"
+  },
+  "github-cli/github-cli-pr-edit": {
+    "hash": "956f2f93b3d3",
+    "date": "2026-11-13"
+  },
+  "github-cli/github-cli-project": {
+    "hash": "39b8d00f4bd8",
+    "date": "2026-11-13"
+  },
+  "github-cli/github-cli-ruleset": {
+    "hash": "56e7937cba42",
+    "date": "2026-11-13"
+  },
+  "github-cli/github-cli-run-download": {
+    "hash": "9b4cd023b900",
+    "date": "2026-11-13"
+  },
+  "github-cli/github-cli-variable-set": {
+    "hash": "63defab999c1",
+    "date": "2026-11-13"
+  },
+  "go": {
+    "hash": "ad2e7ae851fa",
+    "date": "2026-11-11"
+  },
+  "go/go-bug": {
+    "hash": "2fa0e2a03c37",
+    "date": "2026-12-10"
+  },
+  "go/go-build": {
+    "hash": "b92385591e08",
+    "date": "2026-11-13"
+  },
+  "go/go-clean": {
+    "hash": "65ea0476fe45",
+    "date": "2026-11-11"
+  },
+  "go/go-doc": {
+    "hash": "510dbfa7b36d",
+    "date": "2026-11-13"
+  },
+  "go/go-env": {
+    "hash": "d34decb5c176",
+    "date": "2026-11-11"
+  },
+  "go/go-fix": {
+    "hash": "028f6a2b959c",
+    "date": "2026-11-13"
+  },
+  "go/go-fmt": {
+    "hash": "61cb7b44ffde",
+    "date": "2026-11-11"
+  },
+  "go/go-generate": {
+    "hash": "7123b185cf67",
+    "date": "2026-11-11"
+  },
+  "go/go-get": {
+    "hash": "dd8b28748536",
+    "date": "2026-11-13"
+  },
+  "go/go-help": {
+    "hash": "cefbe259b3bb",
+    "date": "2026-12-10"
+  },
+  "go/go-install": {
+    "hash": "d510e106e280",
+    "date": "2026-11-13"
+  },
+  "go/go-list": {
+    "hash": "7d5d66b5b5aa",
+    "date": "2026-11-11"
+  },
+  "go/go-mod-download": {
+    "hash": "bf8e92c99735",
+    "date": "2026-11-11"
+  },
+  "go/go-mod-edit": {
+    "hash": "b4c7d3fc52be",
+    "date": "2026-11-13"
+  },
+  "go/go-mod-graph": {
+    "hash": "7afe8d1e20e1",
+    "date": "2026-11-11"
+  },
+  "go/go-mod-init": {
+    "hash": "e3735fce3883",
+    "date": "2026-11-13"
+  },
+  "go/go-mod-tidy": {
+    "hash": "58d89abc0a3b",
+    "date": "2026-11-13"
+  },
+  "go/go-mod-vendor": {
+    "hash": "1d60268b6809",
+    "date": "2026-11-11"
+  },
+  "go/go-mod-verify": {
+    "hash": "e8ca62290385",
+    "date": "2026-11-13"
+  },
+  "go/go-mod-why": {
+    "hash": "17c0f6e0c699",
+    "date": "2026-11-11"
+  },
+  "go/go-run": {
+    "hash": "67f4b008310e",
+    "date": "2026-11-11"
+  },
+  "go/go-telemetry": {
+    "hash": "e55eead796a3",
+    "date": "2026-11-13"
+  },
+  "go/go-test": {
+    "hash": "35fb5f97ba9b",
+    "date": "2026-11-13"
+  },
+  "go/go-tool": {
+    "hash": "dfcee9db9753",
+    "date": "2026-11-13"
+  },
+  "go/go-tool-cover": {
+    "hash": "7375eceb0cdf",
+    "date": "2026-11-11"
+  },
+  "go/go-tool-dist-list": {
+    "hash": "17461bf09e60",
+    "date": "2026-11-11"
+  },
+  "go/go-tool-pprof": {
+    "hash": "9bf9e2df8d2c",
+    "date": "2026-11-13"
+  },
+  "go/go-tool-trace": {
+    "hash": "23e7f7768c68",
+    "date": "2026-11-13"
+  },
+  "go/go-version": {
+    "hash": "1ed22e062e17",
+    "date": "2026-11-13"
+  },
+  "go/go-vet": {
+    "hash": "b92bde159728",
+    "date": "2026-11-13"
+  },
+  "go/go-work": {
+    "hash": "4bd0fa9a6ae4",
+    "date": "2026-11-11"
+  },
+  "go/gofmt": {
+    "hash": "8da2767ee018",
+    "date": "2026-11-13"
+  },
+  "go/govulncheck": {
+    "hash": "ca7745fe3654",
+    "date": "2026-12-10"
+  },
+  "homebrew": {
+    "hash": "256199bb646c",
+    "date": "2026-11-11"
+  },
+  "homebrew/brew-autoremove": {
+    "hash": "cfd70c354f0c",
+    "date": "2026-11-11"
+  },
+  "homebrew/brew-bundle-dump": {
+    "hash": "124ef2300208",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-bundle-install": {
+    "hash": "da02f96df443",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-cask-install": {
+    "hash": "446027152f59",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-cleanup": {
+    "hash": "cdcb7a3e3ab4",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-config": {
+    "hash": "e3fbef19069c",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-deps": {
+    "hash": "eed0be82591b",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-doctor": {
+    "hash": "b2078b7d7c63",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-info": {
+    "hash": "ccdee02c4397",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-install": {
+    "hash": "9b3563879835",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-leaves": {
+    "hash": "86d34ace29f7",
+    "date": "2026-11-11"
+  },
+  "homebrew/brew-link": {
+    "hash": "5b34467bb1a1",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-list": {
+    "hash": "c7d18f52ed81",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-outdated": {
+    "hash": "3f09162f089e",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-pin": {
+    "hash": "3c7d7b50a999",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-search": {
+    "hash": "be87195a501b",
+    "date": "2026-11-11"
+  },
+  "homebrew/brew-services-list": {
+    "hash": "c1e181a2bb8e",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-services-start": {
+    "hash": "e9fe7cb7fbb9",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-services-stop": {
+    "hash": "860b6da698eb",
+    "date": "2026-11-11"
+  },
+  "homebrew/brew-tap": {
+    "hash": "0ce6008cd785",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-uninstall": {
+    "hash": "61db49e55973",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-untap": {
+    "hash": "5e45b8b797c1",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-update": {
+    "hash": "f6ef6b15d72f",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-upgrade": {
+    "hash": "4110f6d226d8",
+    "date": "2026-11-13"
+  },
+  "homebrew/brew-uses": {
+    "hash": "f1d65df0c161",
+    "date": "2026-11-13"
+  },
+  "homebrew/homebrew-exec": {
+    "hash": "5160d1e1e1eb",
+    "date": "2026-11-13"
+  },
+  "homebrew/homebrew-reinstall": {
+    "hash": "b165575956f1",
+    "date": "2026-11-13"
+  },
+  "homebrew/homebrew-shellenv": {
+    "hash": "d2599232f2da",
+    "date": "2026-11-13"
+  },
+  "homebrew/homebrew-trust": {
+    "hash": "6bc8d0aaf8a5",
+    "date": "2026-11-13"
+  },
+  "homebrew/homebrew-version-install": {
+    "hash": "d2824f99dcfc",
+    "date": "2026-11-13"
+  },
+  "homebrew/homebrew-vulns": {
+    "hash": "11d58d0391d9",
+    "date": "2026-11-13"
+  },
+  "kubernetes": {
+    "hash": "f4518f94cadb",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-annotate": {
+    "hash": "0e86094d35c2",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-api-resources": {
+    "hash": "5ef0b519c4fd",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-apply": {
+    "hash": "435f8e5e49c2",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-auth-can-i": {
+    "hash": "d16c57c54747",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-autoscale": {
+    "hash": "a78c7ec8ddbe",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-cluster-info": {
+    "hash": "9681d1c78173",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-config": {
+    "hash": "e5974b4d6200",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-config-get-contexts": {
+    "hash": "023e7d13decb",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-config-set-context": {
+    "hash": "a60ee2d1ec49",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-config-use-context": {
+    "hash": "87b96fe5096a",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-cordon": {
+    "hash": "4b41a5704097",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-cp": {
+    "hash": "9e11bd7a6c36",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-create": {
+    "hash": "1f49599e3818",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-create-configmap": {
+    "hash": "6f6ca94160b1",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-create-secret": {
+    "hash": "89523c1d8e65",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-debug": {
+    "hash": "6aba6e93b413",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-delete": {
+    "hash": "b95fbaa42da1",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-describe": {
+    "hash": "c87e3572b208",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-diff": {
+    "hash": "fa12424fe935",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-drain": {
+    "hash": "e5e698cb895b",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-edit": {
+    "hash": "8da6d4400c0b",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-events": {
+    "hash": "37db803b2c96",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-exec": {
+    "hash": "c45294b0d511",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-explain": {
+    "hash": "421cad0e0abf",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-expose": {
+    "hash": "646b1379dd2f",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-get": {
+    "hash": "34ee0fb5201b",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-kustomize": {
+    "hash": "5170ca52f493",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-label": {
+    "hash": "422b16423ec4",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-logs": {
+    "hash": "71a135181eb8",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-patch": {
+    "hash": "fb16d741c0a8",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-port-forward": {
+    "hash": "835ce760483b",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-rollout": {
+    "hash": "a2d52a82fc7c",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-rollout-history": {
+    "hash": "dd2a8090bcc6",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-rollout-restart": {
+    "hash": "9d5630982d4f",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-rollout-status": {
+    "hash": "85388abf5a05",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-rollout-undo": {
+    "hash": "a863120163f1",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-run": {
+    "hash": "13f9d3e3b08d",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-scale": {
+    "hash": "ef679873f4f3",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-set": {
+    "hash": "0aaabb9bafc2",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-taint": {
+    "hash": "896a20b04fd0",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-top": {
+    "hash": "ae39b5c5ab3d",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubectl-uncordon": {
+    "hash": "6dd135fea644",
+    "date": "2026-11-11"
+  },
+  "kubernetes/kubectl-wait": {
+    "hash": "d6a2b223e176",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubernetes-create-token": {
+    "hash": "6f0fcb2e4347",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubernetes-kuberc": {
+    "hash": "af1c5a0cd09b",
+    "date": "2026-11-13"
+  },
+  "kubernetes/kubernetes-plugin-list": {
+    "hash": "24de5c95faf1",
+    "date": "2026-11-13"
+  },
+  "laravel": {
+    "hash": "6a9a32fe06ef",
+    "date": "2026-11-13"
+  },
+  "laravel-go": {
+    "hash": "150af4d58b0d",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-cache-clear": {
+    "hash": "fa55e0221be8",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-cache-prune": {
+    "hash": "2bcc55b73363",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-db-seed": {
+    "hash": "d1c51554625d",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-dev": {
+    "hash": "b4d117e0da2c",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-feature-purge": {
+    "hash": "6ff5b5e452aa",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-install": {
+    "hash": "0cbd28838f57",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-key-generate": {
+    "hash": "648627565695",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-list": {
+    "hash": "c1810c4cf51d",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-make-command": {
+    "hash": "d2d546a4903d",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-make-job": {
+    "hash": "47095b7dab64",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-make-migration": {
+    "hash": "b8c31ba64580",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-migrate": {
+    "hash": "003a3f67c07f",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-migrate-fresh": {
+    "hash": "30dc2835323a",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-migrate-status": {
+    "hash": "922474b0619e",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-new": {
+    "hash": "b2875d1e221e",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-clear": {
+    "hash": "884b404f00e5",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-continue": {
+    "hash": "ce5c3b97d9b5",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-failed": {
+    "hash": "e1ba13c7f890",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-flush": {
+    "hash": "24747f3c2fdc",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-forget": {
+    "hash": "0e1e807e9569",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-pause": {
+    "hash": "14b7ed7e895f",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-prune-batches": {
+    "hash": "cd3ba1aa68b6",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-restart": {
+    "hash": "5e7bc44f5660",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-retry": {
+    "hash": "bbd2ae4ba68f",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-retry-batch": {
+    "hash": "e75210350cbb",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-queue-work": {
+    "hash": "86bf69d42346",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-reverb-start": {
+    "hash": "b6adaae72637",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-route-list": {
+    "hash": "38cafc729210",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-schedule-clear-cache": {
+    "hash": "2f3f9e409065",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-schedule-interrupt": {
+    "hash": "4487b4bf50b4",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-schedule-list": {
+    "hash": "32c1f1f3af90",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-schedule-run": {
+    "hash": "4ac1c73e26d7",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-schedule-work": {
+    "hash": "3029a7391a33",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-schema-dump": {
+    "hash": "c06d4b8fbd78",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-search-delete-index": {
+    "hash": "3309cdc26e77",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-search-flush": {
+    "hash": "d222b3c856da",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-search-import": {
+    "hash": "4713eb3376a7",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-search-index": {
+    "hash": "810c5ab4ac12",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-serve": {
+    "hash": "89554a095b43",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-vendor-publish": {
+    "hash": "8b86b4c5603d",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-workflow-cancel": {
+    "hash": "d6287ac489e0",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-workflow-list": {
+    "hash": "a2ca6b4379c2",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-workflow-prune": {
+    "hash": "cb7796e026f8",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-workflow-recover": {
+    "hash": "0e7a9750a6e1",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-workflow-retry": {
+    "hash": "1aa244e9d378",
+    "date": "2026-12-10"
+  },
+  "laravel-go/laravel-go-workflow-show": {
+    "hash": "95d581980be7",
+    "date": "2026-12-10"
+  },
+  "laravel-rust": {
+    "hash": "fc0017bd944c",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-cache-clear": {
+    "hash": "3d15c8fe458d",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-cache-prune": {
+    "hash": "2a7e7080be1f",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-db-seed": {
+    "hash": "a6766c6d54f6",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-dev": {
+    "hash": "b1a5b0e6af26",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-feature-purge": {
+    "hash": "d09997bd438c",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-install": {
+    "hash": "33402935a782",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-key-generate": {
+    "hash": "4dcf62263eb7",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-list": {
+    "hash": "4cec38616735",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-make-migration": {
+    "hash": "171e867dcd63",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-migrate": {
+    "hash": "b6fad1c3aefe",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-migrate-fresh": {
+    "hash": "3e72e58524c2",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-migrate-status": {
+    "hash": "0182a13fc06a",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-new": {
+    "hash": "abff04c2a90d",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-clear": {
+    "hash": "23ce11e4e58a",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-continue": {
+    "hash": "f7f32ac3733f",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-failed": {
+    "hash": "bbd81e64329c",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-flush": {
+    "hash": "f1844e1a2a7b",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-forget": {
+    "hash": "ccce6784516a",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-pause": {
+    "hash": "0036a56b6a43",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-prune-batches": {
+    "hash": "acc8c61f3777",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-restart": {
+    "hash": "0fe208ba82d7",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-retry": {
+    "hash": "49ffe5785075",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-retry-batch": {
+    "hash": "bf57b8744f48",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-queue-work": {
+    "hash": "cb17bb382a80",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-reverb-start": {
+    "hash": "f1700e67d711",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-route-list": {
+    "hash": "0766e02d6a15",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-schedule-clear-cache": {
+    "hash": "75f762c8e7cc",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-schedule-interrupt": {
+    "hash": "a5b9df2100e7",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-schedule-list": {
+    "hash": "904bd59fc4d0",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-schedule-run": {
+    "hash": "95cdbbb741d0",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-schedule-work": {
+    "hash": "5da0bfe86161",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-schema-dump": {
+    "hash": "15318ec20833",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-search-delete-index": {
+    "hash": "5be26abe9a98",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-search-flush": {
+    "hash": "456df1b043ea",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-search-import": {
+    "hash": "4758fb7bb1e2",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-search-index": {
+    "hash": "c053293d0bb3",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-serve": {
+    "hash": "9bada586c3f2",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-workflow-cancel": {
+    "hash": "00c80b1dc762",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-workflow-list": {
+    "hash": "28c588dfe53b",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-workflow-prune": {
+    "hash": "7145db4159ae",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-workflow-recover": {
+    "hash": "593855118ed5",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-workflow-retry": {
+    "hash": "bd846762492a",
+    "date": "2026-12-10"
+  },
+  "laravel-rust/laravel-rust-workflow-show": {
+    "hash": "403ab673a4c4",
+    "date": "2026-12-10"
+  },
+  "laravel/artisan-about": {
+    "hash": "1289647322d3",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-cache-clear": {
+    "hash": "c5ed815d5cdd",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-channel-list": {
+    "hash": "58b7cb730cf3",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-config-cache": {
+    "hash": "fe4eb465fb2d",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-config-publish": {
+    "hash": "ede73f49954f",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-config-show": {
+    "hash": "68fecc10f722",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-db": {
+    "hash": "00477c56f966",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-db-monitor": {
+    "hash": "bf82480a1d6d",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-db-seed": {
+    "hash": "ea9f5c597523",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-db-show": {
+    "hash": "6a8c518aaa8e",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-db-table": {
+    "hash": "686d63c5a601",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-db-wipe": {
+    "hash": "f5df0d6f601a",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-dev": {
+    "hash": "00bccc05f6eb",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-down": {
+    "hash": "fba09654dbb2",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-env-encrypt": {
+    "hash": "bb5c492c22d0",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-event-list": {
+    "hash": "d8fec31ecc9d",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-inspire": {
+    "hash": "d9c9f447a092",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-install-api": {
+    "hash": "cf273d674725",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-install-broadcasting": {
+    "hash": "df7c1e2c2b6d",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-key-generate": {
+    "hash": "131556b83ded",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-lang-publish": {
+    "hash": "edcc695b9cb5",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-cast": {
+    "hash": "187563004c97",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-class": {
+    "hash": "d61699c76185",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-command": {
+    "hash": "80ebc731ff25",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-component": {
+    "hash": "d6f920a3274d",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-controller": {
+    "hash": "a2596c74c64e",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-enum": {
+    "hash": "17c4478ea568",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-event": {
+    "hash": "2dd3381dfa6a",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-exception": {
+    "hash": "6af4fed0d5dc",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-factory": {
+    "hash": "ba0a2a7ac3e0",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-job": {
+    "hash": "9dbcc55c2dbf",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-listener": {
+    "hash": "ad4dc800f30d",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-mail": {
+    "hash": "32a63127546b",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-middleware": {
+    "hash": "56dac36687c5",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-migration": {
+    "hash": "f551c4bf29db",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-model": {
+    "hash": "e079c338fbf9",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-notification": {
+    "hash": "4dcc5269d106",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-observer": {
+    "hash": "fa87e52bb2ea",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-policy": {
+    "hash": "722c93102913",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-provider": {
+    "hash": "ff37d5921867",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-queue-table": {
+    "hash": "cb4129f9b9aa",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-request": {
+    "hash": "5e03f73520ad",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-resource": {
+    "hash": "be4d8e1e4455",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-rule": {
+    "hash": "c8d3194d15d4",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-scope": {
+    "hash": "5cee3631090d",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-make-seeder": {
+    "hash": "d4109b1a5d3c",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-test": {
+    "hash": "188a2daf42ba",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-make-view": {
+    "hash": "ee2067b0b467",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-migrate": {
+    "hash": "cc6fc2431e41",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-migrate-fresh": {
+    "hash": "c8cde86d0ad2",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-migrate-refresh": {
+    "hash": "761a860a9bd8",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-migrate-rollback": {
+    "hash": "abf8f7ff7b5d",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-migrate-status": {
+    "hash": "7ca2a77ddd3d",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-model-prune": {
+    "hash": "835160454cdb",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-model-show": {
+    "hash": "998a8331e084",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-optimize": {
+    "hash": "bc4c9305ed6e",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-optimize-clear": {
+    "hash": "8340e39464d9",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-pail": {
+    "hash": "fd5f2a5be4fd",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-queue-clear": {
+    "hash": "800793d5814a",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-queue-failed": {
+    "hash": "08678e4593dc",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-queue-flush": {
+    "hash": "543acca6ab30",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-queue-monitor": {
+    "hash": "c0fb0eff6436",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-queue-pause": {
+    "hash": "69c440153909",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-queue-prune-failed": {
+    "hash": "77062566d4f5",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-queue-restart": {
+    "hash": "b41134af8805",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-queue-retry": {
+    "hash": "749f709a29c3",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-queue-work": {
+    "hash": "16be75e6fceb",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-reload": {
+    "hash": "706cec06c05f",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-reverb-start": {
+    "hash": "cb3c21cee710",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-route-cache": {
+    "hash": "4bf5ed9cbf42",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-route-list": {
+    "hash": "a5f6fd9a65b3",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-schedule-list": {
+    "hash": "ab9bd577188c",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-schedule-pause": {
+    "hash": "54a360c4d4dd",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-schedule-run": {
+    "hash": "14d8de3874a9",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-schedule-test": {
+    "hash": "9b49b777ad03",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-schedule-work": {
+    "hash": "811444c1554d",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-schema-dump": {
+    "hash": "81bba5a36f65",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-serve": {
+    "hash": "67187ccf9327",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-storage-link": {
+    "hash": "253ff17e2551",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-storage-unlink": {
+    "hash": "be13f585ad5f",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-stub-publish": {
+    "hash": "490abe63d4a9",
+    "date": "2026-11-13"
+  },
+  "laravel/artisan-test": {
+    "hash": "9aaf857f00cf",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-tinker": {
+    "hash": "b869a91ca889",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-up": {
+    "hash": "05e6e8760f70",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-vendor-publish": {
+    "hash": "c4f09fcef253",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-view-cache": {
+    "hash": "d2333780cb05",
+    "date": "2026-11-11"
+  },
+  "laravel/artisan-view-clear": {
+    "hash": "0762e63d8ced",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-ai-make-agent": {
+    "hash": "e42271929d42",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-boost": {
+    "hash": "0372488da6dc",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-breeze-install": {
+    "hash": "37b9dd867162",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-dusk": {
+    "hash": "d394d6915e13",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-folio": {
+    "hash": "2f267491f610",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-horizon": {
+    "hash": "64f9bb5c84f8",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-horizon-continue": {
+    "hash": "d4935f46d3a5",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-horizon-install": {
+    "hash": "2f3d78b69b6c",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-horizon-pause": {
+    "hash": "573c643e86cc",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-horizon-status": {
+    "hash": "cd69164b7573",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-horizon-terminate": {
+    "hash": "1724c23aa50f",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-mcp": {
+    "hash": "3b5c367db139",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-new": {
+    "hash": "2887d7acb973",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-octane": {
+    "hash": "c5655ec80a5e",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-passport-client": {
+    "hash": "31b5df4b381e",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-passport-install": {
+    "hash": "a5ef7a17a1b1",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-passport-keys": {
+    "hash": "803bb83d475e",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-pennant": {
+    "hash": "87248b380d78",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-pint": {
+    "hash": "cba7d802d033",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-pulse-check": {
+    "hash": "04b48572d8a8",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-pulse-clear": {
+    "hash": "b056227ca6a1",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-pulse-install": {
+    "hash": "c8629a7b25b9",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-pulse-work": {
+    "hash": "9a2c2bfe896c",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-reverb-install": {
+    "hash": "327d4a003a67",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-sail-install": {
+    "hash": "56ac4061dda6",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-sail-publish": {
+    "hash": "2286cbfd8b3a",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-sanctum-prune": {
+    "hash": "aabb8b07edeb",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-scout-flush": {
+    "hash": "2bd8a4fee186",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-scout-import": {
+    "hash": "a6ea92da1b10",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-socialite": {
+    "hash": "5dfd71773a07",
+    "date": "2026-11-13"
+  },
+  "laravel/laravel-telescope-clear": {
+    "hash": "7c2e5d8eb76b",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-telescope-install": {
+    "hash": "2dbcc783a808",
+    "date": "2026-11-11"
+  },
+  "laravel/laravel-telescope-prune": {
+    "hash": "e1c19d24708d",
+    "date": "2026-11-11"
+  },
+  "linux": {
+    "hash": "f9df6e453c01",
+    "date": "2026-11-11"
+  },
+  "linux/alias": {
+    "hash": "730cfed2b72d",
+    "date": "2026-11-11"
+  },
+  "linux/awk": {
+    "hash": "7524fb069a90",
+    "date": "2026-11-11"
+  },
+  "linux/base64": {
+    "hash": "c88b44414b9f",
+    "date": "2026-11-11"
+  },
+  "linux/cat": {
+    "hash": "8d48dceeb910",
+    "date": "2026-11-11"
+  },
+  "linux/cd": {
+    "hash": "bf7877b77dc4",
+    "date": "2026-11-11"
+  },
+  "linux/chgrp": {
+    "hash": "7afa813fbf7b",
+    "date": "2026-11-11"
+  },
+  "linux/chmod": {
+    "hash": "c0671b655df9",
+    "date": "2026-11-11"
+  },
+  "linux/chown": {
+    "hash": "ad19814c5974",
+    "date": "2026-11-11"
+  },
+  "linux/cp": {
+    "hash": "f21fd8ee9e7d",
+    "date": "2026-11-13"
+  },
+  "linux/crontab": {
+    "hash": "a6214ba8d7ba",
+    "date": "2026-11-11"
+  },
+  "linux/curl": {
+    "hash": "394411efb430",
+    "date": "2026-11-11"
+  },
+  "linux/cut": {
+    "hash": "51d07c9d9bce",
+    "date": "2026-11-11"
+  },
+  "linux/df": {
+    "hash": "7dfe9bb4863e",
+    "date": "2026-11-13"
+  },
+  "linux/diff": {
+    "hash": "d9e5cf3c16a9",
+    "date": "2026-11-11"
+  },
+  "linux/dig": {
+    "hash": "2b3ede2322ce",
+    "date": "2026-11-13"
+  },
+  "linux/du": {
+    "hash": "08ab757d99e2",
+    "date": "2026-11-11"
+  },
+  "linux/echo": {
+    "hash": "21c5df5bafe5",
+    "date": "2026-11-11"
+  },
+  "linux/env": {
+    "hash": "421475a05a8d",
+    "date": "2026-11-11"
+  },
+  "linux/export": {
+    "hash": "7c270f644323",
+    "date": "2026-11-11"
+  },
+  "linux/fd": {
+    "hash": "e67f8a8db782",
+    "date": "2026-11-11"
+  },
+  "linux/find": {
+    "hash": "ee73453a61d4",
+    "date": "2026-11-11"
+  },
+  "linux/free": {
+    "hash": "766a64b58e1b",
+    "date": "2026-11-11"
+  },
+  "linux/grep": {
+    "hash": "d9a23e0fb244",
+    "date": "2026-11-13"
+  },
+  "linux/gzip": {
+    "hash": "79a544af8097",
+    "date": "2026-11-11"
+  },
+  "linux/head": {
+    "hash": "5d68eff63912",
+    "date": "2026-11-11"
+  },
+  "linux/history": {
+    "hash": "5fd5f9bec3b3",
+    "date": "2026-11-11"
+  },
+  "linux/htop": {
+    "hash": "4810c9699525",
+    "date": "2026-11-11"
+  },
+  "linux/ip": {
+    "hash": "50a0fd40e187",
+    "date": "2026-11-13"
+  },
+  "linux/journalctl": {
+    "hash": "29be91ab92d0",
+    "date": "2026-11-13"
+  },
+  "linux/jq": {
+    "hash": "be023f7500c3",
+    "date": "2026-11-11"
+  },
+  "linux/kill": {
+    "hash": "dbe6891af1c5",
+    "date": "2026-11-11"
+  },
+  "linux/less": {
+    "hash": "a4d1bf78617d",
+    "date": "2026-11-11"
+  },
+  "linux/linux-apt": {
+    "hash": "f0353ae78e9f",
+    "date": "2026-11-13"
+  },
+  "linux/linux-dmesg": {
+    "hash": "03095021db18",
+    "date": "2026-11-13"
+  },
+  "linux/linux-dnf": {
+    "hash": "e8328556aae1",
+    "date": "2026-11-13"
+  },
+  "linux/linux-hostnamectl": {
+    "hash": "3095e10b1a2f",
+    "date": "2026-11-13"
+  },
+  "linux/linux-lsblk": {
+    "hash": "d6ce15170d6c",
+    "date": "2026-11-13"
+  },
+  "linux/linux-mount": {
+    "hash": "2a5bacd36429",
+    "date": "2026-11-13"
+  },
+  "linux/linux-resolvectl": {
+    "hash": "89e8499f78ba",
+    "date": "2026-11-13"
+  },
+  "linux/linux-stat": {
+    "hash": "885b7d4b3b6e",
+    "date": "2026-11-13"
+  },
+  "linux/linux-timedatectl": {
+    "hash": "99440f2400b0",
+    "date": "2026-11-13"
+  },
+  "linux/ln": {
+    "hash": "0599ea39dd56",
+    "date": "2026-11-11"
+  },
+  "linux/locate": {
+    "hash": "f9831f407bad",
+    "date": "2026-11-11"
+  },
+  "linux/ls": {
+    "hash": "47fd69d190bb",
+    "date": "2026-11-11"
+  },
+  "linux/lsof": {
+    "hash": "89be51e57319",
+    "date": "2026-11-11"
+  },
+  "linux/mkdir": {
+    "hash": "a165fe4367fb",
+    "date": "2026-11-11"
+  },
+  "linux/more": {
+    "hash": "0dd0eb7c941d",
+    "date": "2026-11-11"
+  },
+  "linux/mv": {
+    "hash": "d35407d38659",
+    "date": "2026-11-13"
+  },
+  "linux/nc": {
+    "hash": "b56513373aad",
+    "date": "2026-11-11"
+  },
+  "linux/netstat": {
+    "hash": "e9136ce46b14",
+    "date": "2026-11-13"
+  },
+  "linux/nohup": {
+    "hash": "4e76645855b7",
+    "date": "2026-11-11"
+  },
+  "linux/nslookup": {
+    "hash": "192bfee8ceb4",
+    "date": "2026-11-11"
+  },
+  "linux/passwd": {
+    "hash": "4a7b94fbc139",
+    "date": "2026-11-11"
+  },
+  "linux/ping": {
+    "hash": "635cdc277905",
+    "date": "2026-11-11"
+  },
+  "linux/pkill": {
+    "hash": "07876605c366",
+    "date": "2026-11-11"
+  },
+  "linux/ps": {
+    "hash": "63a2efc6fd18",
+    "date": "2026-11-11"
+  },
+  "linux/pwd": {
+    "hash": "89d44359c346",
+    "date": "2026-11-11"
+  },
+  "linux/rename": {
+    "hash": "cc77316cec34",
+    "date": "2026-11-11"
+  },
+  "linux/rg": {
+    "hash": "58f1f7d95c69",
+    "date": "2026-11-11"
+  },
+  "linux/rm": {
+    "hash": "839034db9249",
+    "date": "2026-11-11"
+  },
+  "linux/rmdir": {
+    "hash": "89a28c23c37d",
+    "date": "2026-11-11"
+  },
+  "linux/rsync": {
+    "hash": "6aefd68a01fc",
+    "date": "2026-11-11"
+  },
+  "linux/scp": {
+    "hash": "c993decc4860",
+    "date": "2026-11-13"
+  },
+  "linux/sed": {
+    "hash": "3534bcd780f4",
+    "date": "2026-11-11"
+  },
+  "linux/service": {
+    "hash": "5cdfcd60d48e",
+    "date": "2026-11-13"
+  },
+  "linux/sftp": {
+    "hash": "19ea7039a7f0",
+    "date": "2026-11-11"
+  },
+  "linux/sha256sum": {
+    "hash": "4863380d3eb3",
+    "date": "2026-11-11"
+  },
+  "linux/sort": {
+    "hash": "6ece806e7b21",
+    "date": "2026-11-11"
+  },
+  "linux/ss": {
+    "hash": "e8c802cb068e",
+    "date": "2026-11-11"
+  },
+  "linux/ssh": {
+    "hash": "138342558209",
+    "date": "2026-11-11"
+  },
+  "linux/sudo": {
+    "hash": "283645a81fce",
+    "date": "2026-11-13"
+  },
+  "linux/systemctl": {
+    "hash": "7ed232133715",
+    "date": "2026-11-13"
+  },
+  "linux/tail": {
+    "hash": "25297dfe0dc3",
+    "date": "2026-11-11"
+  },
+  "linux/tar": {
+    "hash": "5d6372b8310b",
+    "date": "2026-11-11"
+  },
+  "linux/tee": {
+    "hash": "f20ca0db188d",
+    "date": "2026-11-11"
+  },
+  "linux/top": {
+    "hash": "fbef615b138b",
+    "date": "2026-11-11"
+  },
+  "linux/touch": {
+    "hash": "0a0c19abb207",
+    "date": "2026-11-11"
+  },
+  "linux/tr": {
+    "hash": "c45c61920ad1",
+    "date": "2026-11-11"
+  },
+  "linux/traceroute": {
+    "hash": "16c652181832",
+    "date": "2026-11-11"
+  },
+  "linux/tree": {
+    "hash": "bf5d74440327",
+    "date": "2026-11-11"
+  },
+  "linux/uname": {
+    "hash": "9ab2e0d6798b",
+    "date": "2026-11-11"
+  },
+  "linux/uniq": {
+    "hash": "24743a4fd472",
+    "date": "2026-11-11"
+  },
+  "linux/unzip": {
+    "hash": "03fc9da05136",
+    "date": "2026-11-11"
+  },
+  "linux/uptime": {
+    "hash": "fd5eea981d26",
+    "date": "2026-11-11"
+  },
+  "linux/useradd": {
+    "hash": "7d61035e58e1",
+    "date": "2026-11-11"
+  },
+  "linux/usermod": {
+    "hash": "695401220530",
+    "date": "2026-11-11"
+  },
+  "linux/vmstat": {
+    "hash": "be1b4a3ebc5c",
+    "date": "2026-11-11"
+  },
+  "linux/watch": {
+    "hash": "16cbef4fab19",
+    "date": "2026-11-11"
+  },
+  "linux/wc": {
+    "hash": "dac4d8543724",
+    "date": "2026-11-11"
+  },
+  "linux/wget": {
+    "hash": "52cd4b772fcc",
+    "date": "2026-11-13"
+  },
+  "linux/which": {
+    "hash": "69c4240193ec",
+    "date": "2026-11-11"
+  },
+  "linux/whoami": {
+    "hash": "f15713ea7d3a",
+    "date": "2026-11-11"
+  },
+  "linux/xargs": {
+    "hash": "efc10b6c9c5c",
+    "date": "2026-11-11"
+  },
+  "linux/zip": {
+    "hash": "ebe11ade003d",
+    "date": "2026-11-11"
+  },
+  "mongodb": {
+    "hash": "085dccceab47",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-aggregate": {
+    "hash": "db9c3ed3a98a",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongo-count": {
+    "hash": "b1d757667a7a",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-create-index": {
+    "hash": "0517f8f8a2e6",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-create-user": {
+    "hash": "a7f8fc76c27b",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-current-op": {
+    "hash": "d4c39807504c",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongo-delete": {
+    "hash": "cf0bce776de6",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongo-drop": {
+    "hash": "e96b761e638c",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongo-drop-index": {
+    "hash": "22002e75da2b",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-explain": {
+    "hash": "60f1bb8915d1",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-find": {
+    "hash": "dcb22e5e0ab1",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongo-find-one": {
+    "hash": "1ccf8bdb636d",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-get-indexes": {
+    "hash": "151b1b0ca162",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-insert": {
+    "hash": "39fed3c6c590",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-rs-admin": {
+    "hash": "42fdcb712771",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongo-rs-status": {
+    "hash": "49786983af5e",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-show-collections": {
+    "hash": "c95027968485",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongo-show-dbs": {
+    "hash": "27ff24c8bd91",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-stats": {
+    "hash": "bbe289954bf5",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongo-update": {
+    "hash": "ffe69ae8aa42",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongo-use": {
+    "hash": "d1b0acec82f5",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongodb-find-one-and-update": {
+    "hash": "ec534a85b969",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongodb-mongostat": {
+    "hash": "0192fff78497",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongodb-profiler": {
+    "hash": "efa26226f036",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongodb-schema-validation": {
+    "hash": "cfcaf73e9919",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongodb-set-fcv": {
+    "hash": "425a72459264",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongodb-watch": {
+    "hash": "c99fc6c17eef",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongodump": {
+    "hash": "ad49c1994008",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongoexport": {
+    "hash": "afb716000da4",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongoimport": {
+    "hash": "7a260cbd473a",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongorestore": {
+    "hash": "c77e95f93713",
+    "date": "2026-11-13"
+  },
+  "mongodb/mongosh-connect": {
+    "hash": "da72afd387d4",
+    "date": "2026-11-11"
+  },
+  "mongodb/mongosh-eval": {
+    "hash": "44e33f11cb5f",
+    "date": "2026-11-13"
+  },
+  "mysql": {
+    "hash": "2d744c747ee4",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-alter-user": {
+    "hash": "a8ba6b3626f1",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-binary-logs": {
+    "hash": "583272fc40ac",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-change-replication-source": {
+    "hash": "b7ddf770cb6b",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-config-editor": {
+    "hash": "2b7455124245",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-connect": {
+    "hash": "00f492a086a4",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-create-database": {
+    "hash": "f88b5f4a17f5",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-create-user": {
+    "hash": "4832aa60c861",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-describe": {
+    "hash": "fda3995f1495",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-drop-database": {
+    "hash": "da97f65ee148",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-drop-user": {
+    "hash": "8b1c06ac90f9",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-execute": {
+    "hash": "35107f393ae9",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-explain": {
+    "hash": "afc6179a5ea2",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-explain-analyze": {
+    "hash": "a2aa98e1210d",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-grant": {
+    "hash": "f4abb2c4604a",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-load-data": {
+    "hash": "2b05965ab5cc",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-restore": {
+    "hash": "a5b88ac67719",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-revoke": {
+    "hash": "4eff64d373ca",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-secure-installation": {
+    "hash": "a97c92e7c30c",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-service": {
+    "hash": "3fc95708cebb",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-set-global": {
+    "hash": "1d5ff89f6185",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-show-create-table": {
+    "hash": "93bf5600dbef",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-show-databases": {
+    "hash": "abfa7b00feff",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-show-grants": {
+    "hash": "8448516ce0ad",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-show-processlist": {
+    "hash": "e6f2e5ec831d",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-show-replica-status": {
+    "hash": "66a515732cf6",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-show-status": {
+    "hash": "cd176a8a556f",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-show-tables": {
+    "hash": "809bded05edd",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-show-variables": {
+    "hash": "f81f2b84331c",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-slow-query-log": {
+    "hash": "c871c7e85106",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-sys-schema": {
+    "hash": "ac7adb239d16",
+    "date": "2026-11-13"
+  },
+  "mysql/mysql-table-sizes": {
+    "hash": "c4bfef76c36e",
+    "date": "2026-11-11"
+  },
+  "mysql/mysql-use": {
+    "hash": "e751275e6d0a",
+    "date": "2026-11-11"
+  },
+  "mysql/mysqladmin": {
+    "hash": "335a3b7fb6f8",
+    "date": "2026-11-11"
+  },
+  "mysql/mysqlcheck": {
+    "hash": "09955bb4b3a1",
+    "date": "2026-11-11"
+  },
+  "mysql/mysqldump": {
+    "hash": "6336b39b43ea",
+    "date": "2026-11-13"
+  },
+  "mysql/mysqlsh": {
+    "hash": "1e474cf829eb",
+    "date": "2026-11-13"
+  },
+  "nextjs": {
+    "hash": "b5e78eba91bc",
+    "date": "2026-11-11"
+  },
+  "nextjs/nextjs-analyze": {
+    "hash": "796bcf672cf7",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-build": {
+    "hash": "11e48fe299f5",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-build-standalone": {
+    "hash": "f25461b02ab1",
+    "date": "2026-11-11"
+  },
+  "nextjs/nextjs-build-static-export": {
+    "hash": "95851c3f6cfe",
+    "date": "2026-11-11"
+  },
+  "nextjs/nextjs-codemod-upgrade": {
+    "hash": "4754e1a652d9",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-create": {
+    "hash": "bbf6404441f5",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-create-typescript": {
+    "hash": "e82268c4bbb4",
+    "date": "2026-11-11"
+  },
+  "nextjs/nextjs-dev": {
+    "hash": "360bc718a98f",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-dev-inspect": {
+    "hash": "d76a702b6951",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-dev-turbo": {
+    "hash": "5a51a3f096b5",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-env-check": {
+    "hash": "d06ac411478d",
+    "date": "2026-11-11"
+  },
+  "nextjs/nextjs-experimental-https": {
+    "hash": "fba017d72df0",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-info": {
+    "hash": "fdf7b571bb88",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-lint": {
+    "hash": "e886f4a094a5",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-start": {
+    "hash": "ecb9b71df053",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-telemetry": {
+    "hash": "5f0558897559",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-typegen": {
+    "hash": "8d096c3cf72b",
+    "date": "2026-11-13"
+  },
+  "nextjs/nextjs-upgrade": {
+    "hash": "55bf6b47dcd7",
+    "date": "2026-11-13"
+  },
+  "nginx": {
+    "hash": "6c9e4c498fbd",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-access-log": {
+    "hash": "fb66412367cd",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-acme": {
+    "hash": "e86baeb053fb",
+    "date": "2026-11-13"
+  },
+  "nginx/nginx-basic-auth": {
+    "hash": "99141ec47ba1",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-client-max-body-size": {
+    "hash": "5cc5cb4c1ac0",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-config-file": {
+    "hash": "35d179fae29d",
+    "date": "2026-11-13"
+  },
+  "nginx/nginx-dump-config": {
+    "hash": "244d6578e34a",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-enable-site": {
+    "hash": "86f92d901258",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-error-log": {
+    "hash": "fc9f9724855d",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-gzip": {
+    "hash": "64f352b61097",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-http3": {
+    "hash": "8b7c5aaf968b",
+    "date": "2026-11-13"
+  },
+  "nginx/nginx-https-redirect": {
+    "hash": "d9566e44e77e",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-php-fpm": {
+    "hash": "6875dfd24d46",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-rate-limit": {
+    "hash": "97794d3aa377",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-reload": {
+    "hash": "022db26cb296",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-reverse-proxy": {
+    "hash": "fb9b293d1860",
+    "date": "2026-11-13"
+  },
+  "nginx/nginx-server-block": {
+    "hash": "2a674b5ce840",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-signals": {
+    "hash": "27bb69b85629",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-ssl": {
+    "hash": "9b334c67c6be",
+    "date": "2026-11-13"
+  },
+  "nginx/nginx-static-caching": {
+    "hash": "0477eb2f66bb",
+    "date": "2026-11-13"
+  },
+  "nginx/nginx-systemctl": {
+    "hash": "e0d2eee11ff1",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-test": {
+    "hash": "d0983576e69f",
+    "date": "2026-11-11"
+  },
+  "nginx/nginx-version": {
+    "hash": "64928c033c57",
+    "date": "2026-11-13"
+  },
+  "nginx/nginx-websocket-proxy": {
+    "hash": "b123c13e2bb6",
+    "date": "2026-11-13"
+  },
+  "npm": {
+    "hash": "d95ba22ae23b",
+    "date": "2026-11-11"
+  },
+  "npm/npm-audit": {
+    "hash": "f435f5b70c73",
+    "date": "2026-11-13"
+  },
+  "npm/npm-cache": {
+    "hash": "c9c01dd47f54",
+    "date": "2026-11-13"
+  },
+  "npm/npm-ci": {
+    "hash": "3d5838694f82",
+    "date": "2026-11-13"
+  },
+  "npm/npm-dedupe": {
+    "hash": "1694f987c68a",
+    "date": "2026-11-11"
+  },
+  "npm/npm-dist-tag": {
+    "hash": "73690513512b",
+    "date": "2026-11-13"
+  },
+  "npm/npm-doctor": {
+    "hash": "2ef511d06c0e",
+    "date": "2026-11-11"
+  },
+  "npm/npm-exec": {
+    "hash": "6c6212c378e6",
+    "date": "2026-11-13"
+  },
+  "npm/npm-explain": {
+    "hash": "b34af34e4a7c",
+    "date": "2026-11-11"
+  },
+  "npm/npm-fund": {
+    "hash": "13769c2c499b",
+    "date": "2026-11-11"
+  },
+  "npm/npm-init": {
+    "hash": "411bab3d526d",
+    "date": "2026-11-13"
+  },
+  "npm/npm-install": {
+    "hash": "931be5a084dd",
+    "date": "2026-11-13"
+  },
+  "npm/npm-install-scripts": {
+    "hash": "8c20cce1ec3b",
+    "date": "2026-11-13"
+  },
+  "npm/npm-link": {
+    "hash": "4e1a9b622c8a",
+    "date": "2026-11-13"
+  },
+  "npm/npm-list": {
+    "hash": "5ea647dd5ab4",
+    "date": "2026-11-11"
+  },
+  "npm/npm-login": {
+    "hash": "04c4e5046938",
+    "date": "2026-11-13"
+  },
+  "npm/npm-outdated": {
+    "hash": "1b11ac440925",
+    "date": "2026-11-11"
+  },
+  "npm/npm-patch": {
+    "hash": "9986214efd83",
+    "date": "2026-11-13"
+  },
+  "npm/npm-pkg": {
+    "hash": "74762e61857b",
+    "date": "2026-11-13"
+  },
+  "npm/npm-prune": {
+    "hash": "a559f175a84b",
+    "date": "2026-11-13"
+  },
+  "npm/npm-publish": {
+    "hash": "4ce01a794afc",
+    "date": "2026-11-13"
+  },
+  "npm/npm-query": {
+    "hash": "b5872648d69e",
+    "date": "2026-11-11"
+  },
+  "npm/npm-rebuild": {
+    "hash": "70119d24399c",
+    "date": "2026-11-13"
+  },
+  "npm/npm-run": {
+    "hash": "17c23e47f502",
+    "date": "2026-11-11"
+  },
+  "npm/npm-sbom": {
+    "hash": "1d38e4d36679",
+    "date": "2026-11-13"
+  },
+  "npm/npm-search": {
+    "hash": "7dacc57256d2",
+    "date": "2026-11-11"
+  },
+  "npm/npm-stage": {
+    "hash": "bf8b9c0f2f37",
+    "date": "2026-11-13"
+  },
+  "npm/npm-trust": {
+    "hash": "e212786fe6d2",
+    "date": "2026-11-13"
+  },
+  "npm/npm-uninstall": {
+    "hash": "939435be4fc5",
+    "date": "2026-11-13"
+  },
+  "npm/npm-update": {
+    "hash": "78ac1c055aeb",
+    "date": "2026-11-11"
+  },
+  "npm/npm-version": {
+    "hash": "4ae8f8739a63",
+    "date": "2026-11-11"
+  },
+  "npm/npm-view": {
+    "hash": "1a25ee6b8375",
+    "date": "2026-11-13"
+  },
+  "npm/npm-whoami": {
+    "hash": "6decb51415c3",
+    "date": "2026-11-11"
+  },
+  "pnpm": {
+    "hash": "09594085d306",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-add": {
+    "hash": "87dc8301e6fb",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-approve-builds": {
+    "hash": "b26ddf3eafdd",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-audit": {
+    "hash": "11fdfd6e89d7",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-ci": {
+    "hash": "8518dac61de9",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-clean": {
+    "hash": "c88c13aa1c49",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-config": {
+    "hash": "47df8f74cbc7",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-create": {
+    "hash": "669eb91b4929",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-dedupe": {
+    "hash": "91938030439a",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-dlx": {
+    "hash": "aaec416912f0",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-env-use": {
+    "hash": "af545625e4b5",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-exec": {
+    "hash": "9c22a18c7849",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-filter": {
+    "hash": "2ce3804e4f07",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-init": {
+    "hash": "041ae682edf8",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-install": {
+    "hash": "466ebef83510",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-link": {
+    "hash": "775f02947bd2",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-list": {
+    "hash": "f9932a2bb2d6",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-outdated": {
+    "hash": "8ee64930dda5",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-pack": {
+    "hash": "286c571e66c8",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-patch": {
+    "hash": "c8aefe922ffb",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-peers-check": {
+    "hash": "4617d1d282e5",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-publish": {
+    "hash": "79279c467fe9",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-rebuild": {
+    "hash": "d29a70f0ed2d",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-recursive": {
+    "hash": "64e8973c0028",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-remove": {
+    "hash": "2ff704dcc9ad",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-run": {
+    "hash": "088332216504",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-runtime": {
+    "hash": "675fd7f03796",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-sbom": {
+    "hash": "8b47cd34eb81",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-self-update": {
+    "hash": "da836286b5b4",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-store-path": {
+    "hash": "f838d5b72102",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-store-prune": {
+    "hash": "55bccac41ff1",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-update": {
+    "hash": "7bc5bbc87729",
+    "date": "2026-11-11"
+  },
+  "pnpm/pnpm-view": {
+    "hash": "9cbb83f5ca46",
+    "date": "2026-11-13"
+  },
+  "pnpm/pnpm-why": {
+    "hash": "02c883417fe5",
+    "date": "2026-11-11"
+  },
+  "postgresql": {
+    "hash": "282095ddd8bd",
+    "date": "2026-11-11"
+  },
+  "postgresql/createdb": {
+    "hash": "4bcc091f695e",
+    "date": "2026-11-11"
+  },
+  "postgresql/createuser": {
+    "hash": "d5e72c36bca3",
+    "date": "2026-11-13"
+  },
+  "postgresql/dropdb": {
+    "hash": "6d1a943dc0b3",
+    "date": "2026-11-11"
+  },
+  "postgresql/dropuser": {
+    "hash": "bf22e86ee98e",
+    "date": "2026-11-11"
+  },
+  "postgresql/pg-basebackup": {
+    "hash": "c75fce8e2d5b",
+    "date": "2026-11-11"
+  },
+  "postgresql/pg-ctl": {
+    "hash": "5cd5ef104408",
+    "date": "2026-11-13"
+  },
+  "postgresql/pg-dump": {
+    "hash": "2c487feb1a2c",
+    "date": "2026-11-13"
+  },
+  "postgresql/pg-dumpall": {
+    "hash": "0602bb342a59",
+    "date": "2026-11-13"
+  },
+  "postgresql/pg-explain-analyze": {
+    "hash": "0dc3d448521c",
+    "date": "2026-11-13"
+  },
+  "postgresql/pg-isready": {
+    "hash": "0eba7ed27a65",
+    "date": "2026-11-11"
+  },
+  "postgresql/pg-reindex": {
+    "hash": "82b9198e0791",
+    "date": "2026-11-11"
+  },
+  "postgresql/pg-restore": {
+    "hash": "88d5adaef13f",
+    "date": "2026-11-11"
+  },
+  "postgresql/pg-stat-activity": {
+    "hash": "bdd71a2da20a",
+    "date": "2026-11-11"
+  },
+  "postgresql/pg-vacuum": {
+    "hash": "e4a7fdd047e7",
+    "date": "2026-11-13"
+  },
+  "postgresql/pg-vacuum-analyze": {
+    "hash": "fb71e4eba75d",
+    "date": "2026-11-11"
+  },
+  "postgresql/postgresql-generated-columns": {
+    "hash": "4da55c3b6607",
+    "date": "2026-11-13"
+  },
+  "postgresql/postgresql-pg-upgrade": {
+    "hash": "253226daa37e",
+    "date": "2026-11-13"
+  },
+  "postgresql/postgresql-psql-conninfo": {
+    "hash": "a82afd95d624",
+    "date": "2026-11-13"
+  },
+  "postgresql/postgresql-psql-list-extensions": {
+    "hash": "1bc863c4150f",
+    "date": "2026-11-13"
+  },
+  "postgresql/postgresql-psql-pipeline": {
+    "hash": "6dffe7657453",
+    "date": "2026-11-13"
+  },
+  "postgresql/postgresql-psql-watch": {
+    "hash": "5cbddc8d70c1",
+    "date": "2026-11-13"
+  },
+  "postgresql/postgresql-uuidv7": {
+    "hash": "8f4278373e7c",
+    "date": "2026-11-13"
+  },
+  "postgresql/psql": {
+    "hash": "11507e8975de",
+    "date": "2026-11-13"
+  },
+  "postgresql/psql-connect-db": {
+    "hash": "056f2a1d05db",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-copy": {
+    "hash": "084c4b417160",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-describe": {
+    "hash": "cecff70fe535",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-execute-file": {
+    "hash": "b06a7bb94efa",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-expanded": {
+    "hash": "7728acc8d711",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-list-databases": {
+    "hash": "6322bda7707d",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-list-indexes": {
+    "hash": "453ec94404e2",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-list-schemas": {
+    "hash": "c0fd4f9726a4",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-list-tables": {
+    "hash": "33d451a7e124",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-list-users": {
+    "hash": "210c59fae363",
+    "date": "2026-11-11"
+  },
+  "postgresql/psql-timing": {
+    "hash": "44f557d28c68",
+    "date": "2026-11-11"
+  },
+  "python": {
+    "hash": "cc156a86c5b6",
+    "date": "2026-11-11"
+  },
+  "python/python-asyncio-ps": {
+    "hash": "4db685697dc0",
+    "date": "2026-11-13"
+  },
+  "python/python-cprofile": {
+    "hash": "b448fe8f842a",
+    "date": "2026-11-13"
+  },
+  "python/python-http-server": {
+    "hash": "88a166617a4f",
+    "date": "2026-11-13"
+  },
+  "python/python-json-tool": {
+    "hash": "97e8c8af5b46",
+    "date": "2026-11-13"
+  },
+  "python/python-module-pip": {
+    "hash": "1ebb30080534",
+    "date": "2026-11-11"
+  },
+  "python/python-pdb": {
+    "hash": "c37ae8633409",
+    "date": "2026-11-13"
+  },
+  "python/python-pip-cache": {
+    "hash": "0f41a563b5ba",
+    "date": "2026-11-11"
+  },
+  "python/python-pip-check": {
+    "hash": "0368df5e560e",
+    "date": "2026-11-11"
+  },
+  "python/python-pip-download": {
+    "hash": "7283af978cc8",
+    "date": "2026-11-11"
+  },
+  "python/python-pip-freeze": {
+    "hash": "56e5f243db67",
+    "date": "2026-11-11"
+  },
+  "python/python-pip-index": {
+    "hash": "e968775ad4fd",
+    "date": "2026-11-13"
+  },
+  "python/python-pip-install": {
+    "hash": "37c0e35c04a7",
+    "date": "2026-11-13"
+  },
+  "python/python-pip-list": {
+    "hash": "851be98df21d",
+    "date": "2026-11-13"
+  },
+  "python/python-pip-lock": {
+    "hash": "a4d396d2ca76",
+    "date": "2026-11-13"
+  },
+  "python/python-pip-show": {
+    "hash": "a235571db852",
+    "date": "2026-11-11"
+  },
+  "python/python-pip-uninstall": {
+    "hash": "a4d317b77abe",
+    "date": "2026-11-11"
+  },
+  "python/python-pip-version": {
+    "hash": "c8bd384599c4",
+    "date": "2026-11-11"
+  },
+  "python/python-profiling-sampling": {
+    "hash": "f3952aa51141",
+    "date": "2026-11-13"
+  },
+  "python/python-py-install-manager": {
+    "hash": "c5a9af20542d",
+    "date": "2026-11-13"
+  },
+  "python/python-pytest": {
+    "hash": "001839a7af8e",
+    "date": "2026-11-11"
+  },
+  "python/python-run": {
+    "hash": "0a4d627540c1",
+    "date": "2026-11-13"
+  },
+  "python/python-timeit": {
+    "hash": "86fd7ee0af4f",
+    "date": "2026-11-11"
+  },
+  "python/python-unittest": {
+    "hash": "883054a607e9",
+    "date": "2026-11-11"
+  },
+  "python/python-venv": {
+    "hash": "f053da4e2f7a",
+    "date": "2026-11-13"
+  },
+  "python/python-version": {
+    "hash": "2cd033ad2b1c",
+    "date": "2026-11-13"
+  },
+  "redis": {
+    "hash": "c007dc253ede",
+    "date": "2026-11-11"
+  },
+  "redis/redis-acl-setuser": {
+    "hash": "7cecea5f86c3",
+    "date": "2026-11-13"
+  },
+  "redis/redis-bgsave": {
+    "hash": "8568b541217b",
+    "date": "2026-11-11"
+  },
+  "redis/redis-blpop": {
+    "hash": "42ee17d6390c",
+    "date": "2026-11-11"
+  },
+  "redis/redis-brpop": {
+    "hash": "a6cb17b10dad",
+    "date": "2026-11-11"
+  },
+  "redis/redis-cli": {
+    "hash": "8fa74bcf1653",
+    "date": "2026-11-13"
+  },
+  "redis/redis-cli-bigkeys": {
+    "hash": "44b89017d710",
+    "date": "2026-11-13"
+  },
+  "redis/redis-cli-latency": {
+    "hash": "8d86ff60e633",
+    "date": "2026-11-11"
+  },
+  "redis/redis-client-list": {
+    "hash": "cf5f3914201c",
+    "date": "2026-11-11"
+  },
+  "redis/redis-config-get": {
+    "hash": "c0f67d0b1257",
+    "date": "2026-11-11"
+  },
+  "redis/redis-config-set": {
+    "hash": "3c7d099d6c45",
+    "date": "2026-11-11"
+  },
+  "redis/redis-dbsize": {
+    "hash": "88b3ecc82aa5",
+    "date": "2026-11-11"
+  },
+  "redis/redis-decr": {
+    "hash": "e2cc12291dc2",
+    "date": "2026-11-11"
+  },
+  "redis/redis-del": {
+    "hash": "badbb73e97da",
+    "date": "2026-11-11"
+  },
+  "redis/redis-exists": {
+    "hash": "b40be383168d",
+    "date": "2026-11-11"
+  },
+  "redis/redis-expire": {
+    "hash": "0a3ff9ce54c3",
+    "date": "2026-11-11"
+  },
+  "redis/redis-flushall": {
+    "hash": "6e13ebb4b53b",
+    "date": "2026-11-11"
+  },
+  "redis/redis-flushdb": {
+    "hash": "7fbc46d78d0a",
+    "date": "2026-11-13"
+  },
+  "redis/redis-ft-create": {
+    "hash": "f11d4d587eca",
+    "date": "2026-11-13"
+  },
+  "redis/redis-ft-search": {
+    "hash": "ca817b632989",
+    "date": "2026-11-13"
+  },
+  "redis/redis-get": {
+    "hash": "b4d85667fae3",
+    "date": "2026-11-11"
+  },
+  "redis/redis-hdel": {
+    "hash": "c2697f726508",
+    "date": "2026-11-11"
+  },
+  "redis/redis-hexpire": {
+    "hash": "12decf0715f9",
+    "date": "2026-11-13"
+  },
+  "redis/redis-hget": {
+    "hash": "76a20235f327",
+    "date": "2026-11-11"
+  },
+  "redis/redis-hgetall": {
+    "hash": "98d37017b7b4",
+    "date": "2026-11-11"
+  },
+  "redis/redis-hgetex": {
+    "hash": "31ca31757015",
+    "date": "2026-11-13"
+  },
+  "redis/redis-hincrby": {
+    "hash": "1b499042d82c",
+    "date": "2026-11-11"
+  },
+  "redis/redis-hkeys": {
+    "hash": "9b47caa2cb2b",
+    "date": "2026-11-11"
+  },
+  "redis/redis-hset": {
+    "hash": "24df689885e5",
+    "date": "2026-11-13"
+  },
+  "redis/redis-hsetex": {
+    "hash": "a1c816d6eaf0",
+    "date": "2026-11-13"
+  },
+  "redis/redis-incr": {
+    "hash": "0ba41292ee80",
+    "date": "2026-11-11"
+  },
+  "redis/redis-info": {
+    "hash": "ab7553b1367f",
+    "date": "2026-11-11"
+  },
+  "redis/redis-json-set": {
+    "hash": "92b63d098d01",
+    "date": "2026-11-13"
+  },
+  "redis/redis-keys": {
+    "hash": "c72da50a4e5a",
+    "date": "2026-11-11"
+  },
+  "redis/redis-lastsave": {
+    "hash": "7ad2922b9868",
+    "date": "2026-11-11"
+  },
+  "redis/redis-llen": {
+    "hash": "5c4016b670a7",
+    "date": "2026-11-11"
+  },
+  "redis/redis-lpop": {
+    "hash": "b14a2ac1c17d",
+    "date": "2026-11-11"
+  },
+  "redis/redis-lpush": {
+    "hash": "ae91541d189b",
+    "date": "2026-11-11"
+  },
+  "redis/redis-lrange": {
+    "hash": "364e767ca69d",
+    "date": "2026-11-11"
+  },
+  "redis/redis-memory-usage": {
+    "hash": "78870246e76d",
+    "date": "2026-11-11"
+  },
+  "redis/redis-mget": {
+    "hash": "b8586822fa8d",
+    "date": "2026-11-11"
+  },
+  "redis/redis-mset": {
+    "hash": "b3e8f4bc9261",
+    "date": "2026-11-11"
+  },
+  "redis/redis-multi": {
+    "hash": "fa8a516c1eaf",
+    "date": "2026-11-11"
+  },
+  "redis/redis-object": {
+    "hash": "e579fa5af96b",
+    "date": "2026-11-11"
+  },
+  "redis/redis-persist": {
+    "hash": "1141ca8483bf",
+    "date": "2026-11-11"
+  },
+  "redis/redis-ping": {
+    "hash": "dc4565f3b03e",
+    "date": "2026-11-11"
+  },
+  "redis/redis-pub": {
+    "hash": "0461bdbbf260",
+    "date": "2026-11-11"
+  },
+  "redis/redis-rpop": {
+    "hash": "9cad51944b03",
+    "date": "2026-11-11"
+  },
+  "redis/redis-rpush": {
+    "hash": "4cc4cab426f2",
+    "date": "2026-11-11"
+  },
+  "redis/redis-sadd": {
+    "hash": "b4fbc1d10aac",
+    "date": "2026-11-11"
+  },
+  "redis/redis-save": {
+    "hash": "8c9df3f87f67",
+    "date": "2026-11-11"
+  },
+  "redis/redis-scan": {
+    "hash": "16185e5c8827",
+    "date": "2026-11-11"
+  },
+  "redis/redis-sdiff": {
+    "hash": "1d8eeb5b610f",
+    "date": "2026-11-11"
+  },
+  "redis/redis-set": {
+    "hash": "797211f5c9df",
+    "date": "2026-11-11"
+  },
+  "redis/redis-setnx": {
+    "hash": "ace563c24d59",
+    "date": "2026-11-13"
+  },
+  "redis/redis-sinter": {
+    "hash": "4456d6e50c7e",
+    "date": "2026-11-11"
+  },
+  "redis/redis-sismember": {
+    "hash": "8c6a0475b3bc",
+    "date": "2026-11-11"
+  },
+  "redis/redis-slowlog": {
+    "hash": "981983763d51",
+    "date": "2026-11-11"
+  },
+  "redis/redis-smembers": {
+    "hash": "67e85d678898",
+    "date": "2026-11-11"
+  },
+  "redis/redis-srem": {
+    "hash": "85e4d6f356dd",
+    "date": "2026-11-11"
+  },
+  "redis/redis-sub": {
+    "hash": "912a7a91e999",
+    "date": "2026-11-11"
+  },
+  "redis/redis-sunion": {
+    "hash": "e1272e56f93a",
+    "date": "2026-11-11"
+  },
+  "redis/redis-ttl": {
+    "hash": "ca618f6f50be",
+    "date": "2026-11-11"
+  },
+  "redis/redis-type": {
+    "hash": "a71a64ac6f87",
+    "date": "2026-11-11"
+  },
+  "redis/redis-unlink": {
+    "hash": "8acc6b5f60d5",
+    "date": "2026-11-11"
+  },
+  "redis/redis-vadd": {
+    "hash": "80201883a009",
+    "date": "2026-11-13"
+  },
+  "redis/redis-vsim": {
+    "hash": "84ee8f849adc",
+    "date": "2026-11-13"
+  },
+  "redis/redis-watch": {
+    "hash": "148aaad949b5",
+    "date": "2026-11-11"
+  },
+  "redis/redis-xadd": {
+    "hash": "cb93268f09b2",
+    "date": "2026-11-11"
+  },
+  "redis/redis-xread": {
+    "hash": "e62ee95c3c6f",
+    "date": "2026-11-11"
+  },
+  "redis/redis-zadd": {
+    "hash": "96a716c147eb",
+    "date": "2026-11-11"
+  },
+  "redis/redis-zrange": {
+    "hash": "fc54302958f7",
+    "date": "2026-11-11"
+  },
+  "redis/redis-zrank": {
+    "hash": "e84545f0f655",
+    "date": "2026-11-11"
+  },
+  "redis/redis-zscore": {
+    "hash": "6d1e9f49e6e2",
+    "date": "2026-11-11"
+  },
+  "rust": {
+    "hash": "48e849abaf12",
+    "date": "2026-11-11"
+  },
+  "rust/cargo-add": {
+    "hash": "8ac6694d35f2",
+    "date": "2026-11-13"
+  },
+  "rust/cargo-bench": {
+    "hash": "a96d5c6957ed",
+    "date": "2026-11-11"
+  },
+  "rust/cargo-build": {
+    "hash": "bd9480580645",
+    "date": "2026-11-11"
+  },
+  "rust/cargo-check": {
+    "hash": "072f4e6e80cf",
+    "date": "2026-11-11"
+  },
+  "rust/cargo-clean": {
+    "hash": "91d11d0a46ae",
+    "date": "2026-11-13"
+  },
+  "rust/cargo-clippy": {
+    "hash": "74ca19d5cf6e",
+    "date": "2026-11-13"
+  },
+  "rust/cargo-doc": {
+    "hash": "33e1dd935e62",
+    "date": "2026-11-11"
+  },
+  "rust/cargo-fix": {
+    "hash": "60b86ae1eea7",
+    "date": "2026-11-13"
+  },
+  "rust/cargo-fmt": {
+    "hash": "40d6e4542d57",
+    "date": "2026-11-11"
+  },
+  "rust/cargo-init": {
+    "hash": "19cae650f845",
+    "date": "2026-11-13"
+  },
+  "rust/cargo-install": {
+    "hash": "a03d797cca87",
+    "date": "2026-11-13"
+  },
+  "rust/cargo-new": {
+    "hash": "fb2cc2876717",
+    "date": "2026-11-13"
+  },
+  "rust/cargo-publish": {
+    "hash": "c4bd18b05ad7",
+    "date": "2026-11-13"
+  },
+  "rust/cargo-remove": {
+    "hash": "e85c41e3f429",
+    "date": "2026-11-11"
+  },
+  "rust/cargo-run": {
+    "hash": "6a345d97f826",
+    "date": "2026-11-11"
+  },
+  "rust/cargo-test": {
+    "hash": "6f0ac1ca196c",
+    "date": "2026-12-10"
+  },
+  "rust/cargo-tree": {
+    "hash": "75fc7b5a3ae6",
+    "date": "2026-11-13"
+  },
+  "rust/cargo-update": {
+    "hash": "df140018e181",
+    "date": "2026-11-13"
+  },
+  "rust/rust-cargo-fetch": {
+    "hash": "19cdd4c6e6ac",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-generate-lockfile": {
+    "hash": "dcde0bb612aa",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-info": {
+    "hash": "01824094c984",
+    "date": "2026-11-13"
+  },
+  "rust/rust-cargo-locate-project": {
+    "hash": "73b8c40452bb",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-login": {
+    "hash": "68cd123b281f",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-logout": {
+    "hash": "d06a17244682",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-metadata": {
+    "hash": "5605e8f5010a",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-owner": {
+    "hash": "ae036a917fd0",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-package": {
+    "hash": "cfdac1e1e06b",
+    "date": "2026-11-13"
+  },
+  "rust/rust-cargo-pkgid": {
+    "hash": "121ed105ebe9",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-report": {
+    "hash": "f4df2745b187",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-rustc": {
+    "hash": "e4f8583f53e5",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-search": {
+    "hash": "2e69a5afd585",
+    "date": "2026-11-13"
+  },
+  "rust/rust-cargo-uninstall": {
+    "hash": "42038bbcca04",
+    "date": "2026-12-10"
+  },
+  "rust/rust-cargo-vendor": {
+    "hash": "a40588289c1e",
+    "date": "2026-11-13"
+  },
+  "rust/rust-cargo-yank": {
+    "hash": "8c5d2a762f0f",
+    "date": "2026-11-13"
+  },
+  "rust/rust-rustc-explain": {
+    "hash": "7d297d5993ca",
+    "date": "2026-12-10"
+  },
+  "rust/rust-rustup-check": {
+    "hash": "388489bd6dc2",
+    "date": "2026-11-13"
+  },
+  "rust/rust-rustup-doc": {
+    "hash": "30949eeebfdb",
+    "date": "2026-12-10"
+  },
+  "rust/rust-rustup-run": {
+    "hash": "eb6e52eca0df",
+    "date": "2026-12-10"
+  },
+  "rust/rust-rustup-self": {
+    "hash": "f7601215093b",
+    "date": "2026-11-13"
+  },
+  "rust/rust-rustup-which": {
+    "hash": "35ac6e7998f0",
+    "date": "2026-12-10"
+  },
+  "rust/rustc-version": {
+    "hash": "2193a10a2302",
+    "date": "2026-11-11"
+  },
+  "rust/rustup-component-add": {
+    "hash": "8e19b136f3d2",
+    "date": "2026-11-11"
+  },
+  "rust/rustup-default": {
+    "hash": "5136cf27bd7c",
+    "date": "2026-11-11"
+  },
+  "rust/rustup-override": {
+    "hash": "0c3f2168b5c8",
+    "date": "2026-11-11"
+  },
+  "rust/rustup-show": {
+    "hash": "79161bf4988b",
+    "date": "2026-11-11"
+  },
+  "rust/rustup-target-add": {
+    "hash": "db480fad2022",
+    "date": "2026-11-11"
+  },
+  "rust/rustup-toolchain": {
+    "hash": "248094abb3a3",
+    "date": "2026-11-13"
+  },
+  "rust/rustup-update": {
+    "hash": "29fa817eab13",
+    "date": "2026-11-13"
+  },
+  "ssh": {
+    "hash": "787243381810",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-add": {
+    "hash": "dfc7618e2d11",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-agent": {
+    "hash": "924b3499460e",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-authorized-keys": {
+    "hash": "8d5f2f3858bb",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-certificates": {
+    "hash": "54ccb6ea41d9",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-config-host": {
+    "hash": "82657865592d",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-connect": {
+    "hash": "cad088fdf3a7",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-controlmaster": {
+    "hash": "91ccbad3d272",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-copy-id": {
+    "hash": "df8b6225e964",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-escape-sequences": {
+    "hash": "b5617f2fecf9",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-jump-host": {
+    "hash": "0ad85de5d16c",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-keygen": {
+    "hash": "f2e6c121ffb1",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-keygen-fingerprint": {
+    "hash": "946424db3e98",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-keygen-passphrase": {
+    "hash": "6adb11f94f5d",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-keygen-sign": {
+    "hash": "ae3cd03278f0",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-known-hosts": {
+    "hash": "57d9e79f7775",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-remote-command": {
+    "hash": "008726df1f8f",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-scp": {
+    "hash": "f1ac001b5806",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-sftp": {
+    "hash": "f4ad477c880b",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-sshd": {
+    "hash": "ec9a7c4cc37c",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-sshd-config": {
+    "hash": "abfcd99d901f",
+    "date": "2026-11-13"
+  },
+  "ssh/ssh-sshfs": {
+    "hash": "3543329c6435",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-tunnel-background": {
+    "hash": "fa0778219234",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-tunnel-dynamic": {
+    "hash": "a5cb4aca15ba",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-tunnel-local": {
+    "hash": "4f283c57526c",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-tunnel-remote": {
+    "hash": "0a5093262cf5",
+    "date": "2026-11-11"
+  },
+  "ssh/ssh-verbose": {
+    "hash": "a0f0b47dcdad",
+    "date": "2026-11-13"
+  },
+  "terraform": {
+    "hash": "100e0dcee357",
+    "date": "2026-11-11"
+  },
+  "terraform/terraform-modules": {
+    "hash": "533fed7e6f46",
+    "date": "2026-11-13"
+  },
+  "terraform/terraform-moved-removed-blocks": {
+    "hash": "6a0915cd0ca1",
+    "date": "2026-11-13"
+  },
+  "terraform/terraform-query": {
+    "hash": "10f611ff0184",
+    "date": "2026-11-13"
+  },
+  "terraform/terraform-version": {
+    "hash": "f19c9f4b1c8a",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-apply": {
+    "hash": "b028516ce992",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-console": {
+    "hash": "232f39871acd",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-destroy": {
+    "hash": "5913a127374b",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-fmt": {
+    "hash": "4d89ae9c4ca7",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-force-unlock": {
+    "hash": "02ce329c5fd8",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-graph": {
+    "hash": "219127f915fb",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-import": {
+    "hash": "c3caa5977a21",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-init": {
+    "hash": "268edffd5a20",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-login": {
+    "hash": "88f5a9b22d50",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-output": {
+    "hash": "6d27c8df061c",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-plan": {
+    "hash": "b109254d5f8e",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-providers": {
+    "hash": "c6389d3639d0",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-providers-lock": {
+    "hash": "81ae87cf429f",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-replace": {
+    "hash": "8a46b8d4562f",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-show": {
+    "hash": "b6c384668bf7",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-state-list": {
+    "hash": "ca7ea31ba132",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-state-mv": {
+    "hash": "56dd3829c9b4",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-state-pull": {
+    "hash": "76ab7b6a59f1",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-state-rm": {
+    "hash": "fca61a4a38b0",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-state-show": {
+    "hash": "2db4cd8dfc38",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-test": {
+    "hash": "225f6ca539d1",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-validate": {
+    "hash": "b31c065121b2",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-workspace-list": {
+    "hash": "eea37d8bdcba",
+    "date": "2026-11-13"
+  },
+  "terraform/tf-workspace-new": {
+    "hash": "b35070fd82b3",
+    "date": "2026-11-11"
+  },
+  "terraform/tf-workspace-select": {
+    "hash": "ee4fcd3b7646",
+    "date": "2026-11-11"
+  },
+  "tmux": {
+    "hash": "440e75c38665",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-attach": {
+    "hash": "e79fc7df3cb0",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-break-pane": {
+    "hash": "cd775a637e22",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-capture-pane": {
+    "hash": "d592d8bec1a0",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-command-prompt": {
+    "hash": "3ba77e7967d2",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-copy-mode": {
+    "hash": "b7f8d0458a63",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-detach": {
+    "hash": "46109297b214",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-floating-pane": {
+    "hash": "35d6552f1822",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-kill-session": {
+    "hash": "7fecd9588e8c",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-list-keys": {
+    "hash": "67b49fa03f0b",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-ls": {
+    "hash": "91e8f044604e",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-move-window": {
+    "hash": "c84313d11c1e",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-new-session": {
+    "hash": "d8ad99ee843e",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-new-window": {
+    "hash": "c9abf398bf3a",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-pipe-pane": {
+    "hash": "ef6ec98f8195",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-popup": {
+    "hash": "c129d8284a5a",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-rename-session": {
+    "hash": "bcadff29cb9d",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-rename-window": {
+    "hash": "28a68d876a56",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-resize-pane": {
+    "hash": "fc5ddb670c81",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-select-pane": {
+    "hash": "5d7b839a95eb",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-select-window": {
+    "hash": "a026a8c520e7",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-send-keys": {
+    "hash": "498d668fbed4",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-source-file": {
+    "hash": "1bba55b9abed",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-split-horizontal": {
+    "hash": "759e9f216f3a",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-split-vertical": {
+    "hash": "8b795144c277",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-switch-session": {
+    "hash": "91348dd82632",
+    "date": "2026-11-13"
+  },
+  "tmux/tmux-synchronize-panes": {
+    "hash": "09e0cf3880d7",
+    "date": "2026-11-11"
+  },
+  "tmux/tmux-zoom-pane": {
+    "hash": "fb72bf3cb048",
+    "date": "2026-11-11"
+  },
+  "uv": {
+    "hash": "c5828534c5d3",
+    "date": "2026-11-11"
+  },
+  "uv/uv-add": {
+    "hash": "7da327785b6e",
+    "date": "2026-11-11"
+  },
+  "uv/uv-audit": {
+    "hash": "e55dfd5a845c",
+    "date": "2026-11-13"
+  },
+  "uv/uv-auth": {
+    "hash": "a17df5e26196",
+    "date": "2026-11-13"
+  },
+  "uv/uv-build": {
+    "hash": "0d2f2851b782",
+    "date": "2026-11-11"
+  },
+  "uv/uv-cache": {
+    "hash": "1ef3394eb9d2",
+    "date": "2026-11-13"
+  },
+  "uv/uv-check": {
+    "hash": "db3cc47f7729",
+    "date": "2026-11-13"
+  },
+  "uv/uv-export": {
+    "hash": "494f42778b49",
+    "date": "2026-11-13"
+  },
+  "uv/uv-format": {
+    "hash": "441182c60793",
+    "date": "2026-11-13"
+  },
+  "uv/uv-generate-shell-completion": {
+    "hash": "0b71a80e1981",
+    "date": "2026-11-13"
+  },
+  "uv/uv-init": {
+    "hash": "f5e9299f5bfa",
+    "date": "2026-11-13"
+  },
+  "uv/uv-lock": {
+    "hash": "c9e407da0ba7",
+    "date": "2026-11-11"
+  },
+  "uv/uv-pip-compile": {
+    "hash": "06f159a37888",
+    "date": "2026-11-11"
+  },
+  "uv/uv-pip-install": {
+    "hash": "8ad8417ff55c",
+    "date": "2026-11-11"
+  },
+  "uv/uv-pip-list": {
+    "hash": "986cb53733b7",
+    "date": "2026-11-11"
+  },
+  "uv/uv-pip-sync": {
+    "hash": "fec5126cfc71",
+    "date": "2026-11-11"
+  },
+  "uv/uv-publish": {
+    "hash": "3efc7a5a2d20",
+    "date": "2026-11-13"
+  },
+  "uv/uv-python": {
+    "hash": "2187f5ab07dc",
+    "date": "2026-11-13"
+  },
+  "uv/uv-python-upgrade": {
+    "hash": "7cf043bd1cfd",
+    "date": "2026-11-13"
+  },
+  "uv/uv-remove": {
+    "hash": "edb5c1cc1a61",
+    "date": "2026-11-11"
+  },
+  "uv/uv-run": {
+    "hash": "be3254d78236",
+    "date": "2026-11-13"
+  },
+  "uv/uv-self-update": {
+    "hash": "94af9857ffdc",
+    "date": "2026-11-13"
+  },
+  "uv/uv-sync": {
+    "hash": "3993470411a4",
+    "date": "2026-11-13"
+  },
+  "uv/uv-tool-install": {
+    "hash": "b26f1aef55ed",
+    "date": "2026-11-13"
+  },
+  "uv/uv-tool-run": {
+    "hash": "774520535683",
+    "date": "2026-11-13"
+  },
+  "uv/uv-tree": {
+    "hash": "3c4f2c013134",
+    "date": "2026-11-11"
+  },
+  "uv/uv-venv": {
+    "hash": "6ece725c0a86",
+    "date": "2026-11-13"
+  },
+  "uv/uv-version": {
+    "hash": "b8f2705f22a1",
+    "date": "2026-11-11"
+  },
+  "vim": {
+    "hash": "277a2901fdbd",
+    "date": "2026-11-11"
+  },
+  "vim/vim-buffers": {
+    "hash": "442cbb04bf21",
+    "date": "2026-11-11"
+  },
+  "vim/vim-case": {
+    "hash": "5750959750ad",
+    "date": "2026-11-13"
+  },
+  "vim/vim-change": {
+    "hash": "aa47d6e78051",
+    "date": "2026-11-11"
+  },
+  "vim/vim-comment": {
+    "hash": "0da40f83b02e",
+    "date": "2026-11-13"
+  },
+  "vim/vim-completion": {
+    "hash": "0ef7cd4d83a2",
+    "date": "2026-11-13"
+  },
+  "vim/vim-delete": {
+    "hash": "281bc5d37fb4",
+    "date": "2026-11-11"
+  },
+  "vim/vim-dot-repeat": {
+    "hash": "467e4688ed77",
+    "date": "2026-11-11"
+  },
+  "vim/vim-file-motions": {
+    "hash": "a2562f2ae036",
+    "date": "2026-11-13"
+  },
+  "vim/vim-folding": {
+    "hash": "a6084afdf726",
+    "date": "2026-11-11"
+  },
+  "vim/vim-global": {
+    "hash": "664469ac6608",
+    "date": "2026-11-11"
+  },
+  "vim/vim-help": {
+    "hash": "8d38e440c0f9",
+    "date": "2026-11-13"
+  },
+  "vim/vim-increment": {
+    "hash": "0b3815b9b685",
+    "date": "2026-11-13"
+  },
+  "vim/vim-indent": {
+    "hash": "9d9d5872814e",
+    "date": "2026-11-13"
+  },
+  "vim/vim-join": {
+    "hash": "e88393670a6a",
+    "date": "2026-11-13"
+  },
+  "vim/vim-line-motions": {
+    "hash": "56a5e8246760",
+    "date": "2026-11-11"
+  },
+  "vim/vim-macros": {
+    "hash": "128eea4dffe7",
+    "date": "2026-11-11"
+  },
+  "vim/vim-marks": {
+    "hash": "10a5fb436499",
+    "date": "2026-11-11"
+  },
+  "vim/vim-modes": {
+    "hash": "afadb8a7d703",
+    "date": "2026-11-11"
+  },
+  "vim/vim-open": {
+    "hash": "53b45b2fd395",
+    "date": "2026-11-13"
+  },
+  "vim/vim-quickfix": {
+    "hash": "9120bb18f27b",
+    "date": "2026-11-13"
+  },
+  "vim/vim-registers": {
+    "hash": "ecab07ac2156",
+    "date": "2026-11-13"
+  },
+  "vim/vim-search": {
+    "hash": "c68186790131",
+    "date": "2026-11-13"
+  },
+  "vim/vim-set": {
+    "hash": "5fd6a7841535",
+    "date": "2026-11-13"
+  },
+  "vim/vim-shell": {
+    "hash": "fe4e166cab6e",
+    "date": "2026-11-13"
+  },
+  "vim/vim-sort": {
+    "hash": "8acc9500b092",
+    "date": "2026-11-11"
+  },
+  "vim/vim-spell": {
+    "hash": "eb99ebeb1aa5",
+    "date": "2026-11-13"
+  },
+  "vim/vim-splits": {
+    "hash": "0380421234ae",
+    "date": "2026-11-11"
+  },
+  "vim/vim-substitute": {
+    "hash": "a25cc0c44dc0",
+    "date": "2026-11-11"
+  },
+  "vim/vim-tabs": {
+    "hash": "7818f240e120",
+    "date": "2026-11-11"
+  },
+  "vim/vim-terminal": {
+    "hash": "bc4045b31bcc",
+    "date": "2026-11-13"
+  },
+  "vim/vim-undo-redo": {
+    "hash": "831d4d627a8e",
+    "date": "2026-11-11"
+  },
+  "vim/vim-visual": {
+    "hash": "a5a3bba3892c",
+    "date": "2026-11-11"
+  },
+  "vim/vim-word-motions": {
+    "hash": "2b22caed2f77",
+    "date": "2026-11-11"
+  },
+  "vim/vim-write-quit": {
+    "hash": "ecc2e976de2c",
+    "date": "2026-11-11"
+  },
+  "vim/vim-yank-put": {
+    "hash": "67b85ffef7e7",
+    "date": "2026-11-11"
+  },
+  "yarn": {
+    "hash": "f12fd58f91ee",
+    "date": "2026-11-11"
+  },
+  "yarn/yarn-add": {
+    "hash": "46e480c615a5",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-audit": {
+    "hash": "c0ecbf458922",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-autoclean": {
+    "hash": "0be3a497c431",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-cache": {
+    "hash": "b53117bb21f5",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-check": {
+    "hash": "43f64dacd6ac",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-config": {
+    "hash": "3c3d276c5095",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-constraints": {
+    "hash": "ddeec0bc2c58",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-corepack-enable": {
+    "hash": "44093b3f1652",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-dedupe": {
+    "hash": "36734c902019",
+    "date": "2026-11-11"
+  },
+  "yarn/yarn-dlx": {
+    "hash": "c9193cb238d5",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-global": {
+    "hash": "0fd038331e0b",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-import": {
+    "hash": "00d17ab2986e",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-info": {
+    "hash": "e7e8190056f2",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-init": {
+    "hash": "7b54c2691701",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-install": {
+    "hash": "463cbe34cdcf",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-licenses": {
+    "hash": "a15d93e98c53",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-link": {
+    "hash": "a34144e98807",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-npm-login": {
+    "hash": "995ef71fbee8",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-npm-publish": {
+    "hash": "47bff9b9bb3a",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-npm-tag": {
+    "hash": "f80a2803d77d",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-outdated": {
+    "hash": "db566b0c97b2",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-pack": {
+    "hash": "fe96eb81bd7c",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-patch": {
+    "hash": "9fdab69fe616",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-plugin": {
+    "hash": "82cb8aa94f70",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-policies": {
+    "hash": "fcc226613de0",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-rebuild": {
+    "hash": "b3ca519dc01a",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-remove": {
+    "hash": "bc0310ac0760",
+    "date": "2026-11-11"
+  },
+  "yarn/yarn-run": {
+    "hash": "6bf3bb478f96",
+    "date": "2026-11-11"
+  },
+  "yarn/yarn-set-version": {
+    "hash": "ebc807a53521",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-unlink": {
+    "hash": "44c938da909e",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-up": {
+    "hash": "2567ba1329a2",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-upgrade": {
+    "hash": "b6368554fa68",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-upgrade-interactive": {
+    "hash": "25ac726e5bd7",
+    "date": "2026-11-11"
+  },
+  "yarn/yarn-version": {
+    "hash": "39efe1be33d7",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-why": {
+    "hash": "c20495356041",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-workspaces": {
+    "hash": "e3380a9cf8b7",
+    "date": "2026-11-13"
+  },
+  "yarn/yarn-workspaces-foreach": {
+    "hash": "dc293b0bdd81",
+    "date": "2026-11-11"
+  }
+}
