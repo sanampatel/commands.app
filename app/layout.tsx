@@ -8,8 +8,9 @@ import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/lib/site";
 
-// GA4 measurement ID from the host's env vars; the tag renders only when it is set.
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
+// GA4 measurement ID: public and fixed, so it lives in code. The tag loads only in production builds.
+const GA_ID = "G-7W47QP7TV4";
+const isProduction = process.env.NODE_ENV === "production";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -80,7 +81,7 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
       </body>
-      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+      {isProduction && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }
