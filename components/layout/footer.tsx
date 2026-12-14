@@ -32,6 +32,9 @@ export function Footer() {
           >
             <GitHubIcon className="h-4 w-4" /> GitHub
           </a>
+          <Link href="/privacy" className="hover:text-foreground">
+            Privacy
+          </Link>
         </nav>
       </div>
     </footer>

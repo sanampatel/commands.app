@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, lastModified: latest(Object.keys(dates)), changeFrequency: "weekly", priority: 1 },
     { url: `${base}/compare`, lastModified: latest(technologies.map((t) => t.id)), changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/contributing`, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${base}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     ...technologies.map((t) => ({
       url: `${base}/${t.id}`,
       lastModified: techLastmod.get(t.id),
