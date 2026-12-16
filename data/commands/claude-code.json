@@ -1,0 +1,2191 @@
+[
+  {
+    "id": "claude-code-install",
+    "name": "curl -fsSL https://claude.ai/install.sh | bash",
+    "description": "Install Claude Code with the native installer (recommended); it adds the claude command and auto-updates in the background.",
+    "category": "Install & Setup",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "curl -fsSL https://claude.ai/install.sh | bash",
+        "description": "Install on macOS, Linux or WSL"
+      },
+      {
+        "command": "irm https://claude.ai/install.ps1 | iex",
+        "description": "Install on Windows PowerShell"
+      },
+      {
+        "command": "curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd",
+        "description": "Install from Windows CMD"
+      },
+      {
+        "command": "brew install --cask claude-code",
+        "description": "Install with Homebrew (claude-code@latest tracks the latest channel)"
+      },
+      {
+        "command": "winget install Anthropic.ClaudeCode",
+        "description": "Install with WinGet"
+      },
+      {
+        "command": "npm install -g @anthropic-ai/claude-code@latest",
+        "description": "Install the npm package (needs Node.js 18+)"
+      },
+      {
+        "command": "curl -fsSL https://claude.ai/install.sh | bash -s stable",
+        "description": "Install from the stable release channel"
+      },
+      {
+        "command": "claude --version",
+        "description": "Confirm the install worked"
+      }
+    ],
+    "notes": [
+      "Homebrew, WinGet and Linux package-manager installs do not auto-update; upgrade them with the package manager",
+      "Don't install the npm package with sudo: Claude Code can't update itself from an install that needs sudo",
+      "If your shell says claude is not found, open a new terminal so the install directory is on your PATH"
+    ],
+    "relatedCommands": [
+      "claude-code-update",
+      "claude-code-auth-login",
+      "claude-code-doctor"
+    ]
+  },
+  {
+    "id": "claude-code-update",
+    "name": "claude update",
+    "description": "Check for a newer version and install it (alias: claude upgrade); package-manager installs update through the package manager.",
+    "category": "Install & Setup",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "claude install [stable|latest|<version>]",
+        "description": "Install or reinstall the native binary at a channel or exact version"
+      },
+      {
+        "flag": "claude install --force",
+        "description": "Install even if already installed"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude update",
+        "description": "Update to the latest version"
+      },
+      {
+        "command": "claude install stable",
+        "description": "Reinstall the native build from the stable channel"
+      },
+      {
+        "command": "claude install 2.1.118",
+        "description": "Install a specific version"
+      },
+      {
+        "command": "brew upgrade claude-code",
+        "description": "Upgrade a Homebrew install"
+      },
+      {
+        "command": "winget upgrade Anthropic.ClaudeCode",
+        "description": "Upgrade a WinGet install"
+      },
+      {
+        "command": "npm install -g @anthropic-ai/claude-code@latest",
+        "description": "Upgrade an npm install (avoid npm update -g)"
+      }
+    ],
+    "notes": [
+      "Inside a session, /restart restarts Claude Code and resumes the session to apply an installed update (Pro/Max/Ultra, native install)"
+    ],
+    "relatedCommands": [
+      "claude-code-install",
+      "claude-code-doctor"
+    ]
+  },
+  {
+    "id": "claude-code-auth-login",
+    "name": "claude auth login",
+    "description": "Sign in to your Anthropic account from the shell without starting a session.",
+    "category": "Install & Setup",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--email <email>",
+        "description": "Pre-fill your email address"
+      },
+      {
+        "flag": "--sso",
+        "description": "Force SSO authentication"
+      },
+      {
+        "flag": "--console",
+        "description": "Sign in with Anthropic Console (API billing) instead of a subscription"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude auth login",
+        "description": "Sign in with your Claude subscription in the browser"
+      },
+      {
+        "command": "claude auth login --console",
+        "description": "Sign in with Anthropic Console for API usage billing"
+      },
+      {
+        "command": "claude auth login --sso --email you@example.com",
+        "description": "Force SSO and pre-fill your email"
+      },
+      {
+        "command": "claude auth logout",
+        "description": "Log out"
+      }
+    ],
+    "notes": [
+      "Inside a session, /login and /logout do the same thing"
+    ],
+    "relatedCommands": [
+      "claude-code-auth-status",
+      "claude-code-setup-token"
+    ]
+  },
+  {
+    "id": "claude-code-auth-status",
+    "name": "claude auth status",
+    "description": "Show whether you are signed in and how, as JSON by default.",
+    "category": "Install & Setup",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--text",
+        "description": "Human-readable output instead of JSON"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude auth status",
+        "description": "Print auth status as JSON"
+      },
+      {
+        "command": "claude auth status --text",
+        "description": "Human-readable output"
+      },
+      {
+        "command": "claude auth status >/dev/null && echo signed-in",
+        "description": "Use the exit code in scripts (0 = logged in, 1 = not)"
+      }
+    ],
+    "notes": [
+      "The JSON authMethod field is one of none, claude.ai, oauth_token, api_key, api_key_helper or third_party"
+    ],
+    "relatedCommands": [
+      "claude-code-auth-login"
+    ]
+  },
+  {
+    "id": "claude-code-setup-token",
+    "name": "claude setup-token",
+    "description": "Generate a long-lived OAuth token for CI and scripts (requires a Claude subscription).",
+    "category": "Install & Setup",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "claude setup-token",
+        "description": "Authorize in the browser and print a token"
+      },
+      {
+        "command": "export CLAUDE_CODE_OAUTH_TOKEN=your-token",
+        "description": "Use the token in CI or a headless shell"
+      }
+    ],
+    "notes": [
+      "The token is printed, not saved: store it as a secret in your CI system",
+      "API-key users can set ANTHROPIC_API_KEY instead"
+    ],
+    "relatedCommands": [
+      "claude-code-auth-login",
+      "claude-code-print"
+    ]
+  },
+  {
+    "id": "claude-code-doctor",
+    "name": "claude doctor",
+    "description": "Print read-only installation and settings diagnostics without starting a session.",
+    "category": "Install & Setup",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "-d, --debug [filter]",
+        "description": "Enable debug mode, optionally filtered, e.g. --debug='!mcp'"
+      },
+      {
+        "flag": "--debug-file <path>",
+        "description": "Write debug logs to a specific file (implies --debug)"
+      },
+      {
+        "flag": "--safe-mode",
+        "description": "Disable all customizations to troubleshoot a broken configuration"
+      },
+      {
+        "flag": "--verbose",
+        "description": "Show full turn-by-turn output"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude doctor",
+        "description": "Check install health, auto-update state and settings validation errors"
+      },
+      {
+        "command": "claude --debug='mcp,startup'",
+        "description": "Start a session with debug logging for specific categories"
+      },
+      {
+        "command": "claude --debug-file /tmp/claude-debug.log",
+        "description": "Write debug logs to a file"
+      },
+      {
+        "command": "claude --safe-mode",
+        "description": "Start with CLAUDE.md, skills, plugins, hooks and MCP servers disabled"
+      }
+    ],
+    "notes": [
+      "Inside a session, /doctor runs a setup checkup that can also apply fixes, and /debug reads the session debug log"
+    ],
+    "relatedCommands": [
+      "claude-code-install",
+      "claude-code-update"
+    ]
+  },
+  {
+    "id": "claude-code-start",
+    "name": "claude",
+    "description": "Start an interactive session in the current directory, optionally with a first prompt.",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "-n, --name <name>",
+        "description": "Display name for the session (shown in /resume and the terminal title)"
+      },
+      {
+        "flag": "--ide",
+        "description": "Auto-connect to your IDE if exactly one is available"
+      },
+      {
+        "flag": "--chrome",
+        "description": "Turn on Claude in Chrome browser integration"
+      },
+      {
+        "flag": "--remote-control [name]",
+        "description": "Start with Remote Control on so you can continue from claude.ai or the Claude app"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude",
+        "description": "Start an interactive session"
+      },
+      {
+        "command": "claude \"explain this project\"",
+        "description": "Start with an initial prompt"
+      },
+      {
+        "command": "claude -n auth-refactor",
+        "description": "Name the session so you can resume it by name later"
+      },
+      {
+        "command": "cat error.log | claude \"what went wrong?\"",
+        "description": "Pipe content into an interactive session"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-continue",
+      "claude-code-resume",
+      "claude-code-print",
+      "claude-code-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "claude-code-continue",
+    "name": "claude -c",
+    "description": "Continue the most recent conversation in the current directory.",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--fork-session",
+        "description": "Create a new session ID instead of reusing the original"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude -c",
+        "description": "Reopen the last conversation here"
+      },
+      {
+        "command": "claude -c -p \"Check for type errors\"",
+        "description": "Continue it non-interactively"
+      },
+      {
+        "command": "claude -c --fork-session",
+        "description": "Continue in a new session ID, leaving the original untouched"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-resume",
+      "claude-code-start"
+    ]
+  },
+  {
+    "id": "claude-code-resume",
+    "name": "claude -r",
+    "description": "Resume a past conversation by ID or name, or pick one from a list.",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "-r, --resume [id|name]",
+        "description": "Resume by session ID or name, or open the picker (optionally with a search term)"
+      },
+      {
+        "flag": "--fork-session",
+        "description": "Resume into a new session ID"
+      },
+      {
+        "flag": "--from-pr [number|url]",
+        "description": "Show sessions linked to a pull request"
+      },
+      {
+        "flag": "--session-id <uuid>",
+        "description": "Use a specific session ID for a new conversation"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude -r",
+        "description": "Open the session picker"
+      },
+      {
+        "command": "claude -r auth-refactor",
+        "description": "Resume a named session"
+      },
+      {
+        "command": "claude -r \"auth-refactor\" \"Finish this PR\"",
+        "description": "Resume and send a prompt"
+      },
+      {
+        "command": "claude --resume abc123 --fork-session",
+        "description": "Branch off an old session without changing it"
+      },
+      {
+        "command": "claude --from-pr 123",
+        "description": "Pick from sessions linked to pull request 123"
+      }
+    ],
+    "notes": [
+      "Inside a session use /resume (alias /continue); /branch splits the current conversation"
+    ],
+    "relatedCommands": [
+      "claude-code-continue",
+      "claude-code-slash-resume"
+    ]
+  },
+  {
+    "id": "claude-code-model",
+    "name": "claude --model",
+    "description": "Pick the model and reasoning effort for this session.",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--model <alias|name>",
+        "description": "Model alias (fable, opus, sonnet, haiku) or full model name"
+      },
+      {
+        "flag": "--effort <low|medium|high|xhigh|max>",
+        "description": "Effort level for the session"
+      },
+      {
+        "flag": "--fallback-model <models>",
+        "description": "Comma-separated fallback models, tried in order"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude --model opus",
+        "description": "Use the latest Opus via its alias"
+      },
+      {
+        "command": "claude --model sonnet --effort high",
+        "description": "Sonnet with high effort"
+      },
+      {
+        "command": "claude --model claude-sonnet-5",
+        "description": "Use a full model name"
+      },
+      {
+        "command": "claude -p \"query\" --fallback-model sonnet,haiku",
+        "description": "Fall back when the main model is overloaded"
+      }
+    ],
+    "notes": [
+      "Switch mid-session with /model, /effort, or Option+P (macOS) / Alt+P"
+    ],
+    "relatedCommands": [
+      "claude-code-slash-model"
+    ]
+  },
+  {
+    "id": "claude-code-permission-mode",
+    "name": "claude --permission-mode",
+    "description": "Start in a permission mode that decides what Claude can do without asking.",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "default (manual)",
+        "description": "Prompt for anything beyond reads in your working directories"
+      },
+      {
+        "flag": "acceptEdits",
+        "description": "Auto-approve reads, edits and common filesystem commands (mkdir, mv, cp...)"
+      },
+      {
+        "flag": "plan",
+        "description": "Analyze and write a plan before changing anything"
+      },
+      {
+        "flag": "auto",
+        "description": "Run everything, with background safety checks"
+      },
+      {
+        "flag": "dontAsk",
+        "description": "Only pre-approved tools run; anything that would prompt is denied (good for CI)"
+      },
+      {
+        "flag": "bypassPermissions",
+        "description": "Skip permission checks (isolated containers/VMs only)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude --permission-mode plan",
+        "description": "Read and plan only; no edits until you approve"
+      },
+      {
+        "command": "claude --permission-mode acceptEdits",
+        "description": "Auto-approve file edits and common filesystem commands"
+      },
+      {
+        "command": "claude --permission-mode auto",
+        "description": "Approve everything, with background safety checks"
+      },
+      {
+        "command": "claude -p \"Apply the lint fixes\" --permission-mode acceptEdits",
+        "description": "Let a scripted run edit files"
+      }
+    ],
+    "notes": [
+      "Press Shift+Tab in a session to cycle modes",
+      "manual is accepted as an alias for default",
+      "Since v2.1.302, claude -p runs start in manual mode when nothing sets a mode"
+    ],
+    "relatedCommands": [
+      "claude-code-dangerously-skip-permissions",
+      "claude-code-allowed-tools",
+      "claude-code-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "claude-code-dangerously-skip-permissions",
+    "name": "claude --dangerously-skip-permissions",
+    "description": "Skip all permission prompts (same as --permission-mode bypassPermissions).",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--allow-dangerously-skip-permissions",
+        "description": "Add bypassPermissions to the Shift+Tab cycle without starting in it"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude --dangerously-skip-permissions",
+        "description": "Run with no permission prompts"
+      },
+      {
+        "command": "claude --permission-mode default --allow-dangerously-skip-permissions",
+        "description": "Start normally but make bypass mode available in the Shift+Tab cycle"
+      }
+    ],
+    "notes": [
+      "WARNING: Claude can run any command and edit any file without asking. Use only in sandboxes or containers with no internet access",
+      "Prefer --permission-mode auto or targeted --allowedTools rules for everyday work"
+    ],
+    "relatedCommands": [
+      "claude-code-permission-mode",
+      "claude-code-allowed-tools"
+    ]
+  },
+  {
+    "id": "claude-code-allowed-tools",
+    "name": "claude --allowedTools",
+    "description": "Pre-approve, deny or restrict tools for a session using permission rule syntax.",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--allowedTools, --allowed-tools <rules...>",
+        "description": "Tools/rules that run without prompting"
+      },
+      {
+        "flag": "--disallowedTools, --disallowed-tools <rules...>",
+        "description": "Deny rules; a bare tool name removes the tool entirely"
+      },
+      {
+        "flag": "--tools <list>",
+        "description": "Restrict built-in tools: \"\" for none, \"default\", or names like \"Bash,Edit,Read\""
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude --allowedTools \"Bash(npm test)\" \"Read\"",
+        "description": "Let Claude run npm test and read files without asking"
+      },
+      {
+        "command": "claude -p \"Create a commit\" --allowedTools \"Bash(git commit *)\"",
+        "description": "Allow only git commit in a scripted run"
+      },
+      {
+        "command": "claude --disallowedTools \"Bash(git push *)\" \"WebFetch\"",
+        "description": "Block pushes and web fetches"
+      },
+      {
+        "command": "claude --tools \"Bash,Edit,Read\"",
+        "description": "Only make these built-in tools available"
+      }
+    ],
+    "notes": [
+      "Bash(git commit *) needs the space before *; without it, Bash(git commit*) would also match git commit-tree",
+      "Use /permissions in a session to manage allow, ask and deny rules"
+    ],
+    "relatedCommands": [
+      "claude-code-permission-mode",
+      "claude-code-settings-json"
+    ]
+  },
+  {
+    "id": "claude-code-add-dir",
+    "name": "claude --add-dir",
+    "description": "Give Claude file access to extra directories outside the current one.",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "claude --add-dir ../apps ../lib",
+        "description": "Work across sibling folders"
+      },
+      {
+        "command": "/add-dir ../shared",
+        "description": "Add a directory from inside a session"
+      }
+    ],
+    "notes": [
+      "Grants file access only: most .claude/ configuration in the added directory is not discovered",
+      "Persist directories with permissions.additionalDirectories in settings.json"
+    ],
+    "relatedCommands": [
+      "claude-code-start"
+    ]
+  },
+  {
+    "id": "claude-code-worktree",
+    "name": "claude -w",
+    "description": "Start Claude in an isolated git worktree so its edits don't touch your checkout.",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "-w, --worktree [name]",
+        "description": "Create a git worktree for the session at <repo>/.claude/worktrees/<name>"
+      },
+      {
+        "flag": "--tmux",
+        "description": "Create a tmux session for the worktree (requires --worktree)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude -w feature-auth",
+        "description": "Create .claude/worktrees/feature-auth and start there"
+      },
+      {
+        "command": "claude -w",
+        "description": "Create a worktree with a generated name"
+      },
+      {
+        "command": "claude -w feature-auth --tmux",
+        "description": "Open the worktree session in a tmux session"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-background"
+    ]
+  },
+  {
+    "id": "claude-code-background",
+    "name": "claude --bg",
+    "description": "Start a session as a background agent and get your terminal back.",
+    "category": "Sessions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--bg, --background",
+        "description": "Start in the background and print the session ID"
+      },
+      {
+        "flag": "claude agents --cwd <path>",
+        "description": "Show only sessions started under a directory"
+      },
+      {
+        "flag": "claude respawn --all",
+        "description": "Restart every running background session on the current version"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude --bg \"investigate the flaky test\"",
+        "description": "Start a background session"
+      },
+      {
+        "command": "claude agents",
+        "description": "Open agent view to monitor and dispatch background sessions"
+      },
+      {
+        "command": "claude agents --json",
+        "description": "List active sessions as JSON for scripts"
+      },
+      {
+        "command": "claude attach 7c5dcf5d",
+        "description": "Open a background session in this terminal"
+      },
+      {
+        "command": "claude logs 7c5dcf5d",
+        "description": "Print a background session's recent output"
+      },
+      {
+        "command": "claude stop 7c5dcf5d",
+        "description": "Stop it (conversation is kept)"
+      },
+      {
+        "command": "claude rm 7c5dcf5d",
+        "description": "Remove it from the list and delete its worktree"
+      }
+    ],
+    "notes": [
+      "Inside a session, /background (alias /bg) detaches it and /fork copies the conversation into a new background session"
+    ],
+    "relatedCommands": [
+      "claude-code-worktree",
+      "claude-code-start"
+    ]
+  },
+  {
+    "id": "claude-code-print",
+    "name": "claude -p",
+    "description": "Run a single prompt non-interactively, print the result and exit (print/headless mode).",
+    "category": "Headless & Scripting",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "-p, --print",
+        "description": "Print the response and exit"
+      },
+      {
+        "flag": "--output-format <text|json|stream-json>",
+        "description": "Output format (default text)"
+      },
+      {
+        "flag": "--max-turns <n>",
+        "description": "Limit agentic turns (no limit by default)"
+      },
+      {
+        "flag": "--max-budget-usd <amount>",
+        "description": "Stop once estimated API spend reaches this amount"
+      },
+      {
+        "flag": "--bare",
+        "description": "Minimal mode for scripts: skip auto-discovery of hooks, skills, plugins, MCP, memory and CLAUDE.md"
+      },
+      {
+        "flag": "--no-session-persistence",
+        "description": "Don't save the session to disk"
+      },
+      {
+        "flag": "--permission-prompts <host|none>",
+        "description": "none denies anything that would prompt instead of waiting"
+      },
+      {
+        "flag": "--input-format <text|stream-json>",
+        "description": "Read streaming JSON input from stdin"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude -p \"explain this function\"",
+        "description": "One-shot question"
+      },
+      {
+        "command": "cat build-error.txt | claude -p 'explain the root cause' > output.txt",
+        "description": "Pipe input in and save the answer"
+      },
+      {
+        "command": "git diff main | claude -p \"report typos as filename:line\"",
+        "description": "Use in a lint or CI script"
+      },
+      {
+        "command": "claude -p \"Run the tests and fix failures\" --allowedTools \"Bash,Read,Edit\" --max-turns 5",
+        "description": "Let a scripted run use tools with a turn cap"
+      },
+      {
+        "command": "claude --bare -p \"summarize README.md\"",
+        "description": "Fast start: skip hooks, skills, MCP servers and CLAUDE.md discovery"
+      },
+      {
+        "command": "claude -p \"Now focus on the database queries\" --continue",
+        "description": "Follow up on the previous headless run"
+      }
+    ],
+    "notes": [
+      "WARNING: -p skips the workspace trust dialog and (without --bare) runs the project's hooks and .mcp.json servers. Only use it in directories you trust",
+      "In -p, start the prompt with /skill-name to run a skill; /model, /effort and /config key=value also work"
+    ],
+    "relatedCommands": [
+      "claude-code-output-json",
+      "claude-code-system-prompt",
+      "claude-code-allowed-tools",
+      "claude-code-permission-mode"
+    ]
+  },
+  {
+    "id": "claude-code-output-json",
+    "name": "claude -p --output-format json",
+    "description": "Get machine-readable output: one JSON result, schema-validated JSON, or a live NDJSON event stream.",
+    "category": "Headless & Scripting",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--output-format json",
+        "description": "Single JSON object: text in result, plus session_id, usage and other metadata"
+      },
+      {
+        "flag": "--json-schema <schema>",
+        "description": "Validate output against a JSON Schema; result goes in structured_output"
+      },
+      {
+        "flag": "--output-format stream-json",
+        "description": "Newline-delimited JSON events (use with --verbose)"
+      },
+      {
+        "flag": "--include-partial-messages",
+        "description": "Include partial message chunks (stream-json only)"
+      },
+      {
+        "flag": "--include-hook-events",
+        "description": "Include hook lifecycle events in the stream"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude -p \"Summarize this project\" --output-format json | jq -r '.result'",
+        "description": "Extract the text result"
+      },
+      {
+        "command": "claude -p \"Extract function names from auth.py\" --output-format json --json-schema '{\"type\":\"object\",\"properties\":{\"functions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"functions\"]}' | jq '.structured_output'",
+        "description": "Validated structured output"
+      },
+      {
+        "command": "claude -p \"Explain recursion\" --output-format stream-json --verbose --include-partial-messages",
+        "description": "Stream tokens as they arrive"
+      },
+      {
+        "command": "session_id=$(claude -p \"Start a review\" --output-format json | jq -r '.session_id')",
+        "description": "Capture the session ID to resume later with --resume"
+      }
+    ],
+    "notes": [
+      "Check that structured_output exists before using it: a run that ends without valid output omits the field"
+    ],
+    "relatedCommands": [
+      "claude-code-print"
+    ]
+  },
+  {
+    "id": "claude-code-system-prompt",
+    "name": "claude --append-system-prompt",
+    "description": "Add to, or replace, Claude Code's system prompt for a session.",
+    "category": "Headless & Scripting",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--append-system-prompt <text>",
+        "description": "Append text to the default system prompt"
+      },
+      {
+        "flag": "--append-system-prompt-file <path>",
+        "description": "Append file contents to the default prompt"
+      },
+      {
+        "flag": "--system-prompt <text>",
+        "description": "Replace the entire default prompt"
+      },
+      {
+        "flag": "--system-prompt-file <path>",
+        "description": "Replace the prompt with file contents"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude --append-system-prompt \"Always use TypeScript\"",
+        "description": "Append an instruction and keep default behavior"
+      },
+      {
+        "command": "claude --append-system-prompt-file ./style-rules.txt",
+        "description": "Append rules from a file"
+      },
+      {
+        "command": "gh pr diff 123 | claude -p --append-system-prompt \"You are a security engineer. Review for vulnerabilities.\"",
+        "description": "Security review of a PR diff"
+      },
+      {
+        "command": "claude --system-prompt \"You are a Python expert\"",
+        "description": "Replace the whole default prompt"
+      }
+    ],
+    "notes": [
+      "Prefer the append flags: --system-prompt replaces Claude Code's default instructions, and the run also starts without the git status snapshot"
+    ],
+    "relatedCommands": [
+      "claude-code-print",
+      "claude-code-claude-md"
+    ]
+  },
+  {
+    "id": "claude-code-ultrareview",
+    "name": "claude ultrareview",
+    "description": "Run a cloud-hosted multi-agent code review of the current branch or a PR and print the findings.",
+    "category": "Headless & Scripting",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--json",
+        "description": "Print the raw bugs.json payload"
+      },
+      {
+        "flag": "--post / --no-post",
+        "description": "Post findings to the PR as you (default: don't post)"
+      },
+      {
+        "flag": "--timeout <minutes>",
+        "description": "Maximum minutes to wait (default 45)"
+      },
+      {
+        "flag": "--trust-workspace",
+        "description": "Trust the current folder for this run only (CI)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude ultrareview",
+        "description": "Review the current branch"
+      },
+      {
+        "command": "claude ultrareview 1234 --json",
+        "description": "Review PR 1234 and print the raw JSON payload"
+      },
+      {
+        "command": "claude ultrareview 1234 --post",
+        "description": "Post the finished findings to the PR as one comment"
+      }
+    ],
+    "notes": [
+      "Exits 0 on success and 1 on failure; includes 3 free runs on Pro, Max and Ultra, then needs usage credits",
+      "In a session, the same review is /code-review ultra"
+    ],
+    "relatedCommands": [
+      "claude-code-slash-code-review"
+    ]
+  },
+  {
+    "id": "claude-code-slash-init",
+    "name": "/init",
+    "description": "Generate a starter CLAUDE.md for the project from its code.",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/init",
+        "description": "Analyze the repo and write CLAUDE.md"
+      },
+      {
+        "command": "CLAUDE_CODE_NEW_INIT=1 claude",
+        "description": "Start a session where /init also walks through skills, hooks and personal memory files"
+      }
+    ],
+    "notes": [
+      "If /init finds Codex or Gemini CLI configuration, it offers to carry it over with /import"
+    ],
+    "relatedCommands": [
+      "claude-code-claude-md"
+    ]
+  },
+  {
+    "id": "claude-code-slash-clear",
+    "name": "/clear",
+    "description": "Start a new conversation with empty context, keeping project memory (aliases /reset, /new).",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/clear",
+        "description": "Start fresh on a new task"
+      },
+      {
+        "command": "/clear auth-spike",
+        "description": "Label the previous conversation in the /resume picker"
+      }
+    ],
+    "notes": [
+      "The old conversation isn't lost: get it back with /resume",
+      "Use /compact instead to free space while staying in the same conversation"
+    ],
+    "relatedCommands": [
+      "claude-code-slash-compact",
+      "claude-code-slash-resume"
+    ]
+  },
+  {
+    "id": "claude-code-slash-compact",
+    "name": "/compact",
+    "description": "Summarize the conversation so far to free context space, optionally with focus instructions.",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/compact",
+        "description": "Summarize and continue"
+      },
+      {
+        "command": "/compact keep the API design decisions and open TODOs",
+        "description": "Tell the summary what to preserve"
+      },
+      {
+        "command": "/autocompact 500k",
+        "description": "Set how full the context gets before auto-compaction"
+      }
+    ],
+    "notes": [
+      "/context shows what is filling the window before you compact"
+    ],
+    "relatedCommands": [
+      "claude-code-slash-context",
+      "claude-code-slash-clear"
+    ]
+  },
+  {
+    "id": "claude-code-slash-model",
+    "name": "/model",
+    "description": "Switch the model (saved as your default for new sessions); use /effort and /fast to tune speed and reasoning.",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/model",
+        "description": "Open the model picker (left/right arrows adjust effort; s switches for this session only)"
+      },
+      {
+        "command": "/model sonnet",
+        "description": "Switch directly to Sonnet"
+      },
+      {
+        "command": "/effort high",
+        "description": "Set effort: low, medium, high, xhigh, max or auto"
+      },
+      {
+        "command": "/fast on",
+        "description": "Turn fast mode on"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-model",
+      "claude-code-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "claude-code-slash-resume",
+    "name": "/resume",
+    "description": "Return to an earlier conversation by ID or name, or open the session picker (alias /continue).",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/resume",
+        "description": "Open the session picker"
+      },
+      {
+        "command": "/resume auth-refactor",
+        "description": "Resume a named session"
+      },
+      {
+        "command": "/rename auth-refactor",
+        "description": "Name the current session"
+      },
+      {
+        "command": "/branch try-redis",
+        "description": "Branch the conversation here to try another direction"
+      },
+      {
+        "command": "/fork write the migration tests",
+        "description": "Copy the conversation into a new background session"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-resume",
+      "claude-code-slash-rewind"
+    ]
+  },
+  {
+    "id": "claude-code-slash-rewind",
+    "name": "/rewind",
+    "description": "Roll code and/or conversation back to an earlier checkpoint, or summarize from a selected message (aliases /checkpoint, /undo).",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/rewind",
+        "description": "Open the rewind menu"
+      },
+      {
+        "command": "Esc Esc",
+        "description": "Press Esc twice on an empty prompt to open the same menu"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-keyboard-shortcuts",
+      "claude-code-slash-resume"
+    ]
+  },
+  {
+    "id": "claude-code-slash-context",
+    "name": "/context",
+    "description": "Visualize current context usage as a colored grid with tips for freeing space.",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/context",
+        "description": "See what is filling the context window"
+      },
+      {
+        "command": "/context all",
+        "description": "Expand the per-item breakdown"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-slash-compact",
+      "claude-code-slash-usage"
+    ]
+  },
+  {
+    "id": "claude-code-slash-usage",
+    "name": "/usage",
+    "description": "Show session cost, plan usage limits and activity stats (aliases /cost, /stats).",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/usage",
+        "description": "Show cost and plan limits"
+      },
+      {
+        "command": "/stats",
+        "description": "Open on the Stats tab"
+      },
+      {
+        "command": "/insights",
+        "description": "Generate an HTML report analyzing your recent sessions"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-slash-context"
+    ]
+  },
+  {
+    "id": "claude-code-slash-plan",
+    "name": "/plan",
+    "description": "Have Claude write a plan before it starts the work.",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/plan",
+        "description": "Switch to plan mode"
+      },
+      {
+        "command": "/plan fix the auth bug",
+        "description": "Start planning a specific task"
+      }
+    ],
+    "notes": [
+      "Shift+Tab also cycles into plan mode; claude --permission-mode plan starts there"
+    ],
+    "relatedCommands": [
+      "claude-code-permission-mode"
+    ]
+  },
+  {
+    "id": "claude-code-slash-code-review",
+    "name": "/code-review",
+    "description": "Review the current diff, a PR, branch or path for correctness bugs (alias /review); /security-review checks for vulnerabilities.",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "low|medium|high|xhigh|max|ultra",
+        "description": "Effort level for the review"
+      },
+      {
+        "flag": "--fix",
+        "description": "Apply the findings to the working tree"
+      },
+      {
+        "flag": "--comment",
+        "description": "Post findings as inline PR / MR comments"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/code-review",
+        "description": "Review the current diff"
+      },
+      {
+        "command": "/code-review high 1234",
+        "description": "Review PR 1234 at high effort"
+      },
+      {
+        "command": "/code-review --fix",
+        "description": "Review and apply the findings"
+      },
+      {
+        "command": "/code-review ultra",
+        "description": "Deep multi-agent review in the cloud"
+      },
+      {
+        "command": "/security-review",
+        "description": "Check the branch diff for security vulnerabilities"
+      }
+    ],
+    "notes": [
+      "/simplify is the cleanup counterpart: it reviews for reuse and simplification, not bugs"
+    ],
+    "relatedCommands": [
+      "claude-code-ultrareview",
+      "claude-code-bundled-skills"
+    ]
+  },
+  {
+    "id": "claude-code-slash-permissions",
+    "name": "/permissions",
+    "description": "Manage allow, ask and deny rules for tool permissions in an interactive dialog (alias /allowed-tools).",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "/permissions",
+        "description": "View and edit rules by scope"
+      },
+      {
+        "command": "/fewer-permission-prompts",
+        "description": "Scan transcripts and add an allowlist of common read-only commands"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-allowed-tools",
+      "claude-code-settings-json"
+    ]
+  },
+  {
+    "id": "claude-code-session-utilities",
+    "name": "Session utility commands",
+    "description": "Small built-in commands you'll use every day for reviewing, copying and managing the session.",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "/help",
+        "description": "Show help and available commands"
+      },
+      {
+        "flag": "/status",
+        "description": "Version, model, account and connectivity"
+      },
+      {
+        "flag": "/config [key=value]",
+        "description": "Open settings, or set a key directly (alias /settings)"
+      },
+      {
+        "flag": "/diff",
+        "description": "Review changes in your working tree"
+      },
+      {
+        "flag": "/copy [N]",
+        "description": "Copy the last (or Nth-latest) response; w in the picker writes to a file"
+      },
+      {
+        "flag": "/btw <question>",
+        "description": "Ask a side question without adding it to the conversation"
+      },
+      {
+        "flag": "/export [file]",
+        "description": "Export the conversation as plain text"
+      },
+      {
+        "flag": "/rename [name]",
+        "description": "Rename the session"
+      },
+      {
+        "flag": "/add-dir <path>",
+        "description": "Add a working directory"
+      },
+      {
+        "flag": "/cd <path>",
+        "description": "Move the session to another directory, keeping the conversation"
+      },
+      {
+        "flag": "/tasks",
+        "description": "Manage background work (alias /bashes)"
+      },
+      {
+        "flag": "/theme",
+        "description": "Change the color theme"
+      },
+      {
+        "flag": "/statusline",
+        "description": "Configure the status line"
+      },
+      {
+        "flag": "/terminal-setup",
+        "description": "Install a Shift+Enter newline binding in supported terminals"
+      },
+      {
+        "flag": "/keybindings",
+        "description": "Open your keyboard shortcuts file"
+      },
+      {
+        "flag": "/exit",
+        "description": "Exit the CLI (alias /quit)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/diff",
+        "description": "Review working-tree changes, including Claude's edits"
+      },
+      {
+        "command": "/btw what does the retry helper return on timeout?",
+        "description": "Side question that doesn't add to context"
+      },
+      {
+        "command": "/copy 2",
+        "description": "Copy the second-to-last response to the clipboard"
+      },
+      {
+        "command": "/export session.txt",
+        "description": "Export the conversation as plain text"
+      },
+      {
+        "command": "/tasks",
+        "description": "View background shells and subagents"
+      },
+      {
+        "command": "/config theme=dark",
+        "description": "Change a setting directly"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-keyboard-shortcuts",
+      "claude-code-slash-usage"
+    ]
+  },
+  {
+    "id": "claude-code-bundled-skills",
+    "name": "Bundled skills",
+    "description": "Prompt-based commands that ship with Claude Code for larger workflows.",
+    "category": "Slash Commands",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "/simplify [target]",
+        "description": "Parallel cleanup review: reuse, simplification, efficiency"
+      },
+      {
+        "flag": "/batch <instruction>",
+        "description": "Plan 5-30 independent units, one background subagent per worktree"
+      },
+      {
+        "flag": "/loop [interval] [prompt]",
+        "description": "Run a prompt repeatedly (alias /proactive)"
+      },
+      {
+        "flag": "/debug [description]",
+        "description": "Enable and read the session debug log"
+      },
+      {
+        "flag": "/run",
+        "description": "Launch and drive your app to see a change working"
+      },
+      {
+        "flag": "/verify",
+        "description": "Build, run and observe the app to confirm a change"
+      },
+      {
+        "flag": "/goal [condition|clear]",
+        "description": "Built-in: keep going until the condition is met"
+      },
+      {
+        "flag": "/schedule [description]",
+        "description": "Create or manage cloud scheduled tasks"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/simplify",
+        "description": "Review changed code for cleanup and apply fixes"
+      },
+      {
+        "command": "/batch migrate src/ from JavaScript to TypeScript",
+        "description": "Split a large change into parallel worktree agents"
+      },
+      {
+        "command": "/loop 5m check if the deploy finished",
+        "description": "Repeat a prompt on an interval while the session is open"
+      },
+      {
+        "command": "/debug the MCP server keeps disconnecting",
+        "description": "Turn on debug logging and analyze the log"
+      },
+      {
+        "command": "/goal all tests in packages/api pass",
+        "description": "Keep working across turns until a condition is met"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-skills",
+      "claude-code-slash-code-review"
+    ]
+  },
+  {
+    "id": "claude-code-keyboard-shortcuts",
+    "name": "Keyboard shortcuts",
+    "description": "Essential keys in an interactive Claude Code session.",
+    "category": "Keyboard Shortcuts",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "Esc",
+        "description": "Interrupt Claude mid-turn (work so far is kept), close a dialog, or decline a permission prompt"
+      },
+      {
+        "flag": "Esc Esc",
+        "description": "Clear the input; on an empty prompt, open the rewind menu"
+      },
+      {
+        "flag": "Shift+Tab",
+        "description": "Cycle permission modes (Alt+M on some Windows setups)"
+      },
+      {
+        "flag": "Ctrl+C",
+        "description": "Interrupt, or clear input; press again on an empty prompt to exit"
+      },
+      {
+        "flag": "Ctrl+D",
+        "description": "Exit (press twice)"
+      },
+      {
+        "flag": "Ctrl+R",
+        "description": "Reverse search prompt history"
+      },
+      {
+        "flag": "Ctrl+O",
+        "description": "Toggle the transcript viewer with full tool output"
+      },
+      {
+        "flag": "Ctrl+B",
+        "description": "Move a running Bash command or agent to the background (twice in tmux)"
+      },
+      {
+        "flag": "Ctrl+T",
+        "description": "Show or hide Claude's task checklist"
+      },
+      {
+        "flag": "Ctrl+G",
+        "description": "Edit the prompt in your default text editor"
+      },
+      {
+        "flag": "Ctrl+S",
+        "description": "Stash the prompt; press again on an empty prompt to restore it"
+      },
+      {
+        "flag": "Ctrl+V",
+        "description": "Paste an image from the clipboard (Cmd+V in iTerm2, Alt+V on Windows)"
+      },
+      {
+        "flag": "Ctrl+L",
+        "description": "Redraw the screen"
+      },
+      {
+        "flag": "Ctrl+Z",
+        "description": "Suspend to the shell (Unix); fg resumes"
+      },
+      {
+        "flag": "Ctrl+X Ctrl+K",
+        "description": "Stop all background subagents (press twice to confirm)"
+      },
+      {
+        "flag": "Option+P / Alt+P",
+        "description": "Switch model without clearing your prompt"
+      },
+      {
+        "flag": "Option+T / Alt+T",
+        "description": "Toggle extended thinking"
+      },
+      {
+        "flag": "Option+O / Alt+O",
+        "description": "Toggle fast mode"
+      },
+      {
+        "flag": "Up / Down",
+        "description": "Navigate prompt history (or move within a multiline prompt)"
+      },
+      {
+        "flag": "Tab",
+        "description": "Accept an autocomplete suggestion"
+      },
+      {
+        "flag": "?",
+        "description": "On an empty prompt, toggle the shortcut help panel"
+      }
+    ],
+    "examples": [
+      {
+        "command": "Shift+Tab",
+        "description": "Cycle permission modes: manual, acceptEdits, plan, then bypass/auto where available"
+      },
+      {
+        "command": "Esc Esc",
+        "description": "Clear the draft, or open the rewind menu on an empty prompt"
+      },
+      {
+        "command": "Ctrl+R",
+        "description": "Search prompt history"
+      }
+    ],
+    "notes": [
+      "macOS Option/Alt shortcuts need Option configured as Meta in your terminal (Option+T works without it)",
+      "Customize bindings with /keybindings (~/.claude/keybindings.json)"
+    ],
+    "relatedCommands": [
+      "claude-code-input-prefixes",
+      "claude-code-multiline-input",
+      "claude-code-slash-rewind"
+    ]
+  },
+  {
+    "id": "claude-code-input-prefixes",
+    "name": "Input prefixes (/ ! @)",
+    "description": "Characters at the start of (or inside) your prompt that trigger commands, shell mode and file mentions.",
+    "category": "Keyboard Shortcuts",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "/",
+        "description": "At the start: run a command or skill"
+      },
+      {
+        "flag": "!",
+        "description": "At the start: shell mode, run a command without Claude interpreting or approving it"
+      },
+      {
+        "flag": "@",
+        "description": "File path mention with autocomplete"
+      },
+      {
+        "flag": ":",
+        "description": "Emoji shortcode, e.g. :tada:"
+      },
+      {
+        "flag": "?",
+        "description": "On an empty prompt: toggle shortcut help"
+      }
+    ],
+    "examples": [
+      {
+        "command": "! npm test",
+        "description": "Run a shell command directly; output is added to context and Claude responds"
+      },
+      {
+        "command": "@src/auth.ts why does login fail?",
+        "description": "Mention a file with path autocomplete"
+      },
+      {
+        "command": "/compact",
+        "description": "Run a command or skill"
+      }
+    ],
+    "notes": [
+      "Exit shell mode with Esc, Backspace or Ctrl+U on an empty prompt",
+      "Set respondToBashCommands to false in settings.json to add ! output to context without a response"
+    ],
+    "relatedCommands": [
+      "claude-code-keyboard-shortcuts",
+      "claude-code-multiline-input"
+    ]
+  },
+  {
+    "id": "claude-code-multiline-input",
+    "name": "Multiline input",
+    "description": "Ways to insert a newline in the prompt instead of sending it.",
+    "category": "Keyboard Shortcuts",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "\\ + Enter",
+        "description": "Works in all terminals"
+      },
+      {
+        "flag": "Shift+Enter",
+        "description": "Native in iTerm2, WezTerm, Ghostty, Kitty, Warp and Windows Terminal 1.25+"
+      },
+      {
+        "flag": "Option+Enter",
+        "description": "macOS, after enabling Option as Meta"
+      },
+      {
+        "flag": "Ctrl+J",
+        "description": "Works in any terminal"
+      }
+    ],
+    "examples": [
+      {
+        "command": "\\ then Enter",
+        "description": "Quick escape that works in every terminal"
+      },
+      {
+        "command": "Ctrl+J",
+        "description": "Newline in any terminal without configuration"
+      },
+      {
+        "command": "/terminal-setup",
+        "description": "Install a Shift+Enter binding in VS Code, Cursor, Alacritty or Zed"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "claude-code-claude-md",
+    "name": "CLAUDE.md",
+    "description": "Markdown instruction files Claude loads at the start of every session; AGENTS.md is read too.",
+    "category": "Memory & Config",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "/memory",
+        "description": "Edit CLAUDE.md files, toggle auto memory and view its entries"
+      },
+      {
+        "flag": "./CLAUDE.md or ./.claude/CLAUDE.md",
+        "description": "Project instructions, shared via git"
+      },
+      {
+        "flag": "./CLAUDE.local.md",
+        "description": "Personal project notes; add to .gitignore"
+      },
+      {
+        "flag": "~/.claude/CLAUDE.md",
+        "description": "Personal instructions for all projects"
+      },
+      {
+        "flag": ".claude/rules/*.md",
+        "description": "Modular rules, optionally scoped to file paths"
+      },
+      {
+        "flag": "./AGENTS.md",
+        "description": "Read as project instructions when there is no CLAUDE.md"
+      },
+      {
+        "flag": "@path/to/file",
+        "description": "Import another file into CLAUDE.md"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/init",
+        "description": "Generate a project CLAUDE.md"
+      },
+      {
+        "command": "/memory",
+        "description": "Edit CLAUDE.md files and toggle auto memory"
+      },
+      {
+        "command": "echo '- Use pnpm, not npm' >> CLAUDE.md",
+        "description": "Add a project rule"
+      },
+      {
+        "command": "@~/.claude/my-project-instructions.md",
+        "description": "Line inside CLAUDE.md that imports another file"
+      }
+    ],
+    "notes": [
+      "Files above the working directory load at launch; CLAUDE.md files in subdirectories load when Claude works there",
+      "Auto memory (MEMORY.md) is separate: Claude writes it itself; manage it with /memory"
+    ],
+    "relatedCommands": [
+      "claude-code-slash-init",
+      "claude-code-settings-json"
+    ]
+  },
+  {
+    "id": "claude-code-settings-json",
+    "name": "settings.json",
+    "description": "JSON settings files for permissions, hooks, env vars, model and more, layered by scope.",
+    "category": "Memory & Config",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "~/.claude/settings.json",
+        "description": "User: you, in every project"
+      },
+      {
+        "flag": ".claude/settings.json",
+        "description": "Project: shared with the team via git"
+      },
+      {
+        "flag": ".claude/settings.local.json",
+        "description": "Project local: just you, kept out of git"
+      },
+      {
+        "flag": "managed-settings.json",
+        "description": "Managed: organization policy that overrides the rest"
+      },
+      {
+        "flag": "~/.claude.json",
+        "description": "App state plus user- and local-scope MCP servers"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/config",
+        "description": "Change preferences interactively"
+      },
+      {
+        "command": "claude --settings ./settings.json",
+        "description": "Load extra settings for one session"
+      },
+      {
+        "command": "claude --setting-sources user,project",
+        "description": "Only load user and project settings"
+      },
+      {
+        "command": "/update-config allow npm test without asking",
+        "description": "Have Claude edit the right settings file for you"
+      }
+    ],
+    "notes": [
+      "Example: {\"permissions\": {\"allow\": [\"Bash(npm run test *)\"], \"deny\": [\"Read(./.env)\"]}}",
+      "Choosing \"Yes, and don't ask again\" on a prompt saves an allow rule to .claude/settings.local.json",
+      "/status shows which setting sources are in effect"
+    ],
+    "relatedCommands": [
+      "claude-code-allowed-tools",
+      "claude-code-hooks",
+      "claude-code-claude-md"
+    ]
+  },
+  {
+    "id": "claude-code-import",
+    "name": "claude import",
+    "description": "Bring instruction files, MCP servers, commands, subagents and skills over from Codex, Gemini CLI or Cursor.",
+    "category": "Memory & Config",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--dry-run",
+        "description": "Show what would be imported without writing anything"
+      },
+      {
+        "flag": "--yes",
+        "description": "Skip the interactive picker"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude import",
+        "description": "Pick a source and choose what to import"
+      },
+      {
+        "command": "claude import cursor --dry-run",
+        "description": "Preview what would be imported from Cursor"
+      },
+      {
+        "command": "claude import codex",
+        "description": "Import from OpenAI Codex"
+      }
+    ],
+    "notes": [
+      "Same as /import inside a session; not available on Bedrock, Vertex/Agent Platform or Foundry"
+    ],
+    "relatedCommands": [
+      "claude-code-claude-md",
+      "claude-code-mcp-add"
+    ]
+  },
+  {
+    "id": "claude-code-mcp-add",
+    "name": "claude mcp add",
+    "description": "Add an MCP server (remote HTTP/SSE or local stdio) to Claude Code.",
+    "category": "MCP",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "-t, --transport <stdio|sse|http>",
+        "description": "Transport (default stdio)"
+      },
+      {
+        "flag": "-s, --scope <local|user|project>",
+        "description": "local (default, this project, just you), user (all projects) or project (.mcp.json)"
+      },
+      {
+        "flag": "-e, --env <KEY=value>",
+        "description": "Environment variables for a stdio server"
+      },
+      {
+        "flag": "-H, --header <header>",
+        "description": "HTTP/SSE header, repeatable"
+      },
+      {
+        "flag": "--client-id <id> / --client-secret",
+        "description": "OAuth client credentials for servers that need them"
+      },
+      {
+        "flag": "--callback-port <port>",
+        "description": "Fixed OAuth callback port"
+      },
+      {
+        "flag": "--web",
+        "description": "Add as a claude.ai connector instead of local config"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude mcp add --transport http sentry https://mcp.sentry.dev/mcp",
+        "description": "Add a remote HTTP server"
+      },
+      {
+        "command": "claude mcp add --transport http corridor https://app.corridor.dev/api/mcp --header \"Authorization: Bearer ...\"",
+        "description": "Add a remote server with an auth header"
+      },
+      {
+        "command": "claude mcp add my-server -e API_KEY=xxx -- node ./my-server.js",
+        "description": "Add a local stdio server with an env var"
+      },
+      {
+        "command": "claude mcp add --transport http shared-server --scope project https://example.com/mcp",
+        "description": "Share with the team via .mcp.json"
+      },
+      {
+        "command": "claude mcp add-json weather '{\"type\":\"http\",\"url\":\"https://api.example.com/mcp\"}'",
+        "description": "Add a server from a JSON definition (use - to read stdin)"
+      },
+      {
+        "command": "claude mcp add --web notion https://mcp.notion.com/mcp",
+        "description": "Add to your claude.ai account as a connector"
+      },
+      {
+        "command": "claude mcp add-from-claude-desktop",
+        "description": "Import servers configured in Claude Desktop (macOS and WSL)"
+      }
+    ],
+    "notes": [
+      "Everything after -- is the server command and its arguments",
+      "Commit .mcp.json so teammates get project-scoped servers; each person approves them on first use"
+    ],
+    "relatedCommands": [
+      "claude-code-mcp-list",
+      "claude-code-mcp-login",
+      "claude-code-slash-mcp"
+    ]
+  },
+  {
+    "id": "claude-code-mcp-list",
+    "name": "claude mcp list",
+    "description": "List configured MCP servers with health status, and inspect or remove them.",
+    "category": "MCP",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "claude mcp list",
+        "description": "List servers and their connection status"
+      },
+      {
+        "command": "claude mcp get sentry",
+        "description": "Show one server's details"
+      },
+      {
+        "command": "claude mcp remove sentry",
+        "description": "Remove a server"
+      },
+      {
+        "command": "claude mcp reset-project-choices",
+        "description": "Reset approvals for this project's .mcp.json servers"
+      },
+      {
+        "command": "claude mcp serve",
+        "description": "Run Claude Code itself as an MCP server"
+      }
+    ],
+    "notes": [
+      "Unapproved .mcp.json servers show as Pending approval and aren't connected"
+    ],
+    "relatedCommands": [
+      "claude-code-mcp-add",
+      "claude-code-slash-mcp"
+    ]
+  },
+  {
+    "id": "claude-code-mcp-login",
+    "name": "claude mcp login",
+    "description": "Run an MCP server's OAuth flow from the shell, or clear its stored credentials.",
+    "category": "MCP",
+    "technologyId": "claude-code",
+    "examples": [
+      {
+        "command": "claude mcp login sentry",
+        "description": "Authenticate with a configured HTTP/SSE server"
+      },
+      {
+        "command": "claude mcp login sentry --no-browser",
+        "description": "Print the auth URL instead of opening a browser (SSH)"
+      },
+      {
+        "command": "claude mcp logout sentry",
+        "description": "Clear stored OAuth credentials"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-mcp-add",
+      "claude-code-slash-mcp"
+    ]
+  },
+  {
+    "id": "claude-code-mcp-config",
+    "name": "claude --mcp-config",
+    "description": "Load MCP servers for one session from JSON files or strings.",
+    "category": "MCP",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "--mcp-config <configs...>",
+        "description": "JSON files or strings, space-separated"
+      },
+      {
+        "flag": "--strict-mcp-config",
+        "description": "Ignore .mcp.json, ~/.claude.json and plugin servers"
+      },
+      {
+        "flag": "--permission-prompt-tool <tool>",
+        "description": "MCP tool that handles permission prompts with -p"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude --mcp-config ./mcp.json",
+        "description": "Add servers from a file for this session"
+      },
+      {
+        "command": "claude --strict-mcp-config --mcp-config ./mcp.json",
+        "description": "Use only these servers, ignoring all other MCP config"
+      },
+      {
+        "command": "claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve \"query\"",
+        "description": "Let an MCP tool answer permission prompts in headless runs"
+      }
+    ],
+    "relatedCommands": [
+      "claude-code-mcp-add",
+      "claude-code-print"
+    ]
+  },
+  {
+    "id": "claude-code-slash-mcp",
+    "name": "/mcp",
+    "description": "Manage MCP connections and OAuth from inside a session.",
+    "category": "MCP",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "reconnect|enable|disable <server|all>",
+        "description": "Change connection state without opening the list"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/mcp",
+        "description": "Open the interactive server list"
+      },
+      {
+        "command": "/mcp reconnect all",
+        "description": "Retry every server that failed or needs auth"
+      },
+      {
+        "command": "/mcp disable github",
+        "description": "Disconnect a server without removing it"
+      }
+    ],
+    "notes": [
+      "In -p mode, /mcp with no argument prints a text summary of server status"
+    ],
+    "relatedCommands": [
+      "claude-code-mcp-list",
+      "claude-code-mcp-login"
+    ]
+  },
+  {
+    "id": "claude-code-subagents",
+    "name": "claude --agent",
+    "description": "Use custom subagents: Markdown files with their own prompt, tools and model, or JSON passed on the command line.",
+    "category": "Agents & Extensions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": ".claude/agents/<name>.md",
+        "description": "Project subagents (commit to share)"
+      },
+      {
+        "flag": "~/.claude/agents/<name>.md",
+        "description": "Personal subagents for all projects"
+      },
+      {
+        "flag": "--agent <name>",
+        "description": "Use an agent for the main session"
+      },
+      {
+        "flag": "--agents <json>",
+        "description": "Define session-only subagents as JSON"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude --agent code-reviewer",
+        "description": "Run the whole session as a custom agent"
+      },
+      {
+        "command": "claude --agents '{\"reviewer\":{\"description\":\"Reviews code\",\"prompt\":\"You are a code reviewer\"}}'",
+        "description": "Define subagents for this session only"
+      },
+      {
+        "command": "Use the code-reviewer subagent to review my last commit",
+        "description": "Ask Claude to delegate to a subagent"
+      },
+      {
+        "command": "/subtask write unit tests for utils/date.ts",
+        "description": "Spawn a forked subagent that reports back here"
+      }
+    ],
+    "notes": [
+      "Frontmatter fields: name and description (required), plus optional tools and model (sonnet, opus, haiku, fable or inherit)",
+      "/agents now only prints a reminder: ask Claude to create or edit subagents, or edit the files directly"
+    ],
+    "relatedCommands": [
+      "claude-code-skills",
+      "claude-code-background"
+    ]
+  },
+  {
+    "id": "claude-code-skills",
+    "name": "SKILL.md (skills)",
+    "description": "Reusable instructions Claude loads when relevant or that you run as /skill-name; they replace custom slash commands.",
+    "category": "Agents & Extensions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": ".claude/skills/<name>/SKILL.md",
+        "description": "Project skill"
+      },
+      {
+        "flag": "~/.claude/skills/<name>/SKILL.md",
+        "description": "Personal skill for all projects"
+      },
+      {
+        "flag": "--disable-slash-commands",
+        "description": "Turn off all skills and commands for a session"
+      }
+    ],
+    "examples": [
+      {
+        "command": "mkdir -p .claude/skills/deploy && $EDITOR .claude/skills/deploy/SKILL.md",
+        "description": "Create a project skill named deploy"
+      },
+      {
+        "command": "/deploy staging",
+        "description": "Run the skill with arguments"
+      },
+      {
+        "command": "/skills",
+        "description": "List skills, sorted or filtered; Space toggles visibility"
+      },
+      {
+        "command": "/reload-skills",
+        "description": "Pick up skills added on disk without restarting"
+      }
+    ],
+    "notes": [
+      "SKILL.md has YAML frontmatter (description tells Claude when to use it) followed by the instructions",
+      "Old .claude/commands/<name>.md files still work as /<name>"
+    ],
+    "relatedCommands": [
+      "claude-code-plugins",
+      "claude-code-bundled-skills",
+      "claude-code-subagents"
+    ]
+  },
+  {
+    "id": "claude-code-plugins",
+    "name": "claude plugin install",
+    "description": "Install and manage plugins that bundle skills, agents, hooks and MCP servers from marketplaces.",
+    "category": "Agents & Extensions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "install|i <plugin[@marketplace]>",
+        "description": "Install a plugin"
+      },
+      {
+        "flag": "uninstall|remove <plugin>",
+        "description": "Uninstall a plugin"
+      },
+      {
+        "flag": "enable / disable <plugin>",
+        "description": "Toggle a plugin"
+      },
+      {
+        "flag": "update <plugin>",
+        "description": "Update a plugin (restart to apply)"
+      },
+      {
+        "flag": "marketplace add|list|remove|update",
+        "description": "Manage marketplaces"
+      },
+      {
+        "flag": "validate <path>",
+        "description": "Validate a plugin or marketplace manifest"
+      }
+    ],
+    "examples": [
+      {
+        "command": "claude plugin install code-review@claude-plugins-official",
+        "description": "Install a plugin from a marketplace"
+      },
+      {
+        "command": "claude plugin marketplace add owner/repo",
+        "description": "Add a marketplace from a GitHub repo, URL or path"
+      },
+      {
+        "command": "claude plugin list",
+        "description": "List installed plugins"
+      },
+      {
+        "command": "claude plugin disable code-review",
+        "description": "Disable without uninstalling"
+      },
+      {
+        "command": "claude --plugin-dir ./my-plugin",
+        "description": "Load a local plugin for this session only"
+      },
+      {
+        "command": "/plugin",
+        "description": "Open the plugin menu inside a session"
+      }
+    ],
+    "notes": [
+      "Use /reload-plugins to apply plugin changes without restarting"
+    ],
+    "relatedCommands": [
+      "claude-code-skills",
+      "claude-code-hooks",
+      "claude-code-mcp-add"
+    ]
+  },
+  {
+    "id": "claude-code-hooks",
+    "name": "Hooks",
+    "description": "Shell commands (or MCP tools) that run automatically at lifecycle events such as before/after a tool call.",
+    "category": "Agents & Extensions",
+    "technologyId": "claude-code",
+    "flags": [
+      {
+        "flag": "SessionStart",
+        "description": "When a session begins or resumes"
+      },
+      {
+        "flag": "UserPromptSubmit",
+        "description": "When you submit a prompt, before Claude processes it"
+      },
+      {
+        "flag": "PreToolUse",
+        "description": "Before a tool call; can block it"
+      },
+      {
+        "flag": "PermissionRequest",
+        "description": "When a tool call needs a permission decision"
+      },
+      {
+        "flag": "PostToolUse",
+        "description": "After a tool call succeeds"
+      },
+      {
+        "flag": "Notification",
+        "description": "When Claude Code sends a notification"
+      },
+      {
+        "flag": "SubagentStop",
+        "description": "When a subagent finishes"
+      },
+      {
+        "flag": "Stop",
+        "description": "When Claude finishes responding"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/hooks",
+        "description": "View configured hooks"
+      },
+      {
+        "command": "{\"hooks\": {\"PostToolUse\": [{\"matcher\": \"Edit|Write\", \"hooks\": [{\"type\": \"command\", \"command\": \"/path/to/lint-check.sh\"}]}]}}",
+        "description": "settings.json snippet: run a lint script after every edit"
+      },
+      {
+        "command": "claude --settings '{\"disableAllHooks\": true}'",
+        "description": "Turn hooks off for one run"
+      }
+    ],
+    "notes": [
+      "WARNING: hooks run with your user's permissions; review project hooks before trusting a repository",
+      "Define hooks under \"hooks\" in ~/.claude/settings.json, .claude/settings.json or .claude/settings.local.json"
+    ],
+    "relatedCommands": [
+      "claude-code-settings-json",
+      "claude-code-plugins"
+    ]
+  }
+]

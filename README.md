@@ -8,7 +8,8 @@ A modern, comprehensive command-line reference for developers. Search, explore, 
 
 ## ✨ Features
 
-- 📚 **1,150+ Commands** across 30 technologies, with flags, real-world examples and gotchas
+- 📚 **1,500 Commands** across 38 technologies, with flags, real-world examples and gotchas
+- 🤖 **AI coding agents** - Claude Code, OpenAI Codex CLI, Gemini CLI, Cursor CLI, GitHub Copilot CLI, OpenCode, Aider and Ollama: CLI flags, in-chat slash commands, keyboard shortcuts and config files
 - 🔎 **Global Command Palette** - press `⌘K` / `Ctrl+K` (or `/`) anywhere to search every command
 - 🔍 **Fuzzy Search** per technology, with category filters and shareable `?q=` / `?category=` URLs
 - ⚖️ **Command Comparison** - compare up to 3 commands side by side, with shareable links
@@ -22,54 +23,67 @@ A modern, comprehensive command-line reference for developers. Search, explore, 
 
 ## 🛠️ Technologies Covered
 
+**AI Coding Agents**
+
+- **Claude Code** - Anthropic's coding agent: flags, slash commands, CLAUDE.md, MCP (48 commands)
+- **OpenAI Codex CLI** - OpenAI's coding agent: exec mode, sandbox, slash commands (40 commands)
+- **Gemini CLI** - Google's terminal AI agent: slash commands, GEMINI.md, MCP (37 commands)
+- **Cursor CLI** - Cursor's agent CLI, now part of Grok Build: modes and rules (33 commands)
+- **GitHub Copilot CLI** - GitHub's coding agent: slash commands, permissions, MCP (31 commands)
+- **OpenCode** - Open-source coding agent for any model: TUI, keybinds, agents (35 commands)
+- **Aider** - AI pair programming with git built in: chat commands, models (43 commands)
+- **Ollama** - Run open models locally: pull, run, serve and the REST API (37 commands)
+
 **Shell & System**
 
-- **Linux** - Essential Linux command line tools and utilities (85 commands)
-- **SSH** - Secure shell: remote login, keys, tunnels and file transfer (22 commands)
-- **tmux** - Terminal multiplexer for sessions, windows and panes (21 commands)
-- **Vim** - Modal text editor commands, motions and Ex commands (25 commands)
+- **Linux** - Essential Linux command line tools and utilities (94 commands)
+- **SSH** - Secure shell: remote login, keys, tunnels and file transfer (26 commands)
+- **tmux** - Terminal multiplexer for sessions, windows and panes (27 commands)
+- **Vim** - Modal text editor commands, motions and Ex commands (35 commands)
 
 **Version Control**
 
-- **Git** - Version control system commands (36 commands)
-- **GitHub CLI** - Work with pull requests, issues, releases and Actions from the terminal with gh (34 commands)
+- **Git** - Version control system commands (41 commands)
+- **GitHub CLI** - Work with pull requests, issues, releases and Actions from the terminal with gh (43 commands)
 
 **Languages & Runtimes**
 
-- **Python** - Python and pip commands for Python development (20 commands)
-- **Go** - Go toolchain commands for building, testing and managing modules (26 commands)
-- **Rust & Cargo** - Cargo and rustup commands for building and managing Rust projects (26 commands)
-- **Bun** - All-in-one JavaScript runtime, package manager, bundler and test runner (20 commands)
+- **Python** - Python and pip commands for Python development (25 commands)
+- **Go** - Go toolchain commands for building, testing and managing modules (33 commands)
+- **Rust & Cargo** - Cargo and rustup commands for building and managing Rust projects (48 commands)
+- **Bun** - All-in-one JavaScript runtime, package manager, bundler and test runner (27 commands)
 
 **Package Managers**
 
-- **npm** - Node Package Manager commands for JavaScript development (26 commands)
-- **Yarn** - Fast, reliable package manager for JavaScript (31 commands)
-- **pnpm** - Fast, disk-efficient package manager for JavaScript and monorepos (27 commands)
-- **uv** - Extremely fast Python package and project manager written in Rust (21 commands)
-- **Composer** - Dependency manager for PHP projects (22 commands)
-- **Homebrew** - The missing package manager for macOS and Linux (25 commands)
+- **npm** - Node Package Manager commands for JavaScript development (32 commands)
+- **Yarn** - Fast, reliable package manager for JavaScript (37 commands)
+- **pnpm** - Fast, disk-efficient package manager for JavaScript and monorepos (33 commands)
+- **uv** - Extremely fast Python package and project manager written in Rust (27 commands)
+- **Composer** - Dependency manager for PHP projects (26 commands)
+- **Homebrew** - The missing package manager for macOS and Linux (31 commands)
 
 **Frameworks**
 
-- **Laravel** - Laravel Artisan CLI commands for PHP development (83 commands)
-- **Next.js** - Next.js CLI commands for React application development (15 commands)
-- **Laravel Filament** - Filament Admin Panel commands for Laravel applications (21 commands)
+- **Laravel** - Laravel Artisan CLI commands for PHP development (120 commands)
+- **Laravel for Go** - Laravel for Go (v0.3 beta) CLI and console commands (46 commands)
+- **Laravel for Rust** - Laravel for Rust (v0.3 beta) CLI and console commands (43 commands)
+- **Next.js** - Next.js CLI commands for React application development (18 commands)
+- **Laravel Filament** - Filament Admin Panel commands for Laravel applications (32 commands)
 
 **Databases**
 
-- **PostgreSQL** - PostgreSQL database management commands and psql utilities (27 commands)
-- **Redis** - Redis in-memory data store commands and redis-cli utilities (64 commands)
-- **MySQL** - MySQL client, server administration and backup commands (31 commands)
-- **MongoDB** - mongosh shell and MongoDB database tools (26 commands)
+- **PostgreSQL** - PostgreSQL database management commands and psql utilities (34 commands)
+- **Redis** - Redis in-memory data store commands and redis-cli utilities (73 commands)
+- **MySQL** - MySQL client, server administration and backup commands (36 commands)
+- **MongoDB** - mongosh shell and MongoDB database tools (32 commands)
 
 **DevOps & Cloud**
 
-- **Docker** - Container management and orchestration commands (42 commands)
-- **Kubernetes** - Kubernetes container orchestration and kubectl commands (43 commands)
-- **Terraform** - Infrastructure as code: plan, apply and manage cloud resources (25 commands)
-- **AWS CLI** - Amazon Web Services command line interface for S3, EC2, IAM, Lambda and more (28 commands)
-- **Nginx** - Nginx web server and reverse proxy management commands (21 commands)
+- **Docker** - Container management and orchestration commands (48 commands)
+- **Kubernetes** - Kubernetes container orchestration and kubectl commands (46 commands)
+- **Terraform** - Infrastructure as code: plan, apply and manage cloud resources (29 commands)
+- **AWS CLI** - Amazon Web Services command line interface for S3, EC2, IAM, Lambda and more (31 commands)
+- **Nginx** - Nginx web server and reverse proxy management commands (23 commands)
 
 ## 🚀 Getting Started
 

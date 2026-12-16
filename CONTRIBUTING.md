@@ -229,7 +229,7 @@ Technologies are defined in `data/technologies.json`:
 }
 ```
 
-`group` controls where it appears on the homepage: one of `Shell & System`, `Version Control`, `Languages & Runtimes`, `Package Managers`, `Frameworks`, `Databases`, `DevOps & Cloud`.
+`group` controls where it appears on the homepage: one of `AI Coding Agents`, `Shell & System`, `Version Control`, `Languages & Runtimes`, `Package Managers`, `Frameworks`, `Databases`, `DevOps & Cloud`.
 
 ### Steps to Add a Technology
 

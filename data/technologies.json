@@ -1,5 +1,69 @@
 [
   {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "description": "Anthropic's coding agent: flags, slash commands, CLAUDE.md, MCP",
+    "icon": "✳️",
+    "color": "#D97757",
+    "group": "AI Coding Agents"
+  },
+  {
+    "id": "codex-cli",
+    "name": "OpenAI Codex CLI",
+    "description": "OpenAI's coding agent: exec mode, sandbox, slash commands",
+    "icon": "🤖",
+    "color": "#10A37F",
+    "group": "AI Coding Agents"
+  },
+  {
+    "id": "gemini-cli",
+    "name": "Gemini CLI",
+    "description": "Google's terminal AI agent: slash commands, GEMINI.md, MCP",
+    "icon": "✨",
+    "color": "#4285F4",
+    "group": "AI Coding Agents"
+  },
+  {
+    "id": "cursor-cli",
+    "name": "Cursor CLI",
+    "description": "Cursor's agent CLI, now part of Grok Build: modes and rules",
+    "icon": "🖱️",
+    "color": "#000000",
+    "group": "AI Coding Agents"
+  },
+  {
+    "id": "copilot-cli",
+    "name": "GitHub Copilot CLI",
+    "description": "GitHub's coding agent: slash commands, permissions, MCP",
+    "icon": "🐙",
+    "color": "#8957E5",
+    "group": "AI Coding Agents"
+  },
+  {
+    "id": "opencode",
+    "name": "OpenCode",
+    "description": "Open-source coding agent for any model: TUI, keybinds, agents",
+    "icon": "⌬",
+    "color": "#211E1E",
+    "group": "AI Coding Agents"
+  },
+  {
+    "id": "aider",
+    "name": "Aider",
+    "description": "AI pair programming with git built in: chat commands, models",
+    "icon": "🤝",
+    "color": "#14B014",
+    "group": "AI Coding Agents"
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "description": "Run open models locally: pull, run, serve and the REST API",
+    "icon": "🦙",
+    "color": "#000000",
+    "group": "AI Coding Agents"
+  },
+  {
     "id": "linux",
     "name": "Linux",
     "description": "Essential Linux command line tools and utilities",

@@ -6,6 +6,9 @@ import { HeroSearch } from "@/components/hero-search";
 
 // Hand-picked commands people look up most often. Missing ids are skipped.
 const POPULAR: [technologyId: string, commandId: string][] = [
+  ["claude-code", "claude-code-print"],
+  ["codex-cli", "codex-cli-exec"],
+  ["gemini-cli", "gemini-cli-prompt"],
   ["git", "git-reset"],
   ["git", "git-stash"],
   ["linux", "find"],
@@ -14,10 +17,7 @@ const POPULAR: [technologyId: string, commandId: string][] = [
   ["kubernetes", "kubectl-logs"],
   ["ssh", "ssh-keygen"],
   ["postgresql", "pg-dump"],
-  ["linux", "grep"],
-  ["git", "git-rebase"],
   ["docker", "docker-compose-up"],
-  ["vim", "vim-write-quit"],
 ];
 
 const features = [

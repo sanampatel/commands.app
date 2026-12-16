@@ -1,0 +1,1318 @@
+[
+  {
+    "id": "ollama-install",
+    "name": "Install Ollama",
+    "description": "Install Ollama with the official script, installer or Docker image.",
+    "category": "Install & Setup",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "curl -fsSL https://ollama.com/install.sh | sh",
+        "description": "Install on macOS or Linux"
+      },
+      {
+        "command": "irm https://ollama.com/install.ps1 | iex",
+        "description": "Install on Windows (PowerShell)"
+      },
+      {
+        "command": "curl -fsSL 'https://ollama.com/install.sh?channel=preview' | OLLAMA_CHANNEL=preview sh",
+        "description": "Install the latest pre-release (macOS/Linux)"
+      },
+      {
+        "command": "docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama",
+        "description": "Run the official Docker image (CPU)"
+      },
+      {
+        "command": "docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama",
+        "description": "Docker with NVIDIA GPUs (needs NVIDIA Container Toolkit)"
+      },
+      {
+        "command": "docker exec -it ollama ollama run llama3.2",
+        "description": "Run a model inside the container"
+      }
+    ],
+    "notes": [
+      "Manual downloads: Ollama.dmg for macOS, OllamaSetup.exe for Windows (no admin rights needed)",
+      "macOS and Windows apps update themselves; on Linux, re-run the install script to upgrade",
+      "The Linux script installs a systemd service; manage it with sudo systemctl start|status ollama"
+    ],
+    "relatedCommands": [
+      "ollama-menu",
+      "ollama-serve",
+      "ollama-run"
+    ]
+  },
+  {
+    "id": "ollama-menu",
+    "name": "ollama",
+    "description": "Run ollama with no arguments to open the interactive menu for running models or connecting apps.",
+    "category": "Install & Setup",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "-v, --version",
+        "description": "Show version information"
+      },
+      {
+        "flag": "-h, --help",
+        "description": "Help for ollama or any subcommand"
+      }
+    ],
+    "examples": [
+      {
+        "command": "ollama",
+        "description": "Open the interactive menu and follow the setup prompts"
+      },
+      {
+        "command": "ollama -v",
+        "description": "Print the server version (warns if the client differs)"
+      },
+      {
+        "command": "ollama --help",
+        "description": "List all commands"
+      },
+      {
+        "command": "ollama serve --help",
+        "description": "List the server's environment variables"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-run",
+      "ollama-launch",
+      "ollama-signin"
+    ]
+  },
+  {
+    "id": "ollama-signin",
+    "name": "ollama signin",
+    "description": "Sign in to ollama.com to use cloud models, publish models and pull private models.",
+    "category": "Install & Setup",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "ollama signin",
+        "description": "Sign in from the terminal"
+      },
+      {
+        "command": "ollama signout",
+        "description": "Sign out of ollama.com"
+      }
+    ],
+    "notes": [
+      "Not needed for local models; the local API at localhost:11434 needs no authentication"
+    ],
+    "relatedCommands": [
+      "ollama-cloud",
+      "ollama-push"
+    ]
+  },
+  {
+    "id": "ollama-run",
+    "name": "ollama run",
+    "description": "Run a model, pulling it first if needed: chat interactively or pass a one-shot prompt.",
+    "category": "Running Models",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "--think [true|false|high|medium|low]",
+        "description": "Thinking mode for supported models; bare --think means true"
+      },
+      {
+        "flag": "--hidethinking",
+        "description": "Hide the thinking output"
+      },
+      {
+        "flag": "--format json",
+        "description": "Response format"
+      },
+      {
+        "flag": "--keepalive <duration>",
+        "description": "How long to keep the model loaded, e.g. 5m or 1h",
+        "example": "--keepalive 30m"
+      },
+      {
+        "flag": "--verbose",
+        "description": "Show timings and token stats for each response"
+      },
+      {
+        "flag": "--nowordwrap",
+        "description": "Don't wrap words to the next line"
+      },
+      {
+        "flag": "--insecure",
+        "description": "Use an insecure registry"
+      },
+      {
+        "flag": "--dimensions <n>",
+        "description": "Truncate output embeddings to n dimensions (embedding models)"
+      },
+      {
+        "flag": "--truncate=false",
+        "description": "Error instead of truncating over-long embedding input"
+      }
+    ],
+    "examples": [
+      {
+        "command": "ollama run gemma4",
+        "description": "Start an interactive chat"
+      },
+      {
+        "command": "ollama run llama3.2 \"Why is the sky blue?\"",
+        "description": "One-shot prompt, then exit"
+      },
+      {
+        "command": "cat notes.txt | ollama run llama3.2 \"Summarize this\"",
+        "description": "Pipe text in as part of the prompt"
+      },
+      {
+        "command": "ollama run gemma4 \"What's in this image? ./photo.png\"",
+        "description": "Include an image path for multimodal models"
+      },
+      {
+        "command": "ollama run llama3.2 --format json \"List 3 colors as JSON\"",
+        "description": "Ask for JSON output"
+      },
+      {
+        "command": "ollama run qwen3 --think=false",
+        "description": "Turn off thinking for a thinking model"
+      },
+      {
+        "command": "ollama run embeddinggemma \"Hello world\"",
+        "description": "Embedding models print a JSON array"
+      },
+      {
+        "command": "ollama run llama3.2 \"\"",
+        "description": "Preload a model into memory without chatting"
+      }
+    ],
+    "notes": [
+      "Type /? inside the session for REPL commands"
+    ],
+    "relatedCommands": [
+      "ollama-pull",
+      "ollama-repl-set-parameter",
+      "ollama-multiline",
+      "ollama-ps"
+    ]
+  },
+  {
+    "id": "ollama-run-ask",
+    "name": "ollama run --ask",
+    "description": "Ask a decision model a yes/no, labelled-choice or scored question about piped-in text.",
+    "category": "Running Models",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "--ask <question>",
+        "description": "Question for a decision model; repeat to ask several"
+      },
+      {
+        "flag": "--choice <label>=<description>",
+        "description": "Label the preceding --ask chooses from"
+      },
+      {
+        "flag": "--level <level>",
+        "description": "Level the preceding --ask scores on, lowest first"
+      }
+    ],
+    "examples": [
+      {
+        "command": "ollama run nimble --ask \"Is a refund being requested?\" < ticket.txt",
+        "description": "Yes/no question"
+      },
+      {
+        "command": "ollama run nimble --ask \"Which team should handle this?\" --choice billing=\"Payments and refunds\" --choice technical=\"Software problems\" < ticket.txt",
+        "description": "Pick one of several labels"
+      },
+      {
+        "command": "ollama run nimble --ask \"How urgent is this?\" --level Routine --level Soon --level Immediate < ticket.txt",
+        "description": "Score on levels from lowest to highest"
+      }
+    ],
+    "notes": [
+      "Only works with decision models such as nimble or clef (ollama pull nimble first)"
+    ],
+    "relatedCommands": [
+      "ollama-run"
+    ]
+  },
+  {
+    "id": "ollama-serve",
+    "name": "ollama serve",
+    "description": "Start the Ollama server (API on 127.0.0.1:11434) in the foreground.",
+    "category": "Running Models",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "ollama serve",
+        "description": "Start the server"
+      },
+      {
+        "command": "OLLAMA_HOST=0.0.0.0:11434 ollama serve",
+        "description": "Listen on all interfaces"
+      },
+      {
+        "command": "OLLAMA_CONTEXT_LENGTH=64000 ollama serve",
+        "description": "Start with a 64k default context"
+      },
+      {
+        "command": "sudo systemctl restart ollama",
+        "description": "Restart the Linux systemd service instead"
+      }
+    ],
+    "notes": [
+      "Alias: ollama start",
+      "The desktop apps and the Linux service already run the server; you only need ollama serve when they aren't running",
+      "Run ollama serve --help to list every server environment variable"
+    ],
+    "relatedCommands": [
+      "ollama-env-host",
+      "ollama-env-context-length",
+      "ollama-env-server"
+    ]
+  },
+  {
+    "id": "ollama-ps",
+    "name": "ollama ps",
+    "description": "List loaded models with their size, CPU/GPU split, context length and unload time.",
+    "category": "Running Models",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "ollama ps",
+        "description": "Show running models"
+      }
+    ],
+    "notes": [
+      "PROCESSOR shows 100% GPU, 100% CPU or a split such as 48%/52% CPU/GPU; a split means the model doesn't fit in VRAM",
+      "Check the CONTEXT column to confirm the context length actually allocated"
+    ],
+    "relatedCommands": [
+      "ollama-stop",
+      "ollama-env-keep-alive"
+    ]
+  },
+  {
+    "id": "ollama-stop",
+    "name": "ollama stop",
+    "description": "Unload a running model from memory immediately.",
+    "category": "Running Models",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "ollama stop llama3.2",
+        "description": "Free the memory used by llama3.2"
+      }
+    ],
+    "notes": [
+      "Otherwise models unload after 5 minutes idle (see OLLAMA_KEEP_ALIVE)"
+    ],
+    "relatedCommands": [
+      "ollama-ps",
+      "ollama-env-keep-alive"
+    ]
+  },
+  {
+    "id": "ollama-cloud",
+    "name": "ollama run <model>:cloud",
+    "description": "Run a model on Ollama's cloud through your local Ollama, without downloading it.",
+    "category": "Running Models",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "ollama signin && ollama run gemma4:cloud",
+        "description": "Sign in, then run a cloud model"
+      },
+      {
+        "command": "ollama run gpt-oss:120b-cloud",
+        "description": "Another cloud tag"
+      }
+    ],
+    "notes": [
+      "Cloud models need an ollama.com account; browse them at ollama.com/search?c=cloud",
+      "Disable all cloud features with OLLAMA_NO_CLOUD=1 or \"disable_ollama_cloud\": true in ~/.ollama/server.json"
+    ],
+    "relatedCommands": [
+      "ollama-signin",
+      "ollama-api-cloud"
+    ]
+  },
+  {
+    "id": "ollama-pull",
+    "name": "ollama pull",
+    "description": "Download a model, or update it to the latest version, from the Ollama library.",
+    "category": "Model Management",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "--insecure",
+        "description": "Use an insecure registry"
+      }
+    ],
+    "examples": [
+      {
+        "command": "ollama pull llama3.2",
+        "description": "Pull the default (latest) tag"
+      },
+      {
+        "command": "ollama pull qwen3:8b",
+        "description": "Pull a specific size/tag"
+      },
+      {
+        "command": "ollama pull gpt-oss:20b",
+        "description": "Pull OpenAI's open-weight model"
+      }
+    ],
+    "notes": [
+      "Names are model:tag; the tag defaults to latest",
+      "Re-pulling only downloads the layers that changed"
+    ],
+    "relatedCommands": [
+      "ollama-list",
+      "ollama-run",
+      "ollama-rm"
+    ]
+  },
+  {
+    "id": "ollama-list",
+    "name": "ollama list",
+    "description": "List the models downloaded to this machine (alias: ollama ls).",
+    "category": "Model Management",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "ollama ls",
+        "description": "List local models"
+      },
+      {
+        "command": "ollama list",
+        "description": "Same thing"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-pull",
+      "ollama-rm",
+      "ollama-show"
+    ]
+  },
+  {
+    "id": "ollama-show",
+    "name": "ollama show",
+    "description": "Show a model's details: architecture, parameters, context length, capabilities, template and license.",
+    "category": "Model Management",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "--modelfile",
+        "description": "Show the Modelfile"
+      },
+      {
+        "flag": "--parameters",
+        "description": "Show parameters"
+      },
+      {
+        "flag": "--template",
+        "description": "Show the prompt template"
+      },
+      {
+        "flag": "--system",
+        "description": "Show the system message"
+      },
+      {
+        "flag": "--license",
+        "description": "Show the license"
+      },
+      {
+        "flag": "-v, --verbose",
+        "description": "Show detailed model information"
+      }
+    ],
+    "examples": [
+      {
+        "command": "ollama show llama3.2",
+        "description": "Summary of the model"
+      },
+      {
+        "command": "ollama show --modelfile llama3.2",
+        "description": "Print the Modelfile, a starting point for your own"
+      },
+      {
+        "command": "ollama show --parameters llama3.2",
+        "description": "Show default parameters"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-create",
+      "ollama-modelfile"
+    ]
+  },
+  {
+    "id": "ollama-rm",
+    "name": "ollama rm",
+    "description": "Delete one or more local models.",
+    "category": "Model Management",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "ollama rm llama3.2",
+        "description": "Delete a model"
+      },
+      {
+        "command": "ollama rm qwen3:8b mymodel",
+        "description": "Delete several at once"
+      }
+    ],
+    "notes": [
+      "WARNING: removes the model files from disk; you will have to pull or create it again"
+    ],
+    "relatedCommands": [
+      "ollama-list"
+    ]
+  },
+  {
+    "id": "ollama-cp",
+    "name": "ollama cp",
+    "description": "Copy a model under a new name, e.g. to rename it before pushing.",
+    "category": "Model Management",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "ollama cp mymodel myuser/mymodel",
+        "description": "Copy to a name in your ollama.com namespace"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-push",
+      "ollama-list"
+    ]
+  },
+  {
+    "id": "ollama-create",
+    "name": "ollama create",
+    "description": "Create a custom model from a Modelfile, a GGUF file or a Safetensors directory.",
+    "category": "Model Management",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "-f, --file <path>",
+        "description": "Modelfile to use (default: Modelfile)"
+      },
+      {
+        "flag": "-q, --quantize <level>",
+        "description": "Quantize a Safetensors model to this level while creating"
+      }
+    ],
+    "examples": [
+      {
+        "command": "ollama create mario -f ./Modelfile",
+        "description": "Build a model from a Modelfile"
+      },
+      {
+        "command": "ollama create mario",
+        "description": "Uses ./Modelfile by default"
+      },
+      {
+        "command": "ollama create my-model",
+        "description": "Import weights: Modelfile contains FROM /path/to/file.gguf or a Safetensors directory"
+      }
+    ],
+    "notes": [
+      "GGUF files are not quantized on import; quantize them beforehand (e.g. with llama.cpp llama-quantize)"
+    ],
+    "relatedCommands": [
+      "ollama-modelfile",
+      "ollama-show",
+      "ollama-push"
+    ]
+  },
+  {
+    "id": "ollama-push",
+    "name": "ollama push",
+    "description": "Publish a model to ollama.com under your username.",
+    "category": "Model Management",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "--insecure",
+        "description": "Use an insecure registry"
+      }
+    ],
+    "examples": [
+      {
+        "command": "ollama cp mymodel myuser/mymodel",
+        "description": "Name the model with your username first"
+      },
+      {
+        "command": "ollama push myuser/mymodel",
+        "description": "Push it to ollama.com"
+      }
+    ],
+    "notes": [
+      "Your Ollama public key (~/.ollama/id_ed25519.pub on macOS) must be on your ollama.com account; ollama signin adds it"
+    ],
+    "relatedCommands": [
+      "ollama-cp",
+      "ollama-signin",
+      "ollama-create"
+    ]
+  },
+  {
+    "id": "ollama-modelfile",
+    "name": "Modelfile",
+    "description": "Blueprint for a custom model: base model, parameters, system prompt, template and example messages.",
+    "category": "Modelfile",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "FROM <model|path>",
+        "description": "Required: base model, GGUF file or Safetensors directory"
+      },
+      {
+        "flag": "PARAMETER <name> <value>",
+        "description": "Default run parameter such as temperature, num_ctx, top_p, stop, seed"
+      },
+      {
+        "flag": "SYSTEM \"\"\"<text>\"\"\"",
+        "description": "System message"
+      },
+      {
+        "flag": "TEMPLATE \"\"\"<go template>\"\"\"",
+        "description": "Full prompt template using {{ .System }}, {{ .Prompt }}, {{ .Response }}"
+      },
+      {
+        "flag": "MESSAGE <role> <text>",
+        "description": "Message history; role is system, user or assistant"
+      },
+      {
+        "flag": "LICENSE \"\"\"<text>\"\"\"",
+        "description": "License text"
+      },
+      {
+        "flag": "REQUIRES <version>",
+        "description": "Minimum Ollama version"
+      }
+    ],
+    "examples": [
+      {
+        "command": "FROM llama3.2\nPARAMETER temperature 1\nPARAMETER num_ctx 4096\nSYSTEM You are Mario from Super Mario Bros, acting as an assistant.",
+        "description": "A complete Modelfile"
+      },
+      {
+        "command": "FROM ./ollama-model.gguf",
+        "description": "Base it on a local GGUF file"
+      },
+      {
+        "command": "MESSAGE user Is Toronto in Canada?\nMESSAGE assistant yes",
+        "description": "Seed example conversation turns"
+      },
+      {
+        "command": "ollama show --modelfile llama3.2 > Modelfile",
+        "description": "Start from an existing model's Modelfile"
+      }
+    ],
+    "notes": [
+      "The Modelfile is not case sensitive and instructions can be in any order; upper case is just convention",
+      "For a split GGUF model, use a wildcard such as FROM ./model-*.gguf"
+    ],
+    "relatedCommands": [
+      "ollama-create",
+      "ollama-show"
+    ]
+  },
+  {
+    "id": "ollama-repl-set-parameter",
+    "name": "/set parameter",
+    "description": "Change a model parameter for the current ollama run session.",
+    "category": "REPL",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "/set parameter num_ctx 8192",
+        "description": "Raise the context window"
+      },
+      {
+        "command": "/set parameter temperature 0.2",
+        "description": "Make answers more deterministic"
+      },
+      {
+        "command": "/set parameter seed 42",
+        "description": "Reproducible output"
+      },
+      {
+        "command": "/set parameter stop \"###\"",
+        "description": "Add a stop sequence"
+      }
+    ],
+    "notes": [
+      "Parameters: seed, num_predict, top_k, top_p, min_p, num_ctx, temperature, repeat_penalty, repeat_last_n, num_gpu, stop"
+    ],
+    "relatedCommands": [
+      "ollama-repl-set",
+      "ollama-repl-save-load"
+    ]
+  },
+  {
+    "id": "ollama-repl-set",
+    "name": "/set",
+    "description": "Set session options: system prompt, thinking, JSON mode, stats and history.",
+    "category": "REPL",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "/set system You are a terse Linux expert.",
+        "description": "Set the system message"
+      },
+      {
+        "command": "/set think",
+        "description": "Enable thinking; /set nothink disables it"
+      },
+      {
+        "command": "/set think high",
+        "description": "Pick a thinking level on models that support levels"
+      },
+      {
+        "command": "/set format json",
+        "description": "JSON mode; /set noformat turns it off"
+      },
+      {
+        "command": "/set verbose",
+        "description": "Show token/timing stats; /set quiet hides them"
+      },
+      {
+        "command": "/set nohistory",
+        "description": "Stop saving prompts to history; /set history re-enables it"
+      },
+      {
+        "command": "/set nowordwrap",
+        "description": "Disable word wrap; /set wordwrap re-enables it"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-repl-set-parameter",
+      "ollama-repl-show"
+    ]
+  },
+  {
+    "id": "ollama-repl-show",
+    "name": "/show",
+    "description": "Show information about the model you are chatting with.",
+    "category": "REPL",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "/show info",
+        "description": "Model details"
+      },
+      {
+        "command": "/show parameters",
+        "description": "Current parameters"
+      },
+      {
+        "command": "/show system",
+        "description": "Current system message"
+      },
+      {
+        "command": "/show modelfile",
+        "description": "Modelfile"
+      },
+      {
+        "command": "/show template",
+        "description": "Prompt template"
+      },
+      {
+        "command": "/show license",
+        "description": "License"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-repl-set",
+      "ollama-show"
+    ]
+  },
+  {
+    "id": "ollama-repl-save-load",
+    "name": "/save, /load",
+    "description": "Save the current session (system prompt, parameters, messages) as a new model, or load a model or saved session.",
+    "category": "REPL",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "/save my-assistant",
+        "description": "Save this session as the model my-assistant"
+      },
+      {
+        "command": "/load my-assistant",
+        "description": "Load a saved session or switch to another model"
+      }
+    ],
+    "notes": [
+      "Saved sessions appear in ollama ls like any other model"
+    ],
+    "relatedCommands": [
+      "ollama-repl-set",
+      "ollama-list"
+    ]
+  },
+  {
+    "id": "ollama-repl-basics",
+    "name": "/?, /clear, /bye",
+    "description": "Get help, clear the conversation context, or leave the REPL.",
+    "category": "REPL",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "/?",
+        "description": "List REPL commands (also /help)"
+      },
+      {
+        "command": "/? shortcuts",
+        "description": "List keyboard shortcuts"
+      },
+      {
+        "command": "/clear",
+        "description": "Clear the session context"
+      },
+      {
+        "command": "/bye",
+        "description": "Exit (Ctrl+D also works)"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-repl-keys",
+      "ollama-repl-set"
+    ]
+  },
+  {
+    "id": "ollama-multiline",
+    "name": "Multiline input & images",
+    "description": "Wrap text in triple quotes for multiline prompts; include file paths to send images to multimodal models.",
+    "category": "REPL",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": ">>> \"\"\"Hello,\n... world!\n... \"\"\"",
+        "description": "Multiline message"
+      },
+      {
+        "command": ">>> Describe this picture ./screenshot.png",
+        "description": "Attach an image by path"
+      }
+    ],
+    "notes": [
+      "Supported attachments are .jpg, .png and .webp images, plus .wav audio for models that accept it"
+    ],
+    "relatedCommands": [
+      "ollama-run",
+      "ollama-repl-keys"
+    ]
+  },
+  {
+    "id": "ollama-repl-keys",
+    "name": "Keyboard shortcuts",
+    "description": "Line-editing shortcuts in the ollama run prompt.",
+    "category": "REPL",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "Ctrl+G",
+        "description": "Open your editor (OLLAMA_EDITOR) to compose the prompt"
+      },
+      {
+        "command": "Ctrl+C",
+        "description": "Stop the model's current response"
+      },
+      {
+        "command": "Ctrl+D",
+        "description": "Exit (same as /bye)"
+      },
+      {
+        "command": "Ctrl+L",
+        "description": "Clear the screen"
+      },
+      {
+        "command": "Ctrl+A / Ctrl+E",
+        "description": "Jump to start / end of the line"
+      },
+      {
+        "command": "Alt+B / Alt+F",
+        "description": "Move back / forward one word"
+      },
+      {
+        "command": "Ctrl+K / Ctrl+U / Ctrl+W",
+        "description": "Delete after the cursor / before the cursor / the previous word"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-multiline",
+      "ollama-repl-basics"
+    ]
+  },
+  {
+    "id": "ollama-api-chat",
+    "name": "POST /api/chat",
+    "description": "Send a chat conversation to the local REST API and get the assistant's reply.",
+    "category": "API",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "curl http://localhost:11434/api/chat -d '{\n  \"model\": \"llama3.2\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"why is the sky blue?\"}],\n  \"stream\": false\n}'",
+        "description": "Non-streaming chat; read message.content"
+      },
+      {
+        "command": "curl http://localhost:11434/api/chat -d '{\"model\": \"qwen3\", \"messages\": [{\"role\": \"user\", \"content\": \"2+2?\"}], \"think\": true, \"stream\": false}'",
+        "description": "Request thinking; read message.thinking"
+      }
+    ],
+    "notes": [
+      "Responses stream as JSON lines unless \"stream\": false",
+      "Other request fields: format (\"json\" or a JSON schema), options (e.g. num_ctx), keep_alive, tools, images (base64)"
+    ],
+    "relatedCommands": [
+      "ollama-api-generate",
+      "ollama-api-openai",
+      "ollama-api-models"
+    ]
+  },
+  {
+    "id": "ollama-api-generate",
+    "name": "POST /api/generate",
+    "description": "Generate a completion for a single prompt with the local REST API.",
+    "category": "API",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "curl http://localhost:11434/api/generate -d '{\n  \"model\": \"llama3.2\",\n  \"prompt\": \"Why is the sky blue?\",\n  \"stream\": false\n}'",
+        "description": "Single response; read the response field"
+      },
+      {
+        "command": "curl http://localhost:11434/api/generate -d '{\"model\": \"llama3.2\", \"prompt\": \"Why is the sky blue?\", \"options\": {\"num_ctx\": 8192}}'",
+        "description": "Set the context size per request"
+      },
+      {
+        "command": "curl http://localhost:11434/api/generate -d '{\"model\": \"llama3.2\", \"keep_alive\": -1}'",
+        "description": "Preload a model and keep it loaded"
+      },
+      {
+        "command": "curl http://localhost:11434/api/generate -d '{\"model\": \"llama3.2\", \"keep_alive\": 0}'",
+        "description": "Unload a model now"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-api-chat",
+      "ollama-env-keep-alive"
+    ]
+  },
+  {
+    "id": "ollama-api-embed",
+    "name": "POST /api/embed",
+    "description": "Generate embeddings for one or more inputs.",
+    "category": "API",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "curl http://localhost:11434/api/embed -d '{\"model\": \"all-minilm\", \"input\": \"Why is the sky blue?\"}'",
+        "description": "Embed one string"
+      },
+      {
+        "command": "curl http://localhost:11434/api/embed -d '{\"model\": \"embeddinggemma\", \"input\": [\"first text\", \"second text\"]}'",
+        "description": "Embed a batch"
+      }
+    ],
+    "notes": [
+      "/api/embeddings is the older endpoint; use /api/embed"
+    ],
+    "relatedCommands": [
+      "ollama-api-chat"
+    ]
+  },
+  {
+    "id": "ollama-api-models",
+    "name": "GET /api/tags",
+    "description": "Manage and inspect models over the API: list, show, pull, delete, running models and version.",
+    "category": "API",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "curl http://localhost:11434/api/tags",
+        "description": "List local models"
+      },
+      {
+        "command": "curl http://localhost:11434/api/ps",
+        "description": "List models loaded in memory"
+      },
+      {
+        "command": "curl http://localhost:11434/api/show -d '{\"model\": \"llama3.2\"}'",
+        "description": "Model details and capabilities"
+      },
+      {
+        "command": "curl http://localhost:11434/api/pull -d '{\"model\": \"llama3.2\"}'",
+        "description": "Pull a model"
+      },
+      {
+        "command": "curl -X DELETE http://localhost:11434/api/delete -d '{\"model\": \"llama3.2\"}'",
+        "description": "Delete a model"
+      },
+      {
+        "command": "curl http://localhost:11434/api/version",
+        "description": "Server version"
+      }
+    ],
+    "relatedCommands": [
+      "ollama-api-chat",
+      "ollama-list",
+      "ollama-ps"
+    ]
+  },
+  {
+    "id": "ollama-api-openai",
+    "name": "POST /v1/chat/completions",
+    "description": "Use Ollama from OpenAI-compatible clients via the /v1 endpoints.",
+    "category": "API",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "curl http://localhost:11434/v1/chat/completions -H \"Content-Type: application/json\" -d '{\"model\": \"gpt-oss:20b\", \"messages\": [{\"role\": \"user\", \"content\": \"Say this is a test\"}]}'",
+        "description": "OpenAI-style chat completion"
+      },
+      {
+        "command": "curl http://localhost:11434/v1/models",
+        "description": "List models in OpenAI format"
+      }
+    ],
+    "notes": [
+      "Point OpenAI SDKs at base_url http://localhost:11434/v1/; the api_key is required by the SDK but ignored locally (e.g. 'ollama')",
+      "Also available: /v1/completions, /v1/embeddings, /v1/responses; Anthropic clients can use base URL http://localhost:11434"
+    ],
+    "relatedCommands": [
+      "ollama-api-chat",
+      "ollama-claude-code"
+    ]
+  },
+  {
+    "id": "ollama-api-cloud",
+    "name": "https://ollama.com/api",
+    "description": "Call cloud models directly on ollama.com with an API key, no local install required.",
+    "category": "API",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "export OLLAMA_API_KEY=\"your_api_key\"",
+        "description": "Set a key created at ollama.com/settings/keys"
+      },
+      {
+        "command": "curl https://ollama.com/api/chat -H \"Authorization: Bearer $OLLAMA_API_KEY\" -d '{\"model\": \"gemma4:31b\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}], \"stream\": false}'",
+        "description": "Chat with a cloud model"
+      },
+      {
+        "command": "curl https://ollama.com/api/tags",
+        "description": "List the cloud model names to use in direct requests"
+      }
+    ],
+    "notes": [
+      "Direct requests use the hosted name (e.g. gemma4:31b); through a signed-in local server use the :cloud name (e.g. gemma4:cloud)",
+      "OpenAI-compatible base URL: https://ollama.com/v1",
+      "WARNING: keep API keys out of browser code and source control"
+    ],
+    "relatedCommands": [
+      "ollama-cloud",
+      "ollama-api-chat"
+    ]
+  },
+  {
+    "id": "ollama-env-host",
+    "name": "OLLAMA_HOST",
+    "description": "Address the server binds to (default 127.0.0.1:11434); the CLI also uses it to find the server.",
+    "category": "Config",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "OLLAMA_HOST=0.0.0.0:11434 ollama serve",
+        "description": "Expose the server on your network"
+      },
+      {
+        "command": "launchctl setenv OLLAMA_HOST \"0.0.0.0:11434\"",
+        "description": "macOS app: set the variable, then restart Ollama"
+      },
+      {
+        "command": "sudo systemctl edit ollama.service",
+        "description": "Linux service: add Environment=\"OLLAMA_HOST=0.0.0.0:11434\" under [Service], then daemon-reload and restart"
+      },
+      {
+        "command": "OLLAMA_HOST=192.168.1.20:11434 ollama ls",
+        "description": "Point the CLI at a remote server"
+      }
+    ],
+    "notes": [
+      "On Windows, quit Ollama, set the variable under 'Edit environment variables for your account', then restart it",
+      "WARNING: the local API has no authentication; only bind to 0.0.0.0 on networks you trust",
+      "Browser apps on other origins also need OLLAMA_ORIGINS"
+    ],
+    "relatedCommands": [
+      "ollama-serve",
+      "ollama-env-server"
+    ]
+  },
+  {
+    "id": "ollama-env-context-length",
+    "name": "OLLAMA_CONTEXT_LENGTH",
+    "description": "Default context window for all models (defaults to 4k, 32k or 256k depending on VRAM).",
+    "category": "Config",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "OLLAMA_CONTEXT_LENGTH=64000 ollama serve",
+        "description": "64k context, recommended for coding agents"
+      },
+      {
+        "command": "/set parameter num_ctx 8192",
+        "description": "Change it for one ollama run session"
+      },
+      {
+        "command": "ollama ps",
+        "description": "Check the CONTEXT column of loaded models"
+      }
+    ],
+    "notes": [
+      "Larger contexts use more memory; if the model spills to CPU, performance drops",
+      "In the desktop app, use the context length slider in Settings",
+      "Per-request: \"options\": {\"num_ctx\": 8192} in the API"
+    ],
+    "relatedCommands": [
+      "ollama-serve",
+      "ollama-repl-set-parameter",
+      "ollama-ps"
+    ]
+  },
+  {
+    "id": "ollama-env-keep-alive",
+    "name": "OLLAMA_KEEP_ALIVE",
+    "description": "How long idle models stay loaded in memory (default 5m).",
+    "category": "Config",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "OLLAMA_KEEP_ALIVE=1h ollama serve",
+        "description": "Keep models loaded for an hour"
+      },
+      {
+        "command": "OLLAMA_KEEP_ALIVE=-1 ollama serve",
+        "description": "Never unload"
+      },
+      {
+        "command": "ollama run llama3.2 --keepalive 30m",
+        "description": "Per-run override"
+      }
+    ],
+    "notes": [
+      "Accepts a duration (10m, 24h), seconds (3600), a negative value to keep forever, or 0 to unload right after each response",
+      "The keep_alive field on API requests overrides this setting"
+    ],
+    "relatedCommands": [
+      "ollama-stop",
+      "ollama-ps",
+      "ollama-api-generate"
+    ]
+  },
+  {
+    "id": "ollama-env-models",
+    "name": "OLLAMA_MODELS",
+    "description": "Directory where models are stored.",
+    "category": "Config",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "OLLAMA_MODELS=/data/ollama/models ollama serve",
+        "description": "Store models on another disk"
+      },
+      {
+        "command": "sudo chown -R ollama:ollama /data/ollama/models",
+        "description": "Linux service: give the ollama user access"
+      }
+    ],
+    "notes": [
+      "Defaults: ~/.ollama/models on macOS, /usr/share/ollama/.ollama/models on Linux, C:\\Users\\%username%\\.ollama\\models on Windows"
+    ],
+    "relatedCommands": [
+      "ollama-env-server"
+    ]
+  },
+  {
+    "id": "ollama-env-server",
+    "name": "Server environment variables",
+    "description": "Other variables for tuning the server; set them where the server runs, then restart it.",
+    "category": "Config",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "OLLAMA_ORIGINS",
+        "description": "Comma-separated list of allowed origins"
+      },
+      {
+        "flag": "OLLAMA_NUM_PARALLEL",
+        "description": "Max parallel requests per model (0 = backend default)"
+      },
+      {
+        "flag": "OLLAMA_MAX_LOADED_MODELS",
+        "description": "Max models loaded at once"
+      },
+      {
+        "flag": "OLLAMA_MAX_QUEUE",
+        "description": "Max queued requests before returning 503 (default 512)"
+      },
+      {
+        "flag": "OLLAMA_FLASH_ATTENTION",
+        "description": "1 forces flash attention on, 0 turns it off"
+      },
+      {
+        "flag": "OLLAMA_KV_CACHE_TYPE",
+        "description": "K/V cache quantization: f16 (default), q8_0, q4_0"
+      },
+      {
+        "flag": "OLLAMA_DEBUG",
+        "description": "Show additional debug information"
+      },
+      {
+        "flag": "OLLAMA_NO_CLOUD",
+        "description": "Disable Ollama cloud features"
+      },
+      {
+        "flag": "OLLAMA_NOHISTORY",
+        "description": "Don't keep ollama run prompt history"
+      },
+      {
+        "flag": "OLLAMA_EDITOR",
+        "description": "Editor opened by Ctrl+G in the REPL"
+      },
+      {
+        "flag": "HTTPS_PROXY",
+        "description": "Proxy for model downloads (avoid setting HTTP_PROXY)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "OLLAMA_ORIGINS=chrome-extension://*,moz-extension://* ollama serve",
+        "description": "Allow extra web origins (e.g. browser extensions)"
+      },
+      {
+        "command": "OLLAMA_NUM_PARALLEL=4 OLLAMA_MAX_LOADED_MODELS=2 ollama serve",
+        "description": "Tune concurrency"
+      },
+      {
+        "command": "OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve",
+        "description": "Force flash attention and quantize the K/V cache"
+      },
+      {
+        "command": "OLLAMA_DEBUG=1 ollama serve",
+        "description": "Verbose debug logging"
+      },
+      {
+        "command": "OLLAMA_NO_CLOUD=1 ollama serve",
+        "description": "Disable cloud models and web search"
+      }
+    ],
+    "notes": [
+      "Logs: cat ~/.ollama/logs/server.log on macOS; journalctl -u ollama --no-pager --follow --pager-end on Linux"
+    ],
+    "relatedCommands": [
+      "ollama-env-host",
+      "ollama-serve"
+    ]
+  },
+  {
+    "id": "ollama-launch",
+    "name": "ollama launch",
+    "description": "Set up and start a coding agent or app (Claude Code, Codex, OpenCode, Copilot CLI and more) wired to Ollama models.",
+    "category": "Coding Agents",
+    "technologyId": "ollama",
+    "flags": [
+      {
+        "flag": "-m, --model <model>",
+        "description": "Model to use"
+      },
+      {
+        "flag": "--config",
+        "description": "Configure without launching"
+      },
+      {
+        "flag": "--restore",
+        "description": "Restore the integration to its default profile"
+      },
+      {
+        "flag": "-y, --yes",
+        "description": "Answer yes to prompts and pull the model if needed (requires --model)"
+      },
+      {
+        "flag": "-- <args>",
+        "description": "Everything after -- is passed to the integration"
+      }
+    ],
+    "examples": [
+      {
+        "command": "ollama launch",
+        "description": "Pick an integration and model from a menu"
+      },
+      {
+        "command": "ollama launch claude",
+        "description": "Start Claude Code using Ollama"
+      },
+      {
+        "command": "ollama launch claude --model qwen3.5",
+        "description": "Choose the model up front"
+      },
+      {
+        "command": "ollama launch codex -- --sandbox workspace-write",
+        "description": "Pass extra arguments to the tool after --"
+      },
+      {
+        "command": "ollama launch droid --config",
+        "description": "Configure an integration without launching it"
+      },
+      {
+        "command": "ollama launch claude --model gemma4:cloud --yes -- -p \"how does this repository work?\"",
+        "description": "Non-interactive run for scripts or CI"
+      },
+      {
+        "command": "ollama launch codex --restore",
+        "description": "Restore an integration's default profile"
+      }
+    ],
+    "notes": [
+      "Integrations include claude, codex, opencode, copilot, droid, cline, openclaw, hermes, pi, qwen, vscode and chatgpt; run ollama launch --help for the full list",
+      "Ollama offers to install some tools (e.g. Claude Code, OpenCode) if they are missing",
+      "For local models, give coding agents a context length of 64k or more"
+    ],
+    "relatedCommands": [
+      "ollama-claude-code",
+      "ollama-env-context-length",
+      "ollama-cloud"
+    ]
+  },
+  {
+    "id": "ollama-claude-code",
+    "name": "Claude Code with Ollama (manual)",
+    "description": "Point Claude Code or other Anthropic/OpenAI clients at Ollama yourself instead of using ollama launch.",
+    "category": "Coding Agents",
+    "technologyId": "ollama",
+    "examples": [
+      {
+        "command": "ANTHROPIC_AUTH_TOKEN=ollama ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_API_KEY=\"\" claude --model qwen3.5",
+        "description": "Claude Code against local Ollama"
+      },
+      {
+        "command": "ANTHROPIC_BASE_URL=https://ollama.com ANTHROPIC_AUTH_TOKEN=\"$OLLAMA_API_KEY\" ANTHROPIC_API_KEY=\"\" claude --model <cloud-model>",
+        "description": "Claude Code straight to Ollama's cloud"
+      },
+      {
+        "command": "aider --model ollama_chat/qwen3",
+        "description": "Aider with a local Ollama model"
+      }
+    ],
+    "notes": [
+      "Claude Code settings files can override these environment variables; run /status in Claude Code to check the connection"
+    ],
+    "relatedCommands": [
+      "ollama-launch",
+      "ollama-api-openai"
+    ]
+  }
+]

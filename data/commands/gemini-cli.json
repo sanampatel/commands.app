@@ -1,0 +1,1575 @@
+[
+  {
+    "id": "gemini-cli-install",
+    "name": "npm install -g @google/gemini-cli",
+    "description": "Install Gemini CLI globally, or run it once without installing.",
+    "category": "Install & Setup",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "npm install -g @google/gemini-cli",
+        "description": "Install globally with npm (the standard method)"
+      },
+      {
+        "command": "brew install gemini-cli",
+        "description": "Install with Homebrew on macOS or Linux"
+      },
+      {
+        "command": "sudo port install gemini-cli",
+        "description": "Install with MacPorts on macOS"
+      },
+      {
+        "command": "npx @google/gemini-cli",
+        "description": "Run without a permanent install"
+      },
+      {
+        "command": "gemini --version",
+        "description": "Print the installed version and exit"
+      }
+    ],
+    "notes": [
+      "The binary is gemini; the npm package is @google/gemini-cli",
+      "Since June 18, 2026 free individual accounts and Google AI Pro/Ultra plans are served by Antigravity CLI (agy). Gemini CLI now targets Gemini Code Assist Standard/Enterprise, Code Assist for GitHub, and paid Gemini API key or Vertex AI users",
+      "Uninstall with npm uninstall -g @google/gemini-cli (or brew uninstall gemini-cli / sudo port uninstall gemini-cli)"
+    ],
+    "relatedCommands": [
+      "gemini-cli-release-channels",
+      "gemini-cli-auth",
+      "gemini-cli-start"
+    ]
+  },
+  {
+    "id": "gemini-cli-release-channels",
+    "name": "npm install -g @google/gemini-cli@latest",
+    "description": "Update Gemini CLI or switch between the stable, preview and nightly release channels.",
+    "category": "Install & Setup",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "npm install -g @google/gemini-cli@latest",
+        "description": "Update to the latest stable release"
+      },
+      {
+        "command": "npm install -g @google/gemini-cli@preview",
+        "description": "Install the weekly preview release"
+      },
+      {
+        "command": "npm install -g @google/gemini-cli@nightly",
+        "description": "Install the daily nightly build from main"
+      }
+    ],
+    "notes": [
+      "Stable ships weekly (Tuesdays, UTC 20:00) and promotes the previous week's preview; preview ships Tuesdays at UTC 23:59",
+      "Preview and nightly builds may contain regressions"
+    ],
+    "relatedCommands": [
+      "gemini-cli-install"
+    ]
+  },
+  {
+    "id": "gemini-cli-auth",
+    "name": "/auth",
+    "description": "Choose how Gemini CLI authenticates: Sign in with Google, a Gemini API key, or Vertex AI.",
+    "category": "Install & Setup",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "GEMINI_API_KEY",
+        "description": "Gemini API key from Google AI Studio",
+        "example": "export GEMINI_API_KEY=\"YOUR_API_KEY\""
+      },
+      {
+        "flag": "GOOGLE_CLOUD_PROJECT",
+        "description": "Google Cloud project ID, required for Workspace/Code Assist licenses and Vertex AI"
+      },
+      {
+        "flag": "GOOGLE_CLOUD_LOCATION",
+        "description": "Vertex AI location for your resources"
+      },
+      {
+        "flag": "GOOGLE_GENAI_USE_VERTEXAI=true",
+        "description": "Use Vertex AI (with GOOGLE_API_KEY or Application Default Credentials)"
+      },
+      {
+        "flag": "GOOGLE_API_KEY",
+        "description": "Vertex AI API key"
+      },
+      {
+        "flag": "GOOGLE_APPLICATION_CREDENTIALS",
+        "description": "Path to a service account JSON key file"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini",
+        "description": "First run asks how to authenticate; pick Sign in with Google to log in via the browser"
+      },
+      {
+        "command": "export GOOGLE_CLOUD_PROJECT=\"YOUR_PROJECT_ID\" && gemini",
+        "description": "Sign in with an organization Code Assist license"
+      },
+      {
+        "command": "export GEMINI_API_KEY=\"YOUR_API_KEY\" && gemini",
+        "description": "Use a Gemini API key"
+      },
+      {
+        "command": "gcloud auth application-default login",
+        "description": "Create ADC credentials for Vertex AI (then set GOOGLE_CLOUD_PROJECT and GOOGLE_CLOUD_LOCATION)"
+      },
+      {
+        "command": "/auth",
+        "description": "Switch the authentication method inside a running session"
+      }
+    ],
+    "notes": [
+      "Variables can live in .gemini/.env (project) or ~/.gemini/.env (user); only the first file found is loaded, they are not merged",
+      "Unset GOOGLE_API_KEY and GEMINI_API_KEY before using Vertex AI with Application Default Credentials",
+      "Headless runs reuse cached credentials; otherwise configure an API key or Vertex AI via environment variables",
+      "Google sign-in credentials are cached locally for future sessions"
+    ],
+    "relatedCommands": [
+      "gemini-cli-install",
+      "gemini-cli-prompt"
+    ]
+  },
+  {
+    "id": "gemini-cli-start",
+    "name": "gemini",
+    "description": "Start an interactive Gemini CLI session in the current directory.",
+    "category": "Sessions",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "-m, --model <model>",
+        "description": "Model or alias to use: auto (default), pro, flash, flash-lite, or a concrete model name",
+        "example": "gemini -m flash"
+      },
+      {
+        "flag": "-i, --prompt-interactive <prompt>",
+        "description": "Run a prompt, then stay in interactive mode"
+      },
+      {
+        "flag": "--include-directories <dirs>",
+        "description": "Add up to 5 extra directories to the workspace (comma-separated or repeated)"
+      },
+      {
+        "flag": "-e, --extensions <names>",
+        "description": "Only load these extensions; use -e none to disable all"
+      },
+      {
+        "flag": "--skip-trust",
+        "description": "Trust the current workspace for this session, skipping the folder trust check"
+      },
+      {
+        "flag": "--screen-reader",
+        "description": "Enable screen reader mode"
+      },
+      {
+        "flag": "-d, --debug",
+        "description": "Verbose debug logging (open the debug console with F12)"
+      },
+      {
+        "flag": "-v, --version",
+        "description": "Show the version and exit"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini",
+        "description": "Start an interactive session"
+      },
+      {
+        "command": "gemini \"explain this project\"",
+        "description": "Start with a first prompt and continue interactively"
+      },
+      {
+        "command": "gemini -i \"What is the purpose of this project?\"",
+        "description": "Execute a prompt and keep the session open"
+      },
+      {
+        "command": "gemini -m gemini-2.5-flash",
+        "description": "Use a specific model"
+      },
+      {
+        "command": "gemini --include-directories ../lib,../docs",
+        "description": "Work across several directories"
+      }
+    ],
+    "notes": [
+      "A positional query starts interactive mode in a TTY; use -p for non-interactive runs",
+      "-i cannot be used when piping input from stdin"
+    ],
+    "relatedCommands": [
+      "gemini-cli-prompt",
+      "gemini-cli-resume",
+      "gemini-cli-approval-mode",
+      "gemini-cli-model"
+    ]
+  },
+  {
+    "id": "gemini-cli-resume",
+    "name": "gemini --resume",
+    "description": "Resume, list or delete automatically saved sessions for the current project.",
+    "category": "Sessions",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "-r, --resume [id]",
+        "description": "Resume \"latest\" (the default), a session index, or a full session UUID"
+      },
+      {
+        "flag": "--list-sessions",
+        "description": "List sessions for the current project and exit"
+      },
+      {
+        "flag": "--delete-session <id>",
+        "description": "Delete a session by index or UUID"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini --resume",
+        "description": "Continue the most recent session"
+      },
+      {
+        "command": "gemini -r latest \"Check for type errors\"",
+        "description": "Continue the latest session with a new prompt"
+      },
+      {
+        "command": "gemini --list-sessions",
+        "description": "Show session indexes, titles and IDs"
+      },
+      {
+        "command": "gemini --resume 1",
+        "description": "Resume a session by its index"
+      },
+      {
+        "command": "gemini --delete-session 2",
+        "description": "Delete a session"
+      }
+    ],
+    "notes": [
+      "Sessions are saved automatically to ~/.gemini/tmp/<project_hash>/chats/ and are project-scoped",
+      "Sessions older than 30 days are cleaned up by default; tune general.sessionRetention in settings.json"
+    ],
+    "relatedCommands": [
+      "gemini-cli-chat",
+      "gemini-cli-start"
+    ]
+  },
+  {
+    "id": "gemini-cli-approval-mode",
+    "name": "gemini --approval-mode",
+    "description": "Control how tool calls are approved: prompt for each, auto-approve edits, auto-approve everything, or read-only planning.",
+    "category": "Sessions",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "--approval-mode default",
+        "description": "Prompt before every tool call"
+      },
+      {
+        "flag": "--approval-mode auto_edit",
+        "description": "Auto-approve file edit tools, prompt for everything else"
+      },
+      {
+        "flag": "--approval-mode yolo",
+        "description": "Auto-approve every tool call"
+      },
+      {
+        "flag": "--approval-mode plan",
+        "description": "Read-only Plan Mode"
+      },
+      {
+        "flag": "-y, --yolo",
+        "description": "Deprecated alias for --approval-mode=yolo"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini --approval-mode auto_edit",
+        "description": "Let Gemini edit files without asking, but confirm shell commands"
+      },
+      {
+        "command": "gemini --approval-mode=plan",
+        "description": "Start in read-only Plan Mode"
+      },
+      {
+        "command": "gemini -s --approval-mode=yolo -p \"run the test suite and fix failures\"",
+        "description": "Fully automatic run inside a sandbox"
+      }
+    ],
+    "notes": [
+      "WARNING: yolo approves every shell command and file write without asking; pair it with --sandbox",
+      "In a session, Shift+Tab cycles default, auto_edit and plan; Ctrl+Y toggles YOLO",
+      "--allowed-tools is deprecated in favor of the Policy Engine"
+    ],
+    "relatedCommands": [
+      "gemini-cli-sandbox",
+      "gemini-cli-plan",
+      "gemini-cli-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "gemini-cli-sandbox",
+    "name": "gemini --sandbox",
+    "description": "Run tools inside a sandbox (macOS Seatbelt, Docker, Podman, gVisor or LXC) to isolate them from the host.",
+    "category": "Sessions",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "-s, --sandbox",
+        "description": "Enable sandboxing for this session"
+      },
+      {
+        "flag": "GEMINI_SANDBOX",
+        "description": "true, docker, podman, sandbox-exec, runsc or lxc",
+        "example": "export GEMINI_SANDBOX=docker"
+      },
+      {
+        "flag": "SEATBELT_PROFILE",
+        "description": "macOS profile: permissive-open (default), permissive-proxied, restrictive-open, restrictive-proxied, strict-open, strict-proxied"
+      },
+      {
+        "flag": "GEMINI_SANDBOX_IMAGE",
+        "description": "Custom container image for Docker/Podman sandboxes"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini -s -p \"analyze the code structure\"",
+        "description": "One-off sandboxed headless run"
+      },
+      {
+        "command": "GEMINI_SANDBOX=docker gemini",
+        "description": "Use a Docker sandbox for an interactive session"
+      },
+      {
+        "command": "gemini -s -p \"run shell command: env | grep SANDBOX\"",
+        "description": "Check that the sandbox is active"
+      }
+    ],
+    "notes": [
+      "Precedence: -s flag, then GEMINI_SANDBOX, then tools.sandbox in settings.json (e.g. {\"tools\": {\"sandbox\": \"docker\"}})",
+      "The default Seatbelt profile confines writes to the project directory but allows network access"
+    ],
+    "relatedCommands": [
+      "gemini-cli-approval-mode"
+    ]
+  },
+  {
+    "id": "gemini-cli-worktree",
+    "name": "gemini --worktree",
+    "description": "Start Gemini in a new Git worktree so parallel sessions don't touch each other's files.",
+    "category": "Sessions",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "-w, --worktree [name]",
+        "description": "Worktree and branch name under .gemini/worktrees/; generated if omitted"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini --worktree feature-search",
+        "description": "Create and start in a named worktree"
+      },
+      {
+        "command": "gemini -w",
+        "description": "Create a worktree with a random name"
+      }
+    ],
+    "notes": [
+      "Requires {\"experimental\": {\"worktrees\": true}} in settings.json",
+      "Install dependencies in each new worktree before asking Gemini to build or test"
+    ],
+    "relatedCommands": [
+      "gemini-cli-start"
+    ],
+    "status": "preview"
+  },
+  {
+    "id": "gemini-cli-prompt",
+    "name": "gemini -p",
+    "description": "Run a single prompt non-interactively (headless) and print the result.",
+    "category": "Headless & Scripting",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "-p, --prompt <text>",
+        "description": "Prompt text; appended to stdin input if piped. Forces non-interactive mode"
+      },
+      {
+        "flag": "-o, --output-format <format>",
+        "description": "text (default), json (single object with response, stats, error) or stream-json (JSONL events)"
+      },
+      {
+        "flag": "-m, --model <model>",
+        "description": "Model to use for the run"
+      },
+      {
+        "flag": "--approval-mode <mode>",
+        "description": "Tool approval for the run (default, auto_edit, yolo, plan)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini -p \"Explain the architecture of this codebase\"",
+        "description": "Plain text answer"
+      },
+      {
+        "command": "gemini -p \"summarize README.md\" --output-format json | jq -r .response",
+        "description": "Structured output for scripts"
+      },
+      {
+        "command": "gemini -p \"Run tests and deploy\" --output-format stream-json",
+        "description": "Stream newline-delimited JSON events (init, message, tool_use, tool_result, error, result)"
+      },
+      {
+        "command": "cat logs.txt | gemini -p \"find the root cause of these errors\"",
+        "description": "Pipe content in as context"
+      },
+      {
+        "command": "git diff | gemini -p \"write a commit message for this diff\"",
+        "description": "Generate text from command output"
+      }
+    ],
+    "notes": [
+      "Headless mode also starts automatically in a non-TTY environment (e.g. cat file | gemini)",
+      "Exit codes: 0 success, 1 general/API error, 42 input error, 53 turn limit exceeded"
+    ],
+    "relatedCommands": [
+      "gemini-cli-start",
+      "gemini-cli-auth",
+      "gemini-cli-approval-mode"
+    ]
+  },
+  {
+    "id": "gemini-cli-help",
+    "name": "/help",
+    "description": "Show all slash commands and their usage inside a session.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "/help",
+        "description": "List available commands (alias /?)"
+      },
+      {
+        "command": "/about",
+        "description": "Show version info to include in bug reports"
+      },
+      {
+        "command": "/docs",
+        "description": "Open the Gemini CLI docs in your browser"
+      }
+    ],
+    "notes": [
+      "Type ? on an empty prompt to toggle the keyboard shortcuts panel"
+    ],
+    "relatedCommands": [
+      "gemini-cli-other-slash",
+      "gemini-cli-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "gemini-cli-chat",
+    "name": "/resume",
+    "description": "Browse and resume auto-saved sessions, and save or load named chat checkpoints (alias /chat).",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "save <tag>",
+        "description": "Save the current conversation as a tagged checkpoint"
+      },
+      {
+        "flag": "resume <tag>",
+        "description": "Load a tagged checkpoint (alias load)"
+      },
+      {
+        "flag": "list",
+        "description": "List tagged checkpoints for this project"
+      },
+      {
+        "flag": "delete <tag>",
+        "description": "Delete a tagged checkpoint"
+      },
+      {
+        "flag": "share [file]",
+        "description": "Export the conversation to a .md or .json file"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/resume",
+        "description": "Open the session browser (/ to search, x to delete, Enter to resume)"
+      },
+      {
+        "command": "/chat save decision-point",
+        "description": "Save a named checkpoint"
+      },
+      {
+        "command": "/chat resume decision-point",
+        "description": "Go back to that checkpoint later"
+      },
+      {
+        "command": "/chat share notes.md",
+        "description": "Export the conversation to Markdown"
+      }
+    ],
+    "notes": [
+      "/chat and /resume are interchangeable and accept the same subcommands",
+      "Checkpoints are project-scoped; run Gemini from the same project directory to see them"
+    ],
+    "relatedCommands": [
+      "gemini-cli-resume",
+      "gemini-cli-rewind"
+    ]
+  },
+  {
+    "id": "gemini-cli-clear",
+    "name": "/clear",
+    "description": "Clear the conversation context and screen and start a fresh session.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "/clear",
+        "description": "Start over with an empty context"
+      }
+    ],
+    "notes": [
+      "Ctrl+L only redraws the screen and keeps the conversation; /clear actually resets it"
+    ],
+    "relatedCommands": [
+      "gemini-cli-compress"
+    ]
+  },
+  {
+    "id": "gemini-cli-compress",
+    "name": "/compress",
+    "description": "Replace the whole chat context with a summary to save tokens on later turns.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "/compress",
+        "description": "Summarize the conversation so far"
+      },
+      {
+        "command": "/stats model",
+        "description": "Check token usage before and after compressing"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-clear",
+      "gemini-cli-stats"
+    ]
+  },
+  {
+    "id": "gemini-cli-memory",
+    "name": "/memory",
+    "description": "Inspect and reload the hierarchical instructional context loaded from GEMINI.md files.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "show",
+        "description": "Show the full concatenated context sent to the model"
+      },
+      {
+        "flag": "list",
+        "description": "List the paths of GEMINI.md files in use"
+      },
+      {
+        "flag": "reload",
+        "description": "Re-scan and reload all GEMINI.md files (alias refresh)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/memory show",
+        "description": "See exactly what context the model receives"
+      },
+      {
+        "command": "/memory reload",
+        "description": "Pick up edits to GEMINI.md without restarting"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-gemini-md",
+      "gemini-cli-init"
+    ]
+  },
+  {
+    "id": "gemini-cli-init",
+    "name": "/init",
+    "description": "Analyze the current directory and generate a tailored GEMINI.md context file.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "/init",
+        "description": "Create a project GEMINI.md"
+      }
+    ],
+    "notes": [
+      "Review and edit the generated file, then commit it so your team shares the same context"
+    ],
+    "relatedCommands": [
+      "gemini-cli-gemini-md",
+      "gemini-cli-memory"
+    ]
+  },
+  {
+    "id": "gemini-cli-model",
+    "name": "/model",
+    "description": "Change the model for the session or open the model configuration dialog.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "manage",
+        "description": "Open the model configuration dialog"
+      },
+      {
+        "flag": "set <model> [--persist]",
+        "description": "Switch model; --persist saves it as the default"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/model set gemini-2.5-flash",
+        "description": "Switch to a faster model for this session"
+      },
+      {
+        "command": "/model set gemini-2.5-pro --persist",
+        "description": "Switch and save as the default"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-start",
+      "gemini-cli-stats"
+    ]
+  },
+  {
+    "id": "gemini-cli-stats",
+    "name": "/stats",
+    "description": "Show session statistics: duration, tool calls, token usage and quota.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "session",
+        "description": "Session duration, tool calls and performance (default)"
+      },
+      {
+        "flag": "model",
+        "description": "Per-model token counts and quota information"
+      },
+      {
+        "flag": "tools",
+        "description": "Per-tool usage statistics"
+      },
+      {
+        "flag": "heatmap [today|yesterday|YYYY-MM-DD]",
+        "description": "Calendar heatmap of daily token usage across local sessions"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/stats",
+        "description": "Session overview"
+      },
+      {
+        "command": "/stats model",
+        "description": "Token usage and remaining quota"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-compress",
+      "gemini-cli-tools"
+    ]
+  },
+  {
+    "id": "gemini-cli-tools",
+    "name": "/tools",
+    "description": "List the tools currently available to the model.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "desc",
+        "description": "Include each tool's full description"
+      },
+      {
+        "flag": "nodesc",
+        "description": "Show tool names only"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/tools",
+        "description": "List available tools"
+      },
+      {
+        "command": "/tools desc",
+        "description": "List tools with descriptions"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-mcp-slash"
+    ]
+  },
+  {
+    "id": "gemini-cli-directory",
+    "name": "/directory",
+    "description": "Add directories to the workspace mid-session or show the current list (alias /dir).",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "add <path1>,<path2>",
+        "description": "Add one or more directories (absolute, relative or ~ paths)"
+      },
+      {
+        "flag": "show",
+        "description": "Show directories added via /directory add and --include-directories"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/directory add ../shared-lib,~/notes",
+        "description": "Bring extra directories into scope"
+      },
+      {
+        "command": "/dir show",
+        "description": "List workspace directories"
+      }
+    ],
+    "notes": [
+      "Disabled in restrictive sandbox profiles; use --include-directories at startup instead"
+    ],
+    "relatedCommands": [
+      "gemini-cli-start"
+    ]
+  },
+  {
+    "id": "gemini-cli-restore",
+    "name": "/restore",
+    "description": "Revert project files and conversation to the checkpoint taken just before a tool modified files.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "/restore",
+        "description": "List available checkpoints"
+      },
+      {
+        "command": "/restore 2025-06-22T10-00-00_000Z-my-file.txt-write_file",
+        "description": "Restore a specific checkpoint"
+      }
+    ],
+    "notes": [
+      "Checkpointing is off by default; enable it with {\"general\": {\"checkpointing\": {\"enabled\": true}}} in settings.json (the old --checkpointing flag was removed in 0.11.0)",
+      "Snapshots go to a shadow Git repo in ~/.gemini/history/<project_hash> and never touch your own repo",
+      "After restoring, the original tool call is re-proposed so you can run, modify or ignore it"
+    ],
+    "relatedCommands": [
+      "gemini-cli-rewind",
+      "gemini-cli-settings"
+    ]
+  },
+  {
+    "id": "gemini-cli-rewind",
+    "name": "/rewind",
+    "description": "Step back to an earlier prompt and optionally revert the file changes made since then.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "/rewind",
+        "description": "Pick an earlier interaction, then rewind conversation, code, or both"
+      }
+    ],
+    "notes": [
+      "Shortcut: press Esc twice on an empty prompt",
+      "WARNING: rewinding is destructive for session history and files; it only reverts AI edit-tool changes, not manual edits or ! shell commands"
+    ],
+    "relatedCommands": [
+      "gemini-cli-restore",
+      "gemini-cli-chat"
+    ]
+  },
+  {
+    "id": "gemini-cli-plan",
+    "name": "/plan",
+    "description": "Switch to read-only Plan Mode to research and agree on a plan before any code changes.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "[goal]",
+        "description": "Optional goal submitted immediately after entering Plan Mode"
+      },
+      {
+        "flag": "copy",
+        "description": "Copy the approved plan to the clipboard"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/plan implement authentication",
+        "description": "Enter Plan Mode and start planning"
+      },
+      {
+        "command": "/plan copy",
+        "description": "Copy the current plan"
+      },
+      {
+        "command": "gemini --approval-mode=plan",
+        "description": "Launch directly in Plan Mode"
+      }
+    ],
+    "notes": [
+      "Shift+Tab cycles Default, Auto-Edit and Plan",
+      "Press Ctrl+X while a plan is shown to edit it in your external editor",
+      "Disable with general.plan.enabled: false"
+    ],
+    "relatedCommands": [
+      "gemini-cli-approval-mode"
+    ]
+  },
+  {
+    "id": "gemini-cli-settings",
+    "name": "/settings",
+    "description": "Open the settings editor to view and change settings.json values with validation.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "/settings",
+        "description": "Browse or search all settings"
+      },
+      {
+        "command": "/theme",
+        "description": "Pick a color theme"
+      },
+      {
+        "command": "/vim",
+        "description": "Toggle vim-style editing in the input box"
+      }
+    ],
+    "notes": [
+      "Some changes apply immediately, others need a restart"
+    ],
+    "relatedCommands": [
+      "gemini-cli-settings-json"
+    ]
+  },
+  {
+    "id": "gemini-cli-copy-quit",
+    "name": "/copy, /quit",
+    "description": "Copy the last response to the clipboard, or exit the CLI.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "/copy",
+        "description": "Copy the last output (needs pbcopy, xclip/xsel or clip; OSC 52 over SSH)"
+      },
+      {
+        "command": "/quit",
+        "description": "Exit (alias /exit)"
+      },
+      {
+        "command": "/quit --delete",
+        "description": "Exit and permanently delete this session's history and temp files"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-clear"
+    ]
+  },
+  {
+    "id": "gemini-cli-other-slash",
+    "name": "Other slash commands",
+    "description": "Less frequent built-in commands for integrations, permissions and UI.",
+    "category": "Slash Commands",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "/editor",
+        "description": "Choose the external editor"
+      },
+      {
+        "flag": "/ide install|enable|disable|status",
+        "description": "Manage IDE companion integration"
+      },
+      {
+        "flag": "/hooks list|enable|disable|enable-all|disable-all",
+        "description": "Manage lifecycle hooks"
+      },
+      {
+        "flag": "/permissions trust [dir]",
+        "description": "Manage folder trust"
+      },
+      {
+        "flag": "/policies list",
+        "description": "List active policies grouped by mode"
+      },
+      {
+        "flag": "/shells",
+        "description": "Toggle the background shells view (alias /bashes)"
+      },
+      {
+        "flag": "/setup-github",
+        "description": "Set up GitHub Actions to triage issues and review PRs with Gemini"
+      },
+      {
+        "flag": "/terminal-setup",
+        "description": "Configure multiline keybindings for VS Code, Cursor, Windsurf terminals"
+      },
+      {
+        "flag": "/bug <title>",
+        "description": "File an issue on the Gemini CLI repo"
+      },
+      {
+        "flag": "/privacy",
+        "description": "Show the privacy notice and data collection consent"
+      },
+      {
+        "flag": "/upgrade",
+        "description": "Open the Code Assist upgrade page (Google login only)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/ide install",
+        "description": "Install the IDE companion extension"
+      },
+      {
+        "command": "/setup-github",
+        "description": "Add Gemini GitHub Actions workflows to this repo"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-help"
+    ]
+  },
+  {
+    "id": "gemini-cli-at-file",
+    "name": "@path",
+    "description": "Inject a file's contents, or point the model at a directory, directly in your prompt.",
+    "category": "Input & Shortcuts",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "@src/auth.ts Explain this file.",
+        "description": "Include one file"
+      },
+      {
+        "command": "@src/my_project/ Summarize the code in this directory.",
+        "description": "Reference a directory"
+      },
+      {
+        "command": "What is this file about? @README.md",
+        "description": "The reference can appear anywhere in the prompt"
+      },
+      {
+        "command": "@My\\ Documents/file.txt Proofread this.",
+        "description": "Escape spaces with a backslash"
+      }
+    ],
+    "notes": [
+      "Git-ignored files (node_modules/, dist/, .env, .git/) are excluded by default; change via context.fileFiltering",
+      "Binary or very large files may be skipped or truncated"
+    ],
+    "relatedCommands": [
+      "gemini-cli-shell-mode"
+    ]
+  },
+  {
+    "id": "gemini-cli-shell-mode",
+    "name": "!command",
+    "description": "Run a shell command directly from the prompt, or toggle shell mode with a lone !.",
+    "category": "Input & Shortcuts",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "!git status",
+        "description": "Run one command and return to Gemini"
+      },
+      {
+        "command": "!",
+        "description": "Toggle shell mode: everything typed runs as a shell command until you toggle it off"
+      }
+    ],
+    "notes": [
+      "WARNING: commands run with your full user permissions, exactly as in your terminal",
+      "Uses bash on macOS/Linux and powershell.exe on Windows; GEMINI_CLI=1 is set in the subprocess"
+    ],
+    "relatedCommands": [
+      "gemini-cli-at-file",
+      "gemini-cli-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "gemini-cli-keyboard-shortcuts",
+    "name": "Keyboard shortcuts",
+    "description": "Default key bindings for the interactive prompt.",
+    "category": "Input & Shortcuts",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "Shift+Tab",
+        "description": "Cycle approval modes: default, auto-edit, plan"
+      },
+      {
+        "flag": "Ctrl+Y",
+        "description": "Toggle YOLO (auto-approve all tool calls)"
+      },
+      {
+        "flag": "Esc Esc",
+        "description": "Clear the input, or rewind when the input is empty"
+      },
+      {
+        "flag": "Ctrl+C",
+        "description": "Cancel the request, clear input, or quit when input is empty"
+      },
+      {
+        "flag": "Ctrl+D",
+        "description": "Exit when the input is empty"
+      },
+      {
+        "flag": "Shift+Enter, Ctrl+J, Alt+Enter",
+        "description": "Insert a newline (or end a line with \\ then Enter)"
+      },
+      {
+        "flag": "Tab",
+        "description": "Accept a suggestion, or queue a prompt while a task is running"
+      },
+      {
+        "flag": "Ctrl+R",
+        "description": "Reverse search prompt history"
+      },
+      {
+        "flag": "Ctrl+P / Ctrl+N",
+        "description": "Previous / next history entry"
+      },
+      {
+        "flag": "Ctrl+G",
+        "description": "Open the prompt or plan in an external editor"
+      },
+      {
+        "flag": "Ctrl+L",
+        "description": "Clear the screen and redraw (keeps context)"
+      },
+      {
+        "flag": "Ctrl+T",
+        "description": "Toggle the full TODO list"
+      },
+      {
+        "flag": "Ctrl+O",
+        "description": "Expand/collapse long output or paste placeholders"
+      },
+      {
+        "flag": "Ctrl+B",
+        "description": "Toggle background shell visibility"
+      },
+      {
+        "flag": "Ctrl+S",
+        "description": "Toggle mouse mode"
+      },
+      {
+        "flag": "Cmd+Z / Alt+Z",
+        "description": "Undo the last text edit in the input (Cmd on macOS, Alt on Linux/WSL)"
+      },
+      {
+        "flag": "Alt+M",
+        "description": "Toggle Markdown rendering"
+      },
+      {
+        "flag": "F12",
+        "description": "Toggle the debug console"
+      },
+      {
+        "flag": "?",
+        "description": "On an empty prompt, toggle the shortcuts panel"
+      },
+      {
+        "flag": "Tab Tab",
+        "description": "Toggle minimal vs full UI details"
+      }
+    ],
+    "examples": [
+      {
+        "command": "?",
+        "description": "Show the shortcuts panel above the input"
+      },
+      {
+        "command": "[{\"command\": \"-app.toggleYolo\", \"key\": \"ctrl+y\"}]",
+        "description": "~/.gemini/keybindings.json entry that unbinds the YOLO toggle"
+      }
+    ],
+    "notes": [
+      "Customize bindings in ~/.gemini/keybindings.json; prefix a command with - to unbind it",
+      "/terminal-setup configures Shift+Enter in VS Code-based terminals"
+    ],
+    "relatedCommands": [
+      "gemini-cli-approval-mode",
+      "gemini-cli-rewind",
+      "gemini-cli-shell-mode"
+    ]
+  },
+  {
+    "id": "gemini-cli-gemini-md",
+    "name": "GEMINI.md",
+    "description": "Persistent instructions loaded from a hierarchy of GEMINI.md context files.",
+    "category": "Context & Config",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "~/.gemini/GEMINI.md",
+        "description": "Global instructions for all projects"
+      },
+      {
+        "flag": "<workspace>/GEMINI.md",
+        "description": "Files in workspace directories and their parents"
+      },
+      {
+        "flag": "<subdir>/GEMINI.md",
+        "description": "Loaded just in time when a tool touches that directory"
+      },
+      {
+        "flag": "@./path/to/file.md",
+        "description": "Import another Markdown file inside GEMINI.md"
+      }
+    ],
+    "examples": [
+      {
+        "command": "echo \"- Use 2 spaces for indentation.\" >> GEMINI.md",
+        "description": "Add a project rule"
+      },
+      {
+        "command": "{\"context\": {\"fileName\": [\"AGENTS.md\", \"CONTEXT.md\", \"GEMINI.md\"]}}",
+        "description": "settings.json snippet to also read AGENTS.md and other names"
+      }
+    ],
+    "notes": [
+      "All found files are concatenated and sent with every prompt; the footer shows how many are loaded",
+      "Use .geminiignore to keep files out of context"
+    ],
+    "relatedCommands": [
+      "gemini-cli-memory",
+      "gemini-cli-init",
+      "gemini-cli-settings-json"
+    ]
+  },
+  {
+    "id": "gemini-cli-settings-json",
+    "name": "settings.json",
+    "description": "Layered JSON configuration for models, tools, MCP servers, context and UI.",
+    "category": "Context & Config",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "~/.gemini/settings.json",
+        "description": "User settings"
+      },
+      {
+        "flag": ".gemini/settings.json",
+        "description": "Project settings (override user settings)"
+      },
+      {
+        "flag": "/etc/gemini-cli/settings.json",
+        "description": "System overrides on Linux (macOS: /Library/Application Support/GeminiCli/settings.json)"
+      },
+      {
+        "flag": "/etc/gemini-cli/system-defaults.json",
+        "description": "System defaults with the lowest file precedence"
+      }
+    ],
+    "examples": [
+      {
+        "command": "{\"general\": {\"checkpointing\": {\"enabled\": true}}}",
+        "description": "Enable checkpoints for /restore"
+      },
+      {
+        "command": "{\"tools\": {\"sandbox\": \"docker\"}}",
+        "description": "Always sandbox with Docker"
+      },
+      {
+        "command": "{\"model\": {\"maxSessionTurns\": 100}}",
+        "description": "Cap the number of turns per session"
+      }
+    ],
+    "notes": [
+      "Precedence (low to high): defaults, system defaults, user, project, system settings, environment variables, command-line flags",
+      "Values can reference environment variables, e.g. \"apiKey\": \"$MY_API_TOKEN\""
+    ],
+    "relatedCommands": [
+      "gemini-cli-settings",
+      "gemini-cli-gemini-md",
+      "gemini-cli-custom-commands"
+    ]
+  },
+  {
+    "id": "gemini-cli-custom-commands",
+    "name": ".gemini/commands/*.toml",
+    "description": "Turn reusable prompts into your own slash commands defined in TOML files.",
+    "category": "Context & Config",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "prompt",
+        "description": "Required prompt text sent to the model"
+      },
+      {
+        "flag": "description",
+        "description": "One-line description shown in /help"
+      },
+      {
+        "flag": "{{args}}",
+        "description": "Replaced with the text typed after the command (shell-escaped inside !{...})"
+      },
+      {
+        "flag": "!{command}",
+        "description": "Run a shell command (after confirmation) and inject its output"
+      }
+    ],
+    "examples": [
+      {
+        "command": "mkdir -p .gemini/commands/git && printf 'description = \"Fix an issue\"\\nprompt = \"Provide a code fix for: {{args}}\"\\n' > .gemini/commands/git/fix.toml",
+        "description": "Create a project command invoked as /git:fix"
+      },
+      {
+        "command": "/git:fix \"Button is misaligned\"",
+        "description": "Run the custom command with arguments"
+      },
+      {
+        "command": "/commands reload",
+        "description": "Pick up new or edited .toml files without restarting"
+      },
+      {
+        "command": "/commands list",
+        "description": "List custom command files from all sources"
+      }
+    ],
+    "notes": [
+      "User commands live in ~/.gemini/commands/, project commands in .gemini/commands/; project wins on name clashes",
+      "Subdirectories become namespaces: git/commit.toml is /git:commit",
+      "Without {{args}}, any arguments are appended to the prompt after two newlines"
+    ],
+    "relatedCommands": [
+      "gemini-cli-settings-json"
+    ]
+  },
+  {
+    "id": "gemini-cli-mcp-add",
+    "name": "gemini mcp add",
+    "description": "Add an MCP server (stdio, HTTP or SSE) to the project or user settings.json.",
+    "category": "MCP",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "-s, --scope <user|project>",
+        "description": "Where to save the server (default project)"
+      },
+      {
+        "flag": "-t, --transport <stdio|http|sse>",
+        "description": "Transport type (default stdio)"
+      },
+      {
+        "flag": "-e, --env KEY=value",
+        "description": "Environment variable for the server process"
+      },
+      {
+        "flag": "-H, --header \"Name: value\"",
+        "description": "HTTP header for http/sse transports"
+      },
+      {
+        "flag": "--timeout <ms>",
+        "description": "Connection timeout in milliseconds"
+      },
+      {
+        "flag": "--trust",
+        "description": "Bypass all tool call confirmations for this server"
+      },
+      {
+        "flag": "--description <text>",
+        "description": "Description for the server"
+      },
+      {
+        "flag": "--include-tools / --exclude-tools <list>",
+        "description": "Comma-separated tool allow/deny lists"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini mcp add github npx -y @modelcontextprotocol/server-github",
+        "description": "Add a local stdio server"
+      },
+      {
+        "command": "gemini mcp add --transport http http-server https://api.example.com/mcp/",
+        "description": "Add a streamable HTTP server"
+      },
+      {
+        "command": "gemini mcp add --transport http --header \"Authorization: Bearer abc123\" secure-http https://api.example.com/mcp/",
+        "description": "Remote server with an auth header"
+      },
+      {
+        "command": "gemini mcp add -e API_KEY=123 --scope user my-server /path/to/server arg1",
+        "description": "User-wide server with an env var"
+      }
+    ],
+    "notes": [
+      "WARNING: --trust skips every confirmation for that server's tools",
+      "Servers are stored under mcpServers in settings.json; you can also edit that by hand"
+    ],
+    "relatedCommands": [
+      "gemini-cli-mcp-manage",
+      "gemini-cli-mcp-slash"
+    ]
+  },
+  {
+    "id": "gemini-cli-mcp-manage",
+    "name": "gemini mcp list",
+    "description": "List, remove, enable or disable configured MCP servers from the shell.",
+    "category": "MCP",
+    "technologyId": "gemini-cli",
+    "examples": [
+      {
+        "command": "gemini mcp list",
+        "description": "Show servers and their connection status"
+      },
+      {
+        "command": "gemini mcp remove my-server",
+        "description": "Delete a server from project settings (add --scope user for user settings)"
+      },
+      {
+        "command": "gemini mcp disable my-server",
+        "description": "Turn a server off without removing its config"
+      },
+      {
+        "command": "gemini mcp enable my-server --session",
+        "description": "Enable a server for this session only"
+      }
+    ],
+    "notes": [
+      "stdio servers only show as Connected when the current folder is trusted",
+      "Enablement state is stored in ~/.gemini/mcp-server-enablement.json"
+    ],
+    "relatedCommands": [
+      "gemini-cli-mcp-add",
+      "gemini-cli-mcp-slash"
+    ]
+  },
+  {
+    "id": "gemini-cli-mcp-slash",
+    "name": "/mcp",
+    "description": "Inspect, authenticate, reload and toggle MCP servers inside a session.",
+    "category": "MCP",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "list",
+        "description": "List servers and tools (default; alias ls)"
+      },
+      {
+        "flag": "desc",
+        "description": "Include tool descriptions"
+      },
+      {
+        "flag": "schema",
+        "description": "Include descriptions and input schemas"
+      },
+      {
+        "flag": "auth [server]",
+        "description": "Start OAuth for a server, or list OAuth-capable servers"
+      },
+      {
+        "flag": "reload",
+        "description": "Restart servers and re-discover tools"
+      },
+      {
+        "flag": "enable / disable <server>",
+        "description": "Toggle a server"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/mcp",
+        "description": "Check server status and tools"
+      },
+      {
+        "command": "/mcp auth github",
+        "description": "Sign in to an OAuth-enabled server"
+      },
+      {
+        "command": "/mcp reload",
+        "description": "Reconnect after editing settings.json"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-mcp-add",
+      "gemini-cli-tools"
+    ]
+  },
+  {
+    "id": "gemini-cli-extensions",
+    "name": "gemini extensions",
+    "description": "Install, update, enable and develop Gemini CLI extensions (bundles of MCP servers, commands and context).",
+    "category": "Extensions & Agents",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "install <source> [--ref <ref>] [--auto-update]",
+        "description": "Install from a Git URL or local path"
+      },
+      {
+        "flag": "list",
+        "description": "List installed extensions"
+      },
+      {
+        "flag": "update <name> | --all",
+        "description": "Update one or all extensions"
+      },
+      {
+        "flag": "enable / disable <name>",
+        "description": "Toggle an extension"
+      },
+      {
+        "flag": "uninstall <name>",
+        "description": "Remove an extension"
+      },
+      {
+        "flag": "link <path>",
+        "description": "Link a local extension for development"
+      },
+      {
+        "flag": "new <path>",
+        "description": "Scaffold a new extension from a template"
+      },
+      {
+        "flag": "validate <path>",
+        "description": "Validate extension structure"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini extensions install https://github.com/user/my-extension",
+        "description": "Install from GitHub"
+      },
+      {
+        "command": "gemini extensions install https://github.com/user/my-extension --ref develop",
+        "description": "Install a specific branch, tag or commit"
+      },
+      {
+        "command": "gemini extensions update --all",
+        "description": "Update everything"
+      },
+      {
+        "command": "gemini -e none",
+        "description": "Start a session with all extensions disabled"
+      },
+      {
+        "command": "/extensions list",
+        "description": "List active extensions inside a session"
+      }
+    ],
+    "notes": [
+      "In-session /extensions also supports explore (open the gallery), config, restart and reload"
+    ],
+    "relatedCommands": [
+      "gemini-cli-skills",
+      "gemini-cli-mcp-add"
+    ]
+  },
+  {
+    "id": "gemini-cli-skills",
+    "name": "gemini skills",
+    "description": "Manage Agent Skills, on-demand instructions and workflows the agent loads when relevant.",
+    "category": "Extensions & Agents",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "list",
+        "description": "List discovered skills"
+      },
+      {
+        "flag": "install <source>",
+        "description": "Install from Git, a path or a file"
+      },
+      {
+        "flag": "link <path>",
+        "description": "Symlink local skills"
+      },
+      {
+        "flag": "enable / disable <name> | --all",
+        "description": "Toggle one or all skills"
+      },
+      {
+        "flag": "uninstall <name>",
+        "description": "Remove a skill"
+      }
+    ],
+    "examples": [
+      {
+        "command": "gemini skills list",
+        "description": "Show all skills"
+      },
+      {
+        "command": "gemini skills install https://github.com/u/repo",
+        "description": "Install skills from a repo"
+      },
+      {
+        "command": "/skills reload",
+        "description": "Rescan skills inside a session"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-extensions",
+      "gemini-cli-agents"
+    ]
+  },
+  {
+    "id": "gemini-cli-agents",
+    "name": "/agents",
+    "description": "List, enable, disable and configure built-in, local and remote subagents.",
+    "category": "Extensions & Agents",
+    "technologyId": "gemini-cli",
+    "flags": [
+      {
+        "flag": "list",
+        "description": "List all discovered agents"
+      },
+      {
+        "flag": "reload",
+        "description": "Rescan ~/.gemini/agents and .gemini/agents (alias refresh)"
+      },
+      {
+        "flag": "enable / disable <name>",
+        "description": "Toggle a subagent"
+      },
+      {
+        "flag": "config <name>",
+        "description": "Adjust an agent's model, temperature or execution limits"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/agents list",
+        "description": "See available subagents"
+      },
+      {
+        "command": "/agents config my-agent",
+        "description": "Open the configuration dialog for an agent"
+      }
+    ],
+    "relatedCommands": [
+      "gemini-cli-skills"
+    ]
+  }
+]

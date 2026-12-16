@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Commands.app",
   title: "Commands.app - Your Command Line Cheat Sheet",
   description:
-    "Searchable command line cheat sheets for Linux, Git, Docker, Kubernetes, Terraform, AWS, databases, package managers and more.",
+    "Searchable command line cheat sheets for AI coding agents (Claude Code, Codex, Gemini CLI, Cursor), Linux, Git, Docker, Kubernetes, AWS, databases and more.",
   // Canonical domain, used for the sitemap, canonical URLs and Open Graph.
   // NEXT_PUBLIC_SITE_URL can override it (e.g. for a staging deployment).
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://commands.app").replace(/\/$/, ""),

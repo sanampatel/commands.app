@@ -1,4 +1,5 @@
 export type TechnologyGroup =
+  | "AI Coding Agents"
   | "Shell & System"
   | "Version Control"
   | "Languages & Runtimes"

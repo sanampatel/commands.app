@@ -1,0 +1,1404 @@
+[
+  {
+    "id": "opencode-install",
+    "name": "curl -fsSL https://opencode.ai/v2/install | bash",
+    "description": "Install the OpenCode 2 CLI with the install script or a package manager.",
+    "category": "Install & Setup",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "curl -fsSL https://opencode.ai/v2/install | bash",
+        "description": "Install script (macOS/Linux)"
+      },
+      {
+        "command": "brew install anomalyco/tap/opencode-v2",
+        "description": "Install with Homebrew"
+      },
+      {
+        "command": "npm install -g @opencode/cli",
+        "description": "Install with npm (a postinstall script picks the native binary)"
+      },
+      {
+        "command": "bun install -g --trust @opencode/cli",
+        "description": "Install with Bun"
+      },
+      {
+        "command": "pnpm add -g --allow-build=@opencode/cli @opencode/cli",
+        "description": "Install with pnpm"
+      },
+      {
+        "command": "mise use -g opencode",
+        "description": "Install with mise (2026.10.9 or later; older mise installs OpenCode 1)"
+      },
+      {
+        "command": "opencode --version",
+        "description": "Check the installed version"
+      }
+    ],
+    "notes": [
+      "The binary is opencode. OpenCode 1 and 2 share the command name, so remove a package-managed V1 install first; the V2 curl installer replaces the V1 binary",
+      "Windows package managers are not supported; download the standalone binary instead",
+      "On x64 the CPU needs SSE4.2 and POPCNT; baseline builds are picked automatically for CPUs without AVX2",
+      "V1 docs remain at opencode.ai/v1/docs"
+    ],
+    "relatedCommands": [
+      "opencode-auth",
+      "opencode-upgrade",
+      "opencode-start"
+    ]
+  },
+  {
+    "id": "opencode-upgrade",
+    "name": "opencode upgrade",
+    "description": "Upgrade OpenCode to the latest or a specific version (alias update).",
+    "category": "Install & Setup",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "opencode upgrade",
+        "description": "Upgrade to the latest version"
+      },
+      {
+        "command": "opencode upgrade 2.0.21 --method bun",
+        "description": "Install a specific version with a specific package manager"
+      },
+      {
+        "command": "opencode upgrade --help",
+        "description": "Show all upgrade options"
+      }
+    ],
+    "relatedCommands": [
+      "opencode-install",
+      "opencode-uninstall"
+    ]
+  },
+  {
+    "id": "opencode-uninstall",
+    "name": "opencode uninstall",
+    "description": "Stop background services, remove the global cache and uninstall OpenCode.",
+    "category": "Install & Setup",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "--dry-run",
+        "description": "Preview what would be removed"
+      },
+      {
+        "flag": "-f, --force",
+        "description": "Skip confirmation (for non-interactive removal)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode uninstall --dry-run",
+        "description": "Preview the removal"
+      },
+      {
+        "command": "opencode uninstall",
+        "description": "Uninstall after confirming"
+      }
+    ],
+    "notes": [
+      "Session data, configuration and state are never removed",
+      "Curl installs print the final command to delete the executable manually"
+    ],
+    "relatedCommands": [
+      "opencode-upgrade"
+    ]
+  },
+  {
+    "id": "opencode-auth",
+    "name": "opencode auth login",
+    "description": "Connect AI provider accounts and manage saved credentials from the shell.",
+    "category": "Install & Setup",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "login [provider] [--method <id>]",
+        "description": "Log in; with no provider an interactive picker opens. --method key forces API-key entry"
+      },
+      {
+        "flag": "list [--format json]",
+        "description": "List connected accounts and environment connections"
+      },
+      {
+        "flag": "logout <provider> <account>",
+        "description": "Remove a saved account"
+      },
+      {
+        "flag": "switch <provider> <account>",
+        "description": "Change the active account for an integration"
+      },
+      {
+        "flag": "export <provider> / import <file>",
+        "description": "Move saved credentials to another machine"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode auth login",
+        "description": "Pick a provider interactively"
+      },
+      {
+        "command": "opencode auth login anthropic --method key",
+        "description": "Log in to Anthropic with an API key"
+      },
+      {
+        "command": "opencode auth list",
+        "description": "See what is connected"
+      },
+      {
+        "command": "opencode auth switch anthropic work",
+        "description": "Switch to the account named work"
+      },
+      {
+        "command": "opencode auth export anthropic > credentials.json",
+        "description": "Export credentials (the file contains secrets)"
+      }
+    ],
+    "notes": [
+      "Environment-variable keys (e.g. ANTHROPIC_API_KEY) must be set on the server process: opencode service set env ANTHROPIC_API_KEY sk-ant-... or ANTHROPIC_API_KEY=... opencode --standalone",
+      "A saved account takes precedence over an environment connection for the same provider",
+      "Inside the TUI, /connect does the same thing"
+    ],
+    "relatedCommands": [
+      "opencode-connect",
+      "opencode-models-cli",
+      "opencode-service"
+    ]
+  },
+  {
+    "id": "opencode-models-cli",
+    "name": "opencode models",
+    "description": "List every model available from your connected providers and config.",
+    "category": "Install & Setup",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "opencode models",
+        "description": "List available models as provider/model IDs"
+      },
+      {
+        "command": "opencode models --help",
+        "description": "Show listing options"
+      }
+    ],
+    "notes": [
+      "Set the default with \"model\": \"anthropic/claude-sonnet-5-5\" in opencode.jsonc; a variant can be appended after #, e.g. anthropic/claude-sonnet-5-5#high (in agents and commands)"
+    ],
+    "relatedCommands": [
+      "opencode-models",
+      "opencode-auth"
+    ]
+  },
+  {
+    "id": "opencode-start",
+    "name": "opencode",
+    "description": "Open the full-screen terminal UI in the current or a given project directory.",
+    "category": "Sessions",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "[directory]",
+        "description": "Project directory to work in"
+      },
+      {
+        "flag": "--standalone",
+        "description": "Run with a private server instead of the shared background service"
+      },
+      {
+        "flag": "--server <url>",
+        "description": "Connect to a specific server"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode",
+        "description": "Start in the current project"
+      },
+      {
+        "command": "opencode ~/code/my-project",
+        "description": "Start in another project"
+      },
+      {
+        "command": "opencode --standalone",
+        "description": "Use a private, one-off server"
+      },
+      {
+        "command": "opencode --server http://localhost:4096",
+        "description": "Attach to a running server"
+      }
+    ],
+    "notes": [
+      "By default every local client shares one background server per user, which owns sessions, config, permissions and tool execution",
+      "Directories in the same Git repo (including worktrees) belong to one project",
+      "Truecolor terminals such as Ghostty, WezTerm, Alacritty or Kitty render themes most accurately"
+    ],
+    "relatedCommands": [
+      "opencode-mini",
+      "opencode-run",
+      "opencode-service",
+      "opencode-sessions"
+    ]
+  },
+  {
+    "id": "opencode-mini",
+    "name": "opencode mini",
+    "description": "Start the minimal inline interactive interface instead of the full-screen TUI.",
+    "category": "Sessions",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "--continue",
+        "description": "Continue the last session"
+      },
+      {
+        "flag": "--session <id>",
+        "description": "Continue a specific session"
+      },
+      {
+        "flag": "--model <provider/model>",
+        "description": "Model to use"
+      },
+      {
+        "flag": "--prompt <text>",
+        "description": "Initial prompt"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode mini",
+        "description": "Start the minimal interface"
+      },
+      {
+        "command": "opencode mini --continue",
+        "description": "Pick up the last session"
+      },
+      {
+        "command": "opencode mini --model anthropic/claude-sonnet-5-5 --prompt \"Summarize this repository\"",
+        "description": "Start with a model and a first prompt"
+      }
+    ],
+    "notes": [
+      "Ctrl+L clears the visible screen in mini; scrollback is kept"
+    ],
+    "relatedCommands": [
+      "opencode-start",
+      "opencode-session"
+    ]
+  },
+  {
+    "id": "opencode-session",
+    "name": "opencode session",
+    "description": "List, delete, export and import sessions from the shell.",
+    "category": "Sessions",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "list [--max-count <n>] [--format json]",
+        "description": "List sessions"
+      },
+      {
+        "flag": "delete <id>",
+        "description": "Delete a session and its child sessions"
+      },
+      {
+        "flag": "export <id> [--sanitize]",
+        "description": "Export session data as JSON; --sanitize redacts transcript and file data"
+      },
+      {
+        "flag": "import <file|url> [--directory <dir>]",
+        "description": "Import a session from a JSON file or URL"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode session list --max-count 20 --format json",
+        "description": "Latest 20 sessions as JSON"
+      },
+      {
+        "command": "opencode session export ses_4f2a1c --sanitize > session.json",
+        "description": "Export a redacted copy to share"
+      },
+      {
+        "command": "opencode session import session.json --directory ~/code/project",
+        "description": "Import into a specific project"
+      },
+      {
+        "command": "opencode session delete ses_9c1b08",
+        "description": "Delete a session"
+      }
+    ],
+    "relatedCommands": [
+      "opencode-sessions",
+      "opencode-run"
+    ]
+  },
+  {
+    "id": "opencode-run",
+    "name": "opencode run",
+    "description": "Send a prompt non-interactively and print the reply, for scripts and CI.",
+    "category": "Headless & Scripting",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "--model <provider/model>",
+        "description": "Model for this run (config default is unchanged)"
+      },
+      {
+        "flag": "--agent <name>",
+        "description": "Agent to run with, e.g. build or plan"
+      },
+      {
+        "flag": "--continue",
+        "description": "Continue the last session"
+      },
+      {
+        "flag": "--session <id>",
+        "description": "Continue a specific session"
+      },
+      {
+        "flag": "--file <path>",
+        "description": "Attach a file (repeatable)"
+      },
+      {
+        "flag": "--format json",
+        "description": "Emit newline-delimited JSON"
+      },
+      {
+        "flag": "--auto",
+        "description": "Auto-approve permissions that are not explicitly denied"
+      },
+      {
+        "flag": "--archived",
+        "description": "Create the session archived so it stays out of session lists and the inbox"
+      },
+      {
+        "flag": "--standalone",
+        "description": "Use a private server (recommended in CI so it sees your env API key)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode run \"Explain this repository\"",
+        "description": "One-shot prompt"
+      },
+      {
+        "command": "opencode run --model anthropic/claude-sonnet-5-5 \"Refactor parseToken\"",
+        "description": "Pick a model"
+      },
+      {
+        "command": "opencode run --continue \"Now handle the expired case\"",
+        "description": "Follow up on the last session"
+      },
+      {
+        "command": "opencode run --file src/server.ts --file src/client.ts \"Review these for bugs\"",
+        "description": "Attach files"
+      },
+      {
+        "command": "opencode run --format json \"List the TODO comments\"",
+        "description": "Machine-readable output"
+      },
+      {
+        "command": "ANTHROPIC_API_KEY=$KEY opencode run --standalone --auto \"Fix the failing test\"",
+        "description": "Unattended CI-style run"
+      }
+    ],
+    "notes": [
+      "WARNING: --auto lets the agent edit files and run shell commands without asking; only explicit deny rules still apply",
+      "Archived runs are still listed by opencode session list and can be opened by ID"
+    ],
+    "relatedCommands": [
+      "opencode-session",
+      "opencode-api",
+      "opencode-permissions"
+    ]
+  },
+  {
+    "id": "opencode-api",
+    "name": "opencode api",
+    "description": "Make authenticated requests to the running OpenCode server API.",
+    "category": "Headless & Scripting",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "--param key=value",
+        "description": "Query parameter"
+      },
+      {
+        "flag": "--data <json>",
+        "description": "JSON request body"
+      },
+      {
+        "flag": "-H <header>",
+        "description": "Extra request header"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode api GET /api/session",
+        "description": "Call an endpoint by method and path"
+      },
+      {
+        "command": "opencode api session.list --param limit=10",
+        "description": "Call by operation ID"
+      },
+      {
+        "command": "opencode api session.create --data '{\"title\": \"New session\"}'",
+        "description": "Create a session with a JSON body"
+      },
+      {
+        "command": "opencode api post /api/session/ses_example/compact --data '{}'",
+        "description": "Request compaction of a session"
+      }
+    ],
+    "notes": [
+      "The command discovers and authenticates with the background service automatically"
+    ],
+    "relatedCommands": [
+      "opencode-run",
+      "opencode-serve"
+    ]
+  },
+  {
+    "id": "opencode-connect",
+    "name": "/connect",
+    "description": "Connect a provider account (API key, OAuth or provider command) from inside the TUI.",
+    "category": "Slash Commands",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "/connect",
+        "description": "Pick a provider and authentication method"
+      }
+    ],
+    "notes": [
+      "Run /connect again to add another account; choosing a connected provider lets you activate, rename or delete accounts",
+      "In OAuth dialogs press o to open the URL and c to copy the details"
+    ],
+    "relatedCommands": [
+      "opencode-auth",
+      "opencode-models"
+    ]
+  },
+  {
+    "id": "opencode-models",
+    "name": "/models",
+    "description": "Choose the model for the current session.",
+    "category": "Slash Commands",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "/models",
+        "description": "Open the model picker (also Ctrl+X then M)"
+      }
+    ],
+    "notes": [
+      "The choice applies to the session only and does not rewrite your config",
+      "F2 / Shift+F2 cycle recently used models; Ctrl+T cycles model variants",
+      "In the model dialog: Ctrl+F favorites a model, Ctrl+A opens the provider list, Ctrl+U shows usage limits"
+    ],
+    "relatedCommands": [
+      "opencode-connect",
+      "opencode-models-cli",
+      "opencode-agents"
+    ]
+  },
+  {
+    "id": "opencode-agents",
+    "name": "/agents",
+    "description": "Pick the primary agent for the session, such as Build or Plan.",
+    "category": "Slash Commands",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "/agents",
+        "description": "Open the agent picker (also Ctrl+X then A)"
+      },
+      {
+        "command": "Use the reviewer subagent to review my current changes.",
+        "description": "Ask the primary agent to delegate to a subagent"
+      }
+    ],
+    "notes": [
+      "Shift+Tab cycles primary agents",
+      "Built-ins: build (default, full tool access), plan (explores and plans without editing project files), general and explore (subagents)",
+      "Subagents run in background child sessions and report back to the parent"
+    ],
+    "relatedCommands": [
+      "opencode-agent-files",
+      "opencode-models"
+    ]
+  },
+  {
+    "id": "opencode-sessions",
+    "name": "/sessions",
+    "description": "Switch to an existing session, or start a new one with /new.",
+    "category": "Slash Commands",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "/sessions",
+        "description": "List sessions (also Ctrl+X then L); Ctrl+A toggles current directory vs all projects"
+      },
+      {
+        "command": "/new",
+        "description": "Start a new session for a separate task (also Ctrl+X then N)"
+      }
+    ],
+    "notes": [
+      "Ctrl+O opens recent sessions and projects together; press Right on a project to see its worktrees",
+      "Sessions open as tabs: Ctrl+Tab / Ctrl+Shift+Tab to switch, Ctrl+X then W to close, Ctrl+Shift+T to reopen",
+      "In the list, Ctrl+R renames, Ctrl+D deletes and Ctrl+F pins a session"
+    ],
+    "relatedCommands": [
+      "opencode-session",
+      "opencode-undo-redo"
+    ]
+  },
+  {
+    "id": "opencode-undo-redo",
+    "name": "/undo, /redo",
+    "description": "Roll back the last prompt and the file changes that followed it, or cancel the rollback.",
+    "category": "Slash Commands",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "/undo",
+        "description": "Revert the latest message and its file edits; the prompt returns to the composer (Ctrl+X then U)"
+      },
+      {
+        "command": "/redo",
+        "description": "Cancel the staged rollback and restore the work (Ctrl+X then R)"
+      }
+    ],
+    "notes": [
+      "Submitting a new prompt after /undo commits the rollback",
+      "Snapshots are best effort and only cover the session's directory inside a Git worktree; keep commits for anything important",
+      "Disable snapshots with \"snapshots\": false in opencode.jsonc"
+    ],
+    "relatedCommands": [
+      "opencode-sessions",
+      "opencode-diff"
+    ]
+  },
+  {
+    "id": "opencode-diff",
+    "name": "/diff",
+    "description": "Open the diff viewer to review changes by all, committed, uncommitted or last turn.",
+    "category": "Slash Commands",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "d",
+        "description": "Choose the scope or a Base comparison branch"
+      },
+      {
+        "flag": "n / p",
+        "description": "Next / previous file"
+      },
+      {
+        "flag": "] / [",
+        "description": "Next / previous hunk"
+      },
+      {
+        "flag": "m",
+        "description": "Mark a file reviewed"
+      },
+      {
+        "flag": "v",
+        "description": "Toggle split or unified view"
+      },
+      {
+        "flag": "b",
+        "description": "Toggle file tree"
+      },
+      {
+        "flag": "Esc, q",
+        "description": "Close the viewer"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/diff",
+        "description": "Review what the agent changed"
+      }
+    ],
+    "notes": [
+      "Set the initial scope with diffs.source in cli.json"
+    ],
+    "relatedCommands": [
+      "opencode-undo-redo"
+    ]
+  },
+  {
+    "id": "opencode-btw",
+    "name": "/btw",
+    "description": "Ask a quick side question about the conversation without adding it to the history.",
+    "category": "Slash Commands",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "/btw why did the test in step 2 fail?",
+        "description": "Answer opens in a dialog; press C to copy it"
+      }
+    ],
+    "relatedCommands": [
+      "opencode-sessions"
+    ]
+  },
+  {
+    "id": "opencode-editor-themes",
+    "name": "/editor, /themes",
+    "description": "Edit the prompt in your $EDITOR, switch themes, or reopen release highlights.",
+    "category": "Slash Commands",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "export EDITOR=\"nvim\" && opencode",
+        "description": "Set the editor used by /editor"
+      },
+      {
+        "command": "/editor",
+        "description": "Compose the prompt in your editor (also Ctrl+X then E)"
+      },
+      {
+        "command": "/themes",
+        "description": "Change the theme"
+      },
+      {
+        "command": "/highlights",
+        "description": "Reopen the release highlights dialog (when the build has them)"
+      }
+    ],
+    "notes": [
+      "Ctrl+P opens the command palette with every action in the current view, including Open settings"
+    ],
+    "relatedCommands": [
+      "opencode-keybinds"
+    ]
+  },
+  {
+    "id": "opencode-at-file",
+    "name": "@file",
+    "description": "Attach a project file to the prompt by searching for it, optionally with a line range.",
+    "category": "Input & Shortcuts",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "Review @src/auth.ts for error handling problems",
+        "description": "Attach a file"
+      },
+      {
+        "command": "Explain @src/auth.ts#20-45",
+        "description": "Attach only lines 20 to 45"
+      }
+    ],
+    "notes": [
+      "@path is not expanded inside stored custom command templates; attach files through the composer instead",
+      "Pick a model with image input before attaching images"
+    ],
+    "relatedCommands": [
+      "opencode-shell-mode",
+      "opencode-shortcuts"
+    ]
+  },
+  {
+    "id": "opencode-shell-mode",
+    "name": "!command",
+    "description": "Run a shell command from the prompt; output stays in the session.",
+    "category": "Input & Shortcuts",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "!git status",
+        "description": "Type ! on an empty prompt to enter shell mode, then run a command"
+      }
+    ],
+    "notes": [
+      "Press Esc to leave shell mode without running anything",
+      "Commands run in the session's working directory"
+    ],
+    "relatedCommands": [
+      "opencode-at-file"
+    ]
+  },
+  {
+    "id": "opencode-shortcuts",
+    "name": "Keyboard shortcuts",
+    "description": "Default TUI shortcuts; most use the Ctrl+X leader key followed by a letter.",
+    "category": "Input & Shortcuts",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "Ctrl+P",
+        "description": "Command palette"
+      },
+      {
+        "flag": "Shift+Tab",
+        "description": "Cycle agents"
+      },
+      {
+        "flag": "Esc",
+        "description": "Interrupt the running session"
+      },
+      {
+        "flag": "Enter (while working)",
+        "description": "Steer the active session; Ctrl+X then Enter queues the prompt instead"
+      },
+      {
+        "flag": "Shift+Enter, Ctrl+Enter, Alt+Enter, Ctrl+J",
+        "description": "New line"
+      },
+      {
+        "flag": "Ctrl+X M / A",
+        "description": "Choose model / agent"
+      },
+      {
+        "flag": "Ctrl+X N / L",
+        "description": "New session / list sessions"
+      },
+      {
+        "flag": "Ctrl+X U / R",
+        "description": "Undo / redo last message"
+      },
+      {
+        "flag": "Ctrl+X C",
+        "description": "Compact the session"
+      },
+      {
+        "flag": "Ctrl+X E",
+        "description": "Open prompt in external editor"
+      },
+      {
+        "flag": "Ctrl+X X",
+        "description": "Export session to editor"
+      },
+      {
+        "flag": "Ctrl+X Y",
+        "description": "Copy message"
+      },
+      {
+        "flag": "Ctrl+X B",
+        "description": "Toggle sidebar"
+      },
+      {
+        "flag": "Ctrl+X T",
+        "description": "Toggle terminal pane"
+      },
+      {
+        "flag": "Ctrl+X G",
+        "description": "Session timeline"
+      },
+      {
+        "flag": "Ctrl+X F",
+        "description": "Find in session"
+      },
+      {
+        "flag": "Ctrl+X S",
+        "description": "View status"
+      },
+      {
+        "flag": "Ctrl+X 1-9",
+        "description": "Jump to session tab (also Ctrl+1-9)"
+      },
+      {
+        "flag": "Ctrl+O",
+        "description": "Recent sessions and projects"
+      },
+      {
+        "flag": "Ctrl+B",
+        "description": "Send blocking tools to the background"
+      },
+      {
+        "flag": "F2 / Shift+F2",
+        "description": "Next / previous recent model"
+      },
+      {
+        "flag": "Ctrl+T",
+        "description": "Cycle model variants"
+      },
+      {
+        "flag": "Ctrl+C",
+        "description": "Clear input (Ctrl+C, Ctrl+D or Ctrl+X Q exit)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "{\"keybinds\": {\"leader\": \"ctrl+space\", \"model.list\": \"<leader>m\"}}",
+        "description": "cli.json snippet that changes the leader key"
+      },
+      {
+        "command": "{\"keybinds\": {\"app.exit\": \"ctrl+c,ctrl+d\", \"help.show\": false}}",
+        "description": "Set alternatives with commas, disable with false or \"none\""
+      }
+    ],
+    "notes": [
+      "Press the leader (Ctrl+X), release, then the letter",
+      "Keybinds live in ~/.config/opencode/cli.json; unknown command IDs are ignored"
+    ],
+    "relatedCommands": [
+      "opencode-keybinds",
+      "opencode-at-file"
+    ]
+  },
+  {
+    "id": "opencode-config",
+    "name": "opencode.json",
+    "description": "Server and project configuration (models, agents, commands, permissions, MCP) in JSON or JSONC.",
+    "category": "Context & Config",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "~/.config/opencode/opencode.json(c)",
+        "description": "Global settings for every project"
+      },
+      {
+        "flag": "opencode.json(c), .opencode/opencode.json(c)",
+        "description": "Project settings, discovered from the current directory up to the root"
+      },
+      {
+        "flag": "/etc/opencode, /Library/Application Support/opencode",
+        "description": "System (managed) config with the highest precedence"
+      }
+    ],
+    "examples": [
+      {
+        "command": "{\"$schema\": \"https://opencode.ai/config.json\", \"model\": \"anthropic/claude-sonnet-5-5\"}",
+        "description": "Minimal opencode.jsonc setting the default model"
+      },
+      {
+        "command": "opencode debug config",
+        "description": "List the config sources that were loaded"
+      },
+      {
+        "command": "opencode reload",
+        "description": "Reload configuration without restarting the server"
+      }
+    ],
+    "notes": [
+      "Direct opencode.json(c) files merge farthest to closest, then every .opencode/ config overrides them",
+      "V1 config keeps working; V2 renames include agent -> agents, command -> commands, permission -> permissions, snapshot -> snapshots, and MCP servers move under mcp.servers",
+      "TUI settings and keybinds are separate, in ~/.config/opencode/cli.json"
+    ],
+    "relatedCommands": [
+      "opencode-agents-md",
+      "opencode-permissions",
+      "opencode-keybinds"
+    ]
+  },
+  {
+    "id": "opencode-agents-md",
+    "name": "AGENTS.md",
+    "description": "Persistent project instructions loaded from AGENTS.md files (with CLAUDE.md as a fallback).",
+    "category": "Context & Config",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "~/.config/opencode/AGENTS.md",
+        "description": "Global instructions"
+      },
+      {
+        "flag": "<dir>/AGENTS.md",
+        "description": "Loaded from the workspace up to the project root; nested ones load when the agent reads that area"
+      },
+      {
+        "flag": "OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1",
+        "description": "Ignore all CLAUDE.md files"
+      },
+      {
+        "flag": "OPENCODE_DISABLE_PROJECT_CONFIG=1",
+        "description": "Skip project AGENTS.md discovery"
+      }
+    ],
+    "examples": [
+      {
+        "command": "printf '# Project instructions\\n- Run bun typecheck after changing TypeScript.\\n' > AGENTS.md",
+        "description": "Create a project instructions file"
+      }
+    ],
+    "notes": [
+      "A directory without AGENTS.md falls back to CLAUDE.md; without a global AGENTS.md, ~/.claude/CLAUDE.md is read",
+      "Edits to an already-loaded nested file need a new session to take effect"
+    ],
+    "relatedCommands": [
+      "opencode-config",
+      "opencode-skills"
+    ]
+  },
+  {
+    "id": "opencode-custom-commands",
+    "name": ".opencode/commands/*.md",
+    "description": "Turn reusable prompts into your own slash commands written in Markdown.",
+    "category": "Context & Config",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "$ARGUMENTS",
+        "description": "Full argument string"
+      },
+      {
+        "flag": "$1, $2, ...",
+        "description": "Positional arguments (quotes group words)"
+      },
+      {
+        "flag": "!`cmd`",
+        "description": "Insert shell command output before submitting"
+      },
+      {
+        "flag": "agent / model / subagent",
+        "description": "Optional frontmatter: agent to use, provider/model#variant, run as background child session"
+      }
+    ],
+    "examples": [
+      {
+        "command": "mkdir -p .opencode/commands && echo 'Review $ARGUMENTS for bugs and missing tests.' > .opencode/commands/review.md",
+        "description": "Create /review"
+      },
+      {
+        "command": "/review src/auth.ts",
+        "description": "Run it with an argument"
+      },
+      {
+        "command": "/team/review src/auth.ts",
+        "description": "Nested file .opencode/commands/team/review.md"
+      }
+    ],
+    "notes": [
+      "Global commands go in ~/.config/opencode/commands/; project commands replace global ones with the same name",
+      "WARNING: !`...` shell blocks run outside the permission system; never put untrusted arguments inside them",
+      "Commands can also be defined under \"commands\" in opencode.jsonc with a template field"
+    ],
+    "relatedCommands": [
+      "opencode-agent-files",
+      "opencode-config"
+    ]
+  },
+  {
+    "id": "opencode-agent-files",
+    "name": ".opencode/agents/*.md",
+    "description": "Define custom primary agents or subagents with their own prompt, model and permissions.",
+    "category": "Context & Config",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "mode",
+        "description": "primary (default), subagent, or all"
+      },
+      {
+        "flag": "description",
+        "description": "When to use the agent"
+      },
+      {
+        "flag": "model",
+        "description": "provider/model, optionally with #variant"
+      },
+      {
+        "flag": "permissions",
+        "description": "Ordered allow/deny/ask rules for this agent"
+      }
+    ],
+    "examples": [
+      {
+        "command": "mkdir -p .opencode/agents && printf -- '---\\ndescription: Explains code without changing it\\nmode: subagent\\n---\\nExplain the relevant code with short examples. Do not edit files.\\n' > .opencode/agents/explainer.md",
+        "description": "Create a read-only explainer subagent"
+      },
+      {
+        "command": "opencode debug agents",
+        "description": "List all agents"
+      }
+    ],
+    "notes": [
+      "Global agents live in ~/.config/opencode/agents/; nested paths become IDs like team/reviewer",
+      "Set default_agent in opencode.jsonc to change the primary agent for new sessions"
+    ],
+    "relatedCommands": [
+      "opencode-agents",
+      "opencode-custom-commands",
+      "opencode-permissions"
+    ]
+  },
+  {
+    "id": "opencode-skills",
+    "name": ".opencode/skills/<id>/SKILL.md",
+    "description": "Reusable task instructions the agent loads on demand via the skill tool.",
+    "category": "Context & Config",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "mkdir -p .opencode/skills/git-release && printf -- '---\\nname: Git Release\\ndescription: Prepare release notes and version bumps\\n---\\n1. Summarize changes since the last tag.\\n' > .opencode/skills/git-release/SKILL.md",
+        "description": "Create a project skill"
+      }
+    ],
+    "notes": [
+      "Also discovered: ~/.config/opencode/skills, ~/.claude/skills, ~/.agents/skills, .claude/skills and .agents/skills",
+      "Keep scripts and references next to SKILL.md; paths inside are relative to it"
+    ],
+    "relatedCommands": [
+      "opencode-agents-md"
+    ]
+  },
+  {
+    "id": "opencode-permissions",
+    "name": "permissions",
+    "description": "Ordered allow, deny and ask rules that control what agents may do.",
+    "category": "Context & Config",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "{\"permissions\": [{\"action\": \"shell\", \"resource\": \"*\", \"effect\": \"ask\"}, {\"action\": \"shell\", \"resource\": \"git status *\", \"effect\": \"allow\"}, {\"action\": \"shell\", \"resource\": \"git push *\", \"effect\": \"deny\"}]}",
+        "description": "Ask before shell commands, allow git status, block pushes"
+      },
+      {
+        "command": "{\"permissions\": [{\"action\": \"external_directory\", \"resource\": \"*\", \"effect\": \"ask\"}]}",
+        "description": "Ask before touching paths outside the project (the V1 behavior)"
+      }
+    ],
+    "notes": [
+      "The last matching rule wins, so put specific exceptions after broad rules",
+      "WARNING: in V2 access outside the project (external_directory) is allowed by default",
+      "V2 action names: shell (was bash), subagent (was task), edit (covers write and patch)"
+    ],
+    "relatedCommands": [
+      "opencode-config",
+      "opencode-run"
+    ]
+  },
+  {
+    "id": "opencode-keybinds",
+    "name": "cli.json",
+    "description": "Global terminal-client settings and keybinds for the TUI.",
+    "category": "Context & Config",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "~/.config/opencode/cli.json",
+        "description": "The only CLI settings file (uses $XDG_CONFIG_HOME when set); there is no project-level one"
+      },
+      {
+        "flag": "OPENCODE_CLI_CONFIG_CONTENT",
+        "description": "Inline JSON merged over cli.json"
+      }
+    ],
+    "examples": [
+      {
+        "command": "{\"$schema\": \"https://opencode.ai/v2/cli.json\", \"keybinds\": {\"leader\": \"ctrl+space\"}, \"leader\": {\"timeout\": 1500}}",
+        "description": "Change the leader key and its timeout"
+      },
+      {
+        "command": "OPENCODE_CLI_CONFIG_CONTENT='{\"tabs\":{\"mode\":\"off\"}}' opencode",
+        "description": "Turn off session tabs for one run"
+      }
+    ],
+    "notes": [
+      "Replaces V1 tui.json, which is migrated once when cli.json is missing and ignored afterwards",
+      "Valid edits reload while the TUI is running"
+    ],
+    "relatedCommands": [
+      "opencode-shortcuts",
+      "opencode-config"
+    ]
+  },
+  {
+    "id": "opencode-mcp",
+    "name": "opencode mcp",
+    "description": "Add MCP servers, check their status and manage OAuth credentials.",
+    "category": "MCP",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "add <name> --url <url>",
+        "description": "Add a remote server"
+      },
+      {
+        "flag": "add <name> -- <command...>",
+        "description": "Add a local server"
+      },
+      {
+        "flag": "--global",
+        "description": "Save to the global config instead of the project"
+      },
+      {
+        "flag": "--env KEY=value / --header KEY=value",
+        "description": "Environment variable (local) or header (remote)"
+      },
+      {
+        "flag": "list",
+        "description": "Show servers and connection status"
+      },
+      {
+        "flag": "auth [name]",
+        "description": "Run OAuth for a server, or pick from OAuth-capable servers"
+      },
+      {
+        "flag": "logout <name>",
+        "description": "Remove stored OAuth credentials"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode mcp add context7 --url https://mcp.context7.com/mcp",
+        "description": "Add a remote server to the project"
+      },
+      {
+        "command": "opencode mcp add everything --global -- npx -y @modelcontextprotocol/server-everything",
+        "description": "Add a local server globally"
+      },
+      {
+        "command": "opencode mcp list",
+        "description": "Check connections"
+      },
+      {
+        "command": "opencode mcp auth sentry",
+        "description": "Sign in to an OAuth server"
+      }
+    ],
+    "notes": [
+      "There is no remove subcommand: delete the entry under mcp.servers in the config where it was added",
+      "Use \"disabled\": true on a server entry to keep it configured but not connected",
+      "In the TUI, /mcps views, connects, disconnects and authenticates servers"
+    ],
+    "relatedCommands": [
+      "opencode-config"
+    ]
+  },
+  {
+    "id": "opencode-serve",
+    "name": "opencode serve",
+    "description": "Start the OpenCode API and web server in the foreground.",
+    "category": "Server & Remote",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "--hostname <host>",
+        "description": "Interface to bind"
+      },
+      {
+        "flag": "--port <port>",
+        "description": "Port to listen on"
+      },
+      {
+        "flag": "--cors <origin>",
+        "description": "Allow a browser client from another origin"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode serve",
+        "description": "Start the server"
+      },
+      {
+        "command": "opencode serve --hostname 0.0.0.0 --port 4096",
+        "description": "Listen on all interfaces on a fixed port"
+      },
+      {
+        "command": "opencode --server http://localhost:4096",
+        "description": "Connect the TUI to it"
+      }
+    ],
+    "notes": [
+      "WARNING: binding to 0.0.0.0 exposes the server to your network"
+    ],
+    "relatedCommands": [
+      "opencode-pair",
+      "opencode-service",
+      "opencode-api"
+    ]
+  },
+  {
+    "id": "opencode-pair",
+    "name": "opencode pair",
+    "description": "Print one-time links and a QR code that sign a browser or the OpenCode app in to your server.",
+    "category": "Server & Remote",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "--url <url>",
+        "description": "Use an external URL in the links"
+      },
+      {
+        "flag": "--remote",
+        "description": "Pair from anywhere via an OpenTunnel relay"
+      },
+      {
+        "flag": "--yes",
+        "description": "Accept the remote-access prompt non-interactively"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode pair",
+        "description": "Open the web UI on this machine"
+      },
+      {
+        "command": "ssh -L 49374:127.0.0.1:49374 my-server",
+        "description": "Forward the default port to pair with a remote machine over SSH"
+      },
+      {
+        "command": "opencode pair --remote",
+        "description": "Pair through the public relay"
+      }
+    ],
+    "notes": [
+      "Links work once and expire after 5 minutes",
+      "WARNING: --remote exposes your server to the internet (end-to-end encrypted, password protected); turn it off with opencode service set remote false",
+      "Requires the shared background service"
+    ],
+    "relatedCommands": [
+      "opencode-service",
+      "opencode-serve"
+    ]
+  },
+  {
+    "id": "opencode-service",
+    "name": "opencode service",
+    "description": "Manage the shared background server that every local client connects to.",
+    "category": "Server & Remote",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "start / stop / restart / status",
+        "description": "Control the service; status prints its address"
+      },
+      {
+        "flag": "get / set / unset <key> [value]",
+        "description": "Read, change or reset settings such as hostname, port, cors, remote, disabled"
+      },
+      {
+        "flag": "set env <NAME> <value>",
+        "description": "Pass an environment variable to the server process"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode service status",
+        "description": "Show the server address, e.g. http://127.0.0.1:49374"
+      },
+      {
+        "command": "opencode service set env ANTHROPIC_API_KEY sk-ant-...",
+        "description": "Give the server a provider API key"
+      },
+      {
+        "command": "opencode service set disabled true",
+        "description": "Use private servers by default instead of the shared service"
+      },
+      {
+        "command": "opencode service restart",
+        "description": "Restart after changing settings"
+      }
+    ],
+    "notes": [
+      "Default port is 49374 on macOS, Linux and WSL, 28894 on Windows",
+      "opencode service unset disabled returns to automatic service use"
+    ],
+    "relatedCommands": [
+      "opencode-pair",
+      "opencode-auth",
+      "opencode-start"
+    ]
+  },
+  {
+    "id": "opencode-acp",
+    "name": "opencode acp",
+    "description": "Run an Agent Client Protocol server over stdin/stdout for editor integrations.",
+    "category": "Server & Remote",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "opencode acp",
+        "description": "Start ACP mode (runs until the client disconnects)"
+      }
+    ],
+    "notes": [
+      "Starts its own private server rather than the shared background service"
+    ],
+    "relatedCommands": [
+      "opencode-serve"
+    ]
+  },
+  {
+    "id": "opencode-plugin",
+    "name": "opencode plugin",
+    "description": "List, install, update and remove OpenCode plugins.",
+    "category": "Server & Remote",
+    "technologyId": "opencode",
+    "examples": [
+      {
+        "command": "opencode plugin list",
+        "description": "List plugins (add --builtin for built-in server plugins)"
+      },
+      {
+        "command": "opencode plugin add @example/opencode-tui",
+        "description": "Install a plugin and add it to the global config"
+      },
+      {
+        "command": "opencode plugin check",
+        "description": "Check package plugins for updates"
+      },
+      {
+        "command": "opencode plugin update",
+        "description": "Update package plugins"
+      },
+      {
+        "command": "opencode plugin remove @example/opencode-tui",
+        "description": "Remove a plugin"
+      }
+    ],
+    "notes": [
+      "V1 plugins do not run in V2; they must be ported to the new plugin API"
+    ],
+    "relatedCommands": [
+      "opencode-config"
+    ]
+  },
+  {
+    "id": "opencode-stats-debug",
+    "name": "opencode stats",
+    "description": "Show usage statistics, and use opencode debug for troubleshooting.",
+    "category": "Server & Remote",
+    "technologyId": "opencode",
+    "flags": [
+      {
+        "flag": "--days <n>",
+        "description": "Limit stats to the last n days"
+      },
+      {
+        "flag": "--models",
+        "description": "Show model usage"
+      },
+      {
+        "flag": "--cost",
+        "description": "Show cost and token details"
+      },
+      {
+        "flag": "--project <dir>",
+        "description": "Only one project"
+      },
+      {
+        "flag": "--json",
+        "description": "JSON output"
+      }
+    ],
+    "examples": [
+      {
+        "command": "opencode stats --days 7 --cost",
+        "description": "Last week's cost and tokens"
+      },
+      {
+        "command": "opencode debug paths",
+        "description": "Show data, config, cache, log and database paths"
+      },
+      {
+        "command": "sqlite3 \"$(opencode debug paths db)\"",
+        "description": "Open the session database"
+      },
+      {
+        "command": "opencode debug heap-dump --directory ./snapshots",
+        "description": "Write a heap snapshot of the background server"
+      }
+    ],
+    "relatedCommands": [
+      "opencode-service"
+    ]
+  }
+]

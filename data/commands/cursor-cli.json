@@ -1,0 +1,1210 @@
+[
+  {
+    "id": "cursor-cli-install",
+    "name": "curl https://cursor.com/install -fsS | bash",
+    "description": "Install the Cursor CLI, which adds the agent command (and the legacy cursor-agent name) to ~/.local/bin.",
+    "category": "Install & Setup",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "curl https://cursor.com/install -fsS | bash",
+        "description": "Install on macOS, Linux or WSL"
+      },
+      {
+        "command": "irm 'https://cursor.com/install?win32=true' | iex",
+        "description": "Install on native Windows (PowerShell)"
+      },
+      {
+        "command": "echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.zshrc && source ~/.zshrc",
+        "description": "Put ~/.local/bin on your PATH (zsh)"
+      },
+      {
+        "command": "agent --version",
+        "description": "Verify the install"
+      },
+      {
+        "command": "agent install-shell-integration",
+        "description": "Install shell integration into ~/.zshrc"
+      }
+    ],
+    "notes": [
+      "agent is the primary command; cursor-agent is the same binary under its legacy name and is still installed",
+      "Use cursor-agent if another tool on your PATH also installs a command called agent",
+      "Cursor has been renamed Grok Build: cursor.com/docs/cli now redirects to the Grok Build docs, which call this the legacy agent CLI"
+    ],
+    "relatedCommands": [
+      "cursor-cli-update",
+      "cursor-cli-login",
+      "cursor-cli-start"
+    ]
+  },
+  {
+    "id": "cursor-cli-update",
+    "name": "agent update",
+    "description": "Update the Cursor CLI to the latest version (alias: agent upgrade); it also auto-updates by default.",
+    "category": "Install & Setup",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "agent update",
+        "description": "Update to the latest version"
+      },
+      {
+        "command": "cursor-agent update --channel grok",
+        "description": "Switch this install to the unified Grok Build CLI"
+      },
+      {
+        "command": "cursor-agent update --channel cursor",
+        "description": "Go back to the Cursor CLI after switching"
+      },
+      {
+        "command": "/update",
+        "description": "Update from inside a session"
+      }
+    ],
+    "notes": [
+      "Your settings, sessions and sign-ins stay on disk when you switch channels"
+    ],
+    "relatedCommands": [
+      "cursor-cli-install",
+      "cursor-cli-about"
+    ]
+  },
+  {
+    "id": "cursor-cli-login",
+    "name": "agent login",
+    "description": "Sign in to your Cursor account in the browser; credentials are stored locally.",
+    "category": "Install & Setup",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "agent login",
+        "description": "Sign in with the browser flow"
+      },
+      {
+        "command": "NO_OPEN_BROWSER=1 agent login",
+        "description": "Print the login URL instead of opening a browser (SSH, remote machines)"
+      },
+      {
+        "command": "agent logout",
+        "description": "Sign out and clear stored credentials"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-status",
+      "cursor-cli-api-key"
+    ]
+  },
+  {
+    "id": "cursor-cli-status",
+    "name": "agent status",
+    "description": "Show whether you're signed in, your account and the current endpoint (alias: agent whoami).",
+    "category": "Install & Setup",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "--format <text|json>",
+        "description": "Output format (default text)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent status",
+        "description": "Check authentication status"
+      },
+      {
+        "command": "agent whoami --format json",
+        "description": "Machine-readable status"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-login",
+      "cursor-cli-about"
+    ]
+  },
+  {
+    "id": "cursor-cli-about",
+    "name": "agent about",
+    "description": "Display CLI version, system and account info, useful for bug reports.",
+    "category": "Install & Setup",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "--format <text|json>",
+        "description": "Output format (default text)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent about",
+        "description": "Show version, system and account info"
+      },
+      {
+        "command": "agent about --format json",
+        "description": "Same, as JSON"
+      },
+      {
+        "command": "/about",
+        "description": "From a session; also copies the info to the clipboard"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-status",
+      "cursor-cli-update"
+    ]
+  },
+  {
+    "id": "cursor-cli-api-key",
+    "name": "agent --api-key",
+    "description": "Authenticate with a user API key instead of browser login, for scripts and CI.",
+    "category": "Install & Setup",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "export CURSOR_API_KEY=your_api_key_here",
+        "description": "Set the key for every command in this shell (recommended)"
+      },
+      {
+        "command": "agent -p \"Analyze this code\"",
+        "description": "Run headlessly with the key from CURSOR_API_KEY"
+      },
+      {
+        "command": "agent --api-key your_api_key_here \"implement user authentication\"",
+        "description": "Pass the key on the command line"
+      }
+    ],
+    "notes": [
+      "Generate the key in Cursor Dashboard > API Keys",
+      "Prefer the CURSOR_API_KEY env var or a CI secret: a key on the command line can end up in shell history"
+    ],
+    "relatedCommands": [
+      "cursor-cli-login",
+      "cursor-cli-print"
+    ]
+  },
+  {
+    "id": "cursor-cli-start",
+    "name": "agent",
+    "description": "Start an interactive agent session in the current directory, optionally with a first prompt.",
+    "category": "Sessions",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "--workspace <path>",
+        "description": "Workspace directory to use"
+      },
+      {
+        "flag": "--model <model>",
+        "description": "Model to use"
+      },
+      {
+        "flag": "--mode <plan|ask>",
+        "description": "Start in Plan or Ask mode"
+      },
+      {
+        "flag": "-H, --header <Name: Value>",
+        "description": "Add a custom header to agent requests (repeatable)"
+      },
+      {
+        "flag": "--plugin-dir <path>",
+        "description": "Load a local plugin directory (repeatable)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent",
+        "description": "Start an interactive session"
+      },
+      {
+        "command": "agent \"refactor the auth module to use JWT tokens\"",
+        "description": "Start with an initial prompt"
+      },
+      {
+        "command": "agent --workspace ~/src/my-app",
+        "description": "Use a different workspace directory"
+      }
+    ],
+    "notes": [
+      "Before running terminal commands the CLI asks you to approve (y) or reject (n)"
+    ],
+    "relatedCommands": [
+      "cursor-cli-resume",
+      "cursor-cli-mode",
+      "cursor-cli-print",
+      "cursor-cli-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "cursor-cli-resume",
+    "name": "agent resume",
+    "description": "Resume the latest chat, or pick or target an earlier one.",
+    "category": "Sessions",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "--resume [chatId]",
+        "description": "Resume a chat session"
+      },
+      {
+        "flag": "--continue",
+        "description": "Continue the previous session"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent resume",
+        "description": "Resume the latest chat session"
+      },
+      {
+        "command": "agent --continue",
+        "description": "Continue the previous session (same as --resume=-1)"
+      },
+      {
+        "command": "agent ls",
+        "description": "Open previous chats and pick one"
+      },
+      {
+        "command": "agent --resume=\"chat-id-here\"",
+        "description": "Resume a specific chat"
+      },
+      {
+        "command": "agent create-chat",
+        "description": "Create a new empty chat and print its ID"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-start",
+      "cursor-cli-slash-resume"
+    ]
+  },
+  {
+    "id": "cursor-cli-model",
+    "name": "agent --model",
+    "description": "Choose the model for a session, or list the models your account can use.",
+    "category": "Sessions",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "agent models",
+        "description": "List available models for this account"
+      },
+      {
+        "command": "agent --list-models",
+        "description": "Same, as a global flag"
+      },
+      {
+        "command": "agent --model gpt-5",
+        "description": "Start with a specific model"
+      },
+      {
+        "command": "agent -p \"find and fix performance issues\" --model gpt-5",
+        "description": "Pick the model for a headless run"
+      }
+    ],
+    "notes": [
+      "Model names change often: run agent models for the current list",
+      "Switch mid-session with /model"
+    ],
+    "relatedCommands": [
+      "cursor-cli-slash-model"
+    ]
+  },
+  {
+    "id": "cursor-cli-mode",
+    "name": "agent --mode",
+    "description": "Start in Plan mode (design before coding) or Ask mode (read-only); Agent mode is the default.",
+    "category": "Sessions",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "--mode <plan|ask>",
+        "description": "Set the starting mode"
+      },
+      {
+        "flag": "--plan",
+        "description": "Shorthand for --mode=plan"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent --plan",
+        "description": "Start in Plan mode"
+      },
+      {
+        "command": "agent --mode=ask \"how does the billing module work?\"",
+        "description": "Read-only exploration"
+      },
+      {
+        "command": "agent -p --mode=ask \"summarize this repo\"",
+        "description": "Read-only headless run"
+      }
+    ],
+    "notes": [
+      "Shift+Tab rotates Agent, Plan and Ask modes in a session; /plan and /ask switch directly"
+    ],
+    "relatedCommands": [
+      "cursor-cli-slash-plan",
+      "cursor-cli-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "cursor-cli-force",
+    "name": "agent --force",
+    "description": "Allow commands to run without approval unless explicitly denied (alias --yolo).",
+    "category": "Sessions",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "-f, --force",
+        "description": "Force allow commands unless explicitly denied"
+      },
+      {
+        "flag": "--yolo",
+        "description": "Alias for --force"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent --force",
+        "description": "Interactive session with commands auto-approved"
+      },
+      {
+        "command": "agent -p --force \"Refactor this code to use modern ES6+ syntax\"",
+        "description": "Let a headless run modify files"
+      }
+    ],
+    "notes": [
+      "WARNING: the agent can edit files and run shell commands without asking. Use deny rules in cli-config.json and run it only in repos you can reset",
+      "In a session, /run-everything (alias /auto-run) toggles the same behavior"
+    ],
+    "relatedCommands": [
+      "cursor-cli-permissions",
+      "cursor-cli-sandbox",
+      "cursor-cli-print"
+    ]
+  },
+  {
+    "id": "cursor-cli-sandbox",
+    "name": "agent --sandbox",
+    "description": "Turn command sandboxing on or off for a session, or manage the sandbox settings.",
+    "category": "Sessions",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "--sandbox <enabled|disabled>",
+        "description": "Sandbox mode for this session"
+      },
+      {
+        "flag": "sandbox run --allow-paths <paths>",
+        "description": "Extra read/write paths"
+      },
+      {
+        "flag": "sandbox run --readonly-paths <paths>",
+        "description": "Extra read-only paths"
+      },
+      {
+        "flag": "sandbox run --network",
+        "description": "Enable network access (default false)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent --sandbox enabled",
+        "description": "Run with sandboxed command execution"
+      },
+      {
+        "command": "agent sandbox enable",
+        "description": "Turn sandbox mode on (persists)"
+      },
+      {
+        "command": "agent sandbox disable",
+        "description": "Turn it off and use allowlist mode"
+      },
+      {
+        "command": "agent sandbox reset",
+        "description": "Reset sandbox configuration to defaults"
+      },
+      {
+        "command": "agent sandbox run --network npm test",
+        "description": "Run one command in the sandbox with network access"
+      }
+    ],
+    "notes": [
+      "/sandbox in a session opens the same settings, including network access"
+    ],
+    "relatedCommands": [
+      "cursor-cli-force",
+      "cursor-cli-permissions"
+    ]
+  },
+  {
+    "id": "cursor-cli-worktree",
+    "name": "agent -w",
+    "description": "Run the agent in a new Git worktree instead of editing your current checkout.",
+    "category": "Sessions",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "-w, --worktree [name]",
+        "description": "Create a worktree under ~/.cursor/worktrees/<reponame>/<name>"
+      },
+      {
+        "flag": "--worktree-base <branch>",
+        "description": "Branch or ref to base it on (default: current HEAD)"
+      },
+      {
+        "flag": "--skip-worktree-setup",
+        "description": "Skip setup scripts from .cursor/worktrees.json"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent --worktree \"upgrade the test runner and fix any broken snapshots\"",
+        "description": "Worktree with a generated name"
+      },
+      {
+        "command": "agent --workspace ~/src/my-app --worktree auth-fix \"fix the flaky auth test\"",
+        "description": "Named worktree in another repo"
+      },
+      {
+        "command": "agent -w hotfix --worktree-base main",
+        "description": "Base the worktree on main"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-start"
+    ]
+  },
+  {
+    "id": "cursor-cli-cloud-handoff",
+    "name": "& <message>",
+    "description": "Prefix a message with & to hand the conversation to a Cloud Agent that keeps running while you're away.",
+    "category": "Sessions",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "& refactor the auth module and add comprehensive tests",
+        "description": "Send the task to a Cloud Agent mid-conversation"
+      }
+    ],
+    "notes": [
+      "Pick the task back up on the web or mobile at cursor.com/agents"
+    ],
+    "relatedCommands": [
+      "cursor-cli-input-prefixes"
+    ]
+  },
+  {
+    "id": "cursor-cli-print",
+    "name": "agent -p",
+    "description": "Run non-interactively for scripts and CI: print the response and exit.",
+    "category": "Headless & Scripting",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "-p, --print",
+        "description": "Print responses to the console; has access to all tools, including write and shell"
+      },
+      {
+        "flag": "--output-format <text|json|stream-json>",
+        "description": "Output format (default text)"
+      },
+      {
+        "flag": "--force, --yolo",
+        "description": "Apply file changes and run commands without prompting"
+      },
+      {
+        "flag": "--trust",
+        "description": "Trust the workspace without prompting (headless only)"
+      },
+      {
+        "flag": "--approve-mcps",
+        "description": "Automatically approve all MCP servers"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent -p \"What does this codebase do?\"",
+        "description": "Ask a question; prints only the final answer"
+      },
+      {
+        "command": "agent -p --force \"Add JSDoc comments to src/utils.js\"",
+        "description": "Actually apply file changes in a script"
+      },
+      {
+        "command": "agent -p --trust --approve-mcps \"query my database for recent errors\"",
+        "description": "Skip workspace-trust and MCP approval prompts in CI"
+      },
+      {
+        "command": "find src/ -name \"*.js\" | while read file; do agent -p --force \"Add JSDoc comments to $file\"; done",
+        "description": "Batch-process files"
+      },
+      {
+        "command": "agent -p \"Compare these two images: ./before.png ./after.png\"",
+        "description": "Reference images by path in the prompt"
+      }
+    ],
+    "notes": [
+      "WARNING: print mode has write and shell access. Restrict it with permissions.deny rules before running it unattended",
+      "Print mode is also inferred when stdout is not a TTY or stdin is piped"
+    ],
+    "relatedCommands": [
+      "cursor-cli-output-format",
+      "cursor-cli-force",
+      "cursor-cli-api-key"
+    ]
+  },
+  {
+    "id": "cursor-cli-output-format",
+    "name": "agent -p --output-format json",
+    "description": "Get machine-readable output: one JSON result, or NDJSON events with optional token-level streaming.",
+    "category": "Headless & Scripting",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "--output-format text",
+        "description": "Final answer only (default)"
+      },
+      {
+        "flag": "--output-format json",
+        "description": "Single result object: result, session_id, duration_ms, is_error"
+      },
+      {
+        "flag": "--output-format stream-json",
+        "description": "NDJSON events: system init, user, assistant, tool_call, result"
+      },
+      {
+        "flag": "--stream-partial-output",
+        "description": "Emit text deltas (stream-json only)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent -p --output-format json \"Describe ./screenshot.png\" | jq -r '.result'",
+        "description": "Extract the final text"
+      },
+      {
+        "command": "agent -p --output-format stream-json \"refactor utils.ts\"",
+        "description": "One JSON event per line as the agent works"
+      },
+      {
+        "command": "agent -p --output-format stream-json --stream-partial-output \"explain this repo\"",
+        "description": "Stream text deltas in real time"
+      }
+    ],
+    "notes": [
+      "On failure the process exits non-zero and writes the error to stderr; no JSON result is emitted",
+      "With --stream-partial-output, only assistant events that have timestamp_ms and no model_call_id carry new text"
+    ],
+    "relatedCommands": [
+      "cursor-cli-print"
+    ]
+  },
+  {
+    "id": "cursor-cli-acp",
+    "name": "agent acp",
+    "description": "Run the Cursor CLI as an Agent Client Protocol (ACP) server over stdio for custom clients.",
+    "category": "Headless & Scripting",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "agent acp",
+        "description": "Start ACP server mode (JSON-RPC over stdio)"
+      }
+    ],
+    "notes": [
+      "Hidden from default help; meant for custom ACP clients and advanced integrations"
+    ],
+    "relatedCommands": [
+      "cursor-cli-print"
+    ]
+  },
+  {
+    "id": "cursor-cli-slash-model",
+    "name": "/model",
+    "description": "Select a model from inside a session.",
+    "category": "Slash Commands",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "/model",
+        "description": "Open the model picker (Tab to edit)"
+      },
+      {
+        "command": "/model auto",
+        "description": "Let Cursor choose the model"
+      },
+      {
+        "command": "/max-mode",
+        "description": "Toggle Max Mode on legacy request-based plans"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-model"
+    ]
+  },
+  {
+    "id": "cursor-cli-slash-plan",
+    "name": "/plan",
+    "description": "Switch to Plan mode, show the current plan, or submit a prompt in Plan mode; /ask and /debug switch to the other modes.",
+    "category": "Slash Commands",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "/plan",
+        "description": "Switch to Plan mode or show the current plan"
+      },
+      {
+        "command": "/plan add rate limiting to the API",
+        "description": "Plan a task before coding"
+      },
+      {
+        "command": "/ask",
+        "description": "Toggle read-only Ask mode"
+      },
+      {
+        "command": "/debug why does the login test flake?",
+        "description": "Submit a prompt in Debug mode"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-mode",
+      "cursor-cli-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "cursor-cli-slash-clear",
+    "name": "/clear",
+    "description": "Start a new chat session (aliases /new, /new-chat, /newchat).",
+    "category": "Slash Commands",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "/clear",
+        "description": "Start a fresh chat"
+      },
+      {
+        "command": "/summarize",
+        "description": "Free context but stay in the same chat instead (alias /compress)"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-slash-summarize",
+      "cursor-cli-slash-resume"
+    ]
+  },
+  {
+    "id": "cursor-cli-slash-summarize",
+    "name": "/summarize",
+    "description": "Summarize the conversation to reduce context usage (alias /compress).",
+    "category": "Slash Commands",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "/summarize",
+        "description": "Compress the conversation and keep going"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-slash-clear"
+    ]
+  },
+  {
+    "id": "cursor-cli-slash-resume",
+    "name": "/resume",
+    "description": "Open recent chats and resume one; /fork, /rename and /rewind manage the current chat.",
+    "category": "Slash Commands",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "/resume",
+        "description": "Pick a recent chat to resume"
+      },
+      {
+        "command": "/fork",
+        "description": "Fork the current chat into a new session"
+      },
+      {
+        "command": "/rename auth-refactor",
+        "description": "Rename the current chat"
+      },
+      {
+        "command": "/rewind",
+        "description": "Jump back to a previous message"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-resume",
+      "cursor-cli-slash-clear"
+    ]
+  },
+  {
+    "id": "cursor-cli-slash-run-everything",
+    "name": "/run-everything",
+    "description": "Toggle Run Everything, which runs commands without asking (alias /auto-run).",
+    "category": "Slash Commands",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "/run-everything on",
+        "description": "Stop asking before running commands"
+      },
+      {
+        "command": "/run-everything status",
+        "description": "Check whether it is on"
+      },
+      {
+        "command": "/run-everything off",
+        "description": "Go back to approving commands"
+      }
+    ],
+    "notes": [
+      "WARNING: with Run Everything on, the agent runs shell commands without approval"
+    ],
+    "relatedCommands": [
+      "cursor-cli-force",
+      "cursor-cli-permissions"
+    ]
+  },
+  {
+    "id": "cursor-cli-slash-goal",
+    "name": "/goal",
+    "description": "Give the agent a long-lived objective to keep working towards until it's fully complete.",
+    "category": "Slash Commands",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "/goal all tests in packages/api pass",
+        "description": "Keep going until the objective is met"
+      }
+    ],
+    "notes": [
+      "Listed as rolling out in the Cursor docs, so it may not be available on every account yet"
+    ],
+    "relatedCommands": [
+      "cursor-cli-slash-plan"
+    ],
+    "status": "preview"
+  },
+  {
+    "id": "cursor-cli-session-commands",
+    "name": "Other slash commands",
+    "description": "Built-in commands for shell mode, settings, copying IDs and housekeeping.",
+    "category": "Slash Commands",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "/shell [command]",
+        "description": "Enter Shell Mode (aliases /sh, /run)"
+      },
+      {
+        "flag": "/config",
+        "description": "Configure CLI settings interactively"
+      },
+      {
+        "flag": "/sandbox",
+        "description": "Configure sandbox mode and network access"
+      },
+      {
+        "flag": "/vim",
+        "description": "Toggle Vim keys"
+      },
+      {
+        "flag": "/setup-terminal",
+        "description": "Configure terminal newline keybindings"
+      },
+      {
+        "flag": "/line-numbers",
+        "description": "Toggle line numbers in code blocks"
+      },
+      {
+        "flag": "/show-thinking",
+        "description": "Toggle thinking block display"
+      },
+      {
+        "flag": "/copy",
+        "description": "Copy a previous user message to the clipboard"
+      },
+      {
+        "flag": "/copy-conversation-id",
+        "description": "Copy the current conversation ID"
+      },
+      {
+        "flag": "/logs",
+        "description": "Show the debug log path and copy it"
+      },
+      {
+        "flag": "/plugin [subcommand]",
+        "description": "Manage plugins and marketplaces"
+      },
+      {
+        "flag": "/about",
+        "description": "Show version, system and account info"
+      },
+      {
+        "flag": "/help [command]",
+        "description": "Show help"
+      },
+      {
+        "flag": "/feedback <message>",
+        "description": "Share feedback with the team"
+      },
+      {
+        "flag": "/logout",
+        "description": "Sign out"
+      },
+      {
+        "flag": "/quit, /exit",
+        "description": "Exit the CLI"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/shell",
+        "description": "Enter Shell Mode (aliases /sh, /run)"
+      },
+      {
+        "command": "/config",
+        "description": "Configure CLI settings interactively"
+      },
+      {
+        "command": "/copy-request-id",
+        "description": "Copy the last request ID for a support ticket"
+      },
+      {
+        "command": "/open",
+        "description": "Open the repo's Git root in the Cursor editor"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-input-prefixes",
+      "cursor-cli-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "cursor-cli-keyboard-shortcuts",
+    "name": "Keyboard shortcuts",
+    "description": "Keys for switching modes, writing multi-line prompts and reviewing changes in an interactive session.",
+    "category": "Keyboard Shortcuts",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "Shift+Tab",
+        "description": "Rotate modes: Agent, Plan, Ask"
+      },
+      {
+        "flag": "Shift+Enter",
+        "description": "Insert a newline (iTerm2, Ghostty, Kitty, Warp, Zed)"
+      },
+      {
+        "flag": "Ctrl+J",
+        "description": "Insert a newline in any terminal (use this in tmux)"
+      },
+      {
+        "flag": "Ctrl+R",
+        "description": "Review changes; i adds follow-up, Up/Down scroll, Left/Right switch files"
+      },
+      {
+        "flag": "Up arrow",
+        "description": "Cycle through previous messages"
+      },
+      {
+        "flag": "Ctrl+O",
+        "description": "Expand truncated command output"
+      },
+      {
+        "flag": "Ctrl+C",
+        "description": "Cancel a running command"
+      },
+      {
+        "flag": "Ctrl+D",
+        "description": "Exit the CLI (double-press)"
+      },
+      {
+        "flag": "Tab",
+        "description": "On a command approval prompt, add the command to the allowlist"
+      },
+      {
+        "flag": "Option+Enter / Alt+Enter",
+        "description": "On a skill in the / menu, start it as a Custom Mode that stays active"
+      }
+    ],
+    "examples": [
+      {
+        "command": "Shift+Tab",
+        "description": "Rotate between Agent, Plan and Ask modes"
+      },
+      {
+        "command": "Ctrl+R",
+        "description": "Review the agent's changes; press i to add follow-up instructions"
+      },
+      {
+        "command": "Ctrl+J",
+        "description": "Insert a newline in any terminal"
+      }
+    ],
+    "notes": [
+      "Run /setup-terminal if Shift+Enter doesn't insert a newline in your terminal"
+    ],
+    "relatedCommands": [
+      "cursor-cli-input-prefixes",
+      "cursor-cli-slash-plan"
+    ]
+  },
+  {
+    "id": "cursor-cli-input-prefixes",
+    "name": "Input prefixes (/ @ ! &)",
+    "description": "Characters you type in the prompt to run commands, add context, run shell commands or send work to the cloud.",
+    "category": "Keyboard Shortcuts",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "/",
+        "description": "Slash commands and skills"
+      },
+      {
+        "flag": "@",
+        "description": "Select files and folders to include in context"
+      },
+      {
+        "flag": "!",
+        "description": "Shell Mode: run a command without leaving the conversation (or use /shell)"
+      },
+      {
+        "flag": "&",
+        "description": "Send the message to a Cloud Agent"
+      }
+    ],
+    "examples": [
+      {
+        "command": "@src/auth.ts why does login fail?",
+        "description": "Add a file to the context"
+      },
+      {
+        "command": "! git status",
+        "description": "Run a shell command directly"
+      },
+      {
+        "command": "& add tests for the payment module",
+        "description": "Hand off to a Cloud Agent"
+      }
+    ],
+    "notes": [
+      "Shell Mode commands time out after 30 seconds and don't keep cd between runs: use cd <dir> && ...",
+      "Leave Shell Mode with Esc or Backspace on an empty prompt, or Ctrl+C"
+    ],
+    "relatedCommands": [
+      "cursor-cli-keyboard-shortcuts",
+      "cursor-cli-cloud-handoff",
+      "cursor-cli-session-commands"
+    ]
+  },
+  {
+    "id": "cursor-cli-rules",
+    "name": ".cursor/rules",
+    "description": "Project rules the agent loads automatically; AGENTS.md and CLAUDE.md at the project root are applied too.",
+    "category": "Rules & Config",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": ".cursor/rules/",
+        "description": "Rules directory, shared with the Cursor editor"
+      },
+      {
+        "flag": "AGENTS.md",
+        "description": "Read from the project root and applied as rules"
+      },
+      {
+        "flag": "CLAUDE.md",
+        "description": "Also read from the project root and applied as rules"
+      }
+    ],
+    "examples": [
+      {
+        "command": "agent generate-rule",
+        "description": "Create a new Cursor rule with interactive prompts (alias: agent rule)"
+      },
+      {
+        "command": "mkdir -p .cursor/rules",
+        "description": "Create the rules directory"
+      }
+    ],
+    "notes": [
+      "Rules are applied based on their own configuration, so they can target specific parts of the project or file types"
+    ],
+    "relatedCommands": [
+      "cursor-cli-config",
+      "cursor-cli-permissions"
+    ]
+  },
+  {
+    "id": "cursor-cli-config",
+    "name": "cli-config.json",
+    "description": "The CLI's settings file: model, Vim mode, display options, approval mode, sandbox and permissions.",
+    "category": "Rules & Config",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "~/.cursor/cli-config.json",
+        "description": "Global config on macOS/Linux"
+      },
+      {
+        "flag": "$env:USERPROFILE\\.cursor\\cli-config.json",
+        "description": "Global config on Windows (PowerShell path)"
+      },
+      {
+        "flag": "<project>/.cursor/cli.json",
+        "description": "Project config (permissions only)"
+      },
+      {
+        "flag": "CURSOR_CONFIG_DIR",
+        "description": "Env var to use a custom config directory"
+      },
+      {
+        "flag": "approvalMode",
+        "description": "allowlist, auto-review or unrestricted"
+      },
+      {
+        "flag": "editor.vimMode",
+        "description": "Enable Vim keybindings"
+      }
+    ],
+    "examples": [
+      {
+        "command": "$EDITOR ~/.cursor/cli-config.json",
+        "description": "Edit global CLI settings"
+      },
+      {
+        "command": "mv ~/.cursor/cli-config.json ~/.cursor/cli-config.json.bad",
+        "description": "Reset a broken config (the CLI recreates it)"
+      },
+      {
+        "command": "/config",
+        "description": "Change settings interactively"
+      }
+    ],
+    "notes": [
+      "Pure JSON, no comments; a corrupted file is backed up as .bad and recreated"
+    ],
+    "relatedCommands": [
+      "cursor-cli-permissions",
+      "cursor-cli-rules"
+    ]
+  },
+  {
+    "id": "cursor-cli-permissions",
+    "name": "permissions (allow / deny)",
+    "description": "Allow or deny shell commands, file reads/writes, web fetches and MCP tools with permission tokens.",
+    "category": "Rules & Config",
+    "technologyId": "cursor-cli",
+    "flags": [
+      {
+        "flag": "Shell(commandBase)",
+        "description": "Shell commands by first token, e.g. Shell(git) or Shell(curl:*)"
+      },
+      {
+        "flag": "Read(pathOrGlob)",
+        "description": "File reads, e.g. Read(src/**/*.ts)"
+      },
+      {
+        "flag": "Write(pathOrGlob)",
+        "description": "File writes, e.g. Write(package.json)"
+      },
+      {
+        "flag": "WebFetch(domain)",
+        "description": "Web fetch domains, e.g. WebFetch(*.example.com)"
+      },
+      {
+        "flag": "Mcp(server:tool)",
+        "description": "MCP tools, e.g. Mcp(datadog:*)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "{\"permissions\": {\"allow\": [\"Shell(git)\", \"Read(src/**/*.ts)\", \"WebFetch(docs.github.com)\"], \"deny\": [\"Shell(rm)\", \"Read(.env*)\"]}}",
+        "description": "Example permissions block for cli-config.json or .cursor/cli.json"
+      }
+    ],
+    "notes": [
+      "Deny rules take precedence over allow rules",
+      "WARNING: WebFetch(*) and Mcp(*:*) allow everything in their category; use them with caution"
+    ],
+    "relatedCommands": [
+      "cursor-cli-config",
+      "cursor-cli-force"
+    ]
+  },
+  {
+    "id": "cursor-cli-mcp-list",
+    "name": "agent mcp list",
+    "description": "List configured MCP servers with their status, source and transport, and inspect their tools.",
+    "category": "MCP",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "agent mcp list",
+        "description": "Browse, enable and configure servers in an interactive menu"
+      },
+      {
+        "command": "agent mcp list-tools playwright",
+        "description": "Show a server's tools and their arguments"
+      },
+      {
+        "command": "/mcp list",
+        "description": "Same list from inside a session"
+      }
+    ],
+    "notes": [
+      "The CLI uses the same mcp.json as the editor: .cursor/mcp.json in the project and ~/.cursor/mcp.json globally",
+      "Server names with spaces are supported"
+    ],
+    "relatedCommands": [
+      "cursor-cli-mcp-login",
+      "cursor-cli-mcp-enable"
+    ]
+  },
+  {
+    "id": "cursor-cli-mcp-login",
+    "name": "agent mcp login",
+    "description": "Authenticate with an MCP server configured in your mcp.json.",
+    "category": "MCP",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "agent mcp login github",
+        "description": "Run the server's login flow"
+      }
+    ],
+    "notes": [
+      "The agent can use the authenticated server immediately after login"
+    ],
+    "relatedCommands": [
+      "cursor-cli-mcp-list"
+    ]
+  },
+  {
+    "id": "cursor-cli-mcp-enable",
+    "name": "agent mcp enable",
+    "description": "Approve or disable an MCP server for local use.",
+    "category": "MCP",
+    "technologyId": "cursor-cli",
+    "examples": [
+      {
+        "command": "agent mcp enable playwright",
+        "description": "Add a server to the local approved list"
+      },
+      {
+        "command": "agent mcp disable playwright",
+        "description": "Stop it loading or prompting for approval"
+      },
+      {
+        "command": "agent --approve-mcps \"query my database for recent errors\"",
+        "description": "Approve all servers for one run"
+      }
+    ],
+    "relatedCommands": [
+      "cursor-cli-mcp-list",
+      "cursor-cli-print"
+    ]
+  }
+]

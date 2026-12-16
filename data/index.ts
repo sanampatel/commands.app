@@ -2,25 +2,33 @@ import type { Command, CommandsData, Technology, TechnologyGroup } from "@/types
 
 import technologiesJson from "./technologies.json";
 
+import aider from "./commands/aider.json";
 import aws from "./commands/aws.json";
 import bun from "./commands/bun.json";
+import claudeCode from "./commands/claude-code.json";
+import codexCli from "./commands/codex-cli.json";
 import composer from "./commands/composer.json";
+import copilotCli from "./commands/copilot-cli.json";
+import cursorCli from "./commands/cursor-cli.json";
 import docker from "./commands/docker.json";
 import filament from "./commands/filament.json";
+import geminiCli from "./commands/gemini-cli.json";
 import git from "./commands/git.json";
 import githubCli from "./commands/github-cli.json";
 import go from "./commands/go.json";
 import homebrew from "./commands/homebrew.json";
 import kubernetes from "./commands/kubernetes.json";
-import laravel from "./commands/laravel.json";
 import laravelGo from "./commands/laravel-go.json";
 import laravelRust from "./commands/laravel-rust.json";
+import laravel from "./commands/laravel.json";
 import linux from "./commands/linux.json";
 import mongodb from "./commands/mongodb.json";
 import mysql from "./commands/mysql.json";
 import nextjs from "./commands/nextjs.json";
 import nginx from "./commands/nginx.json";
 import npm from "./commands/npm.json";
+import ollama from "./commands/ollama.json";
+import opencode from "./commands/opencode.json";
 import pnpm from "./commands/pnpm.json";
 import postgresql from "./commands/postgresql.json";
 import python from "./commands/python.json";
@@ -40,11 +48,17 @@ import yarn from "./commands/yarn.json";
  * that the three stay in sync.
  */
 const commandFiles: Record<string, unknown[]> = {
+  aider,
   aws,
   bun,
+  "claude-code": claudeCode,
+  "codex-cli": codexCli,
   composer,
+  "copilot-cli": copilotCli,
+  "cursor-cli": cursorCli,
   docker,
   filament,
+  "gemini-cli": geminiCli,
   git,
   "github-cli": githubCli,
   go,
@@ -59,6 +73,8 @@ const commandFiles: Record<string, unknown[]> = {
   nextjs,
   nginx,
   npm,
+  ollama,
+  opencode,
   pnpm,
   postgresql,
   python,
@@ -75,6 +91,7 @@ const commandFiles: Record<string, unknown[]> = {
 export const technologies = technologiesJson as Technology[];
 
 export const technologyGroups: TechnologyGroup[] = [
+  "AI Coding Agents",
   "Shell & System",
   "Version Control",
   "Languages & Runtimes",

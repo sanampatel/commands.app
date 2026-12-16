@@ -31,11 +31,14 @@ export async function generateMetadata({ params }: CommandPageProps): Promise<Me
 
   const title = `${cmd.name} – ${tech.name}`;
   const url = `/${tech.id}/${cmd.id}`;
+  const ogImage = { url: `/${tech.id}/opengraph-image`, width: 1200, height: 630, alt: `${tech.name} cheat sheet` };
   return {
     title,
     description: cmd.description,
     alternates: { canonical: url },
-    openGraph: { title, description: cmd.description, url, type: "article" },
+    // Share the technology's card (app/[technology]/opengraph-image.tsx); one image per command would be overkill.
+    openGraph: { title, description: cmd.description, url, type: "article", images: [ogImage] },
+    twitter: { images: [ogImage] },
   };
 }
 

@@ -1,4 +1,180 @@
 {
+  "aider": {
+    "hash": "8744695fd8e1",
+    "date": "2026-12-15"
+  },
+  "aider/aider-add": {
+    "hash": "b6758810f318",
+    "date": "2026-12-15"
+  },
+  "aider/aider-aiderignore": {
+    "hash": "012678f5870b",
+    "date": "2026-12-15"
+  },
+  "aider/aider-api-keys": {
+    "hash": "6e31e0e37e8e",
+    "date": "2026-12-15"
+  },
+  "aider/aider-architect": {
+    "hash": "e1282c018814",
+    "date": "2026-12-15"
+  },
+  "aider/aider-architect-mode": {
+    "hash": "73e35fe671e6",
+    "date": "2026-12-15"
+  },
+  "aider/aider-ask": {
+    "hash": "31a3a16dde8c",
+    "date": "2026-12-15"
+  },
+  "aider/aider-chat-mode": {
+    "hash": "3668e234f74f",
+    "date": "2026-12-15"
+  },
+  "aider/aider-clear-reset": {
+    "hash": "6d614a48570b",
+    "date": "2026-12-15"
+  },
+  "aider/aider-code": {
+    "hash": "ffe98b1dac43",
+    "date": "2026-12-15"
+  },
+  "aider/aider-commit": {
+    "hash": "b6a716af425e",
+    "date": "2026-12-15"
+  },
+  "aider/aider-conf-yml": {
+    "hash": "32a6fec09c83",
+    "date": "2026-12-15"
+  },
+  "aider/aider-conventions": {
+    "hash": "4ff5d74aca36",
+    "date": "2026-12-15"
+  },
+  "aider/aider-copy-context": {
+    "hash": "baa2428d724c",
+    "date": "2026-12-15"
+  },
+  "aider/aider-diff": {
+    "hash": "72d5c471bbd8",
+    "date": "2026-12-15"
+  },
+  "aider/aider-drop": {
+    "hash": "5845423c137b",
+    "date": "2026-12-15"
+  },
+  "aider/aider-editor": {
+    "hash": "8bfec6387029",
+    "date": "2026-12-15"
+  },
+  "aider/aider-env-file": {
+    "hash": "7366db48a296",
+    "date": "2026-12-15"
+  },
+  "aider/aider-git": {
+    "hash": "dc7e33fd684d",
+    "date": "2026-12-15"
+  },
+  "aider/aider-git-flags": {
+    "hash": "652071907b87",
+    "date": "2026-12-15"
+  },
+  "aider/aider-help": {
+    "hash": "9ea98bd8779e",
+    "date": "2026-12-15"
+  },
+  "aider/aider-install": {
+    "hash": "9d5fbb3919f6",
+    "date": "2026-12-15"
+  },
+  "aider/aider-keys": {
+    "hash": "79856daba31c",
+    "date": "2026-12-15"
+  },
+  "aider/aider-lint": {
+    "hash": "5204450e0a8c",
+    "date": "2026-12-15"
+  },
+  "aider/aider-map": {
+    "hash": "8434ea06bcc7",
+    "date": "2026-12-15"
+  },
+  "aider/aider-message": {
+    "hash": "74b1f1df49b4",
+    "date": "2026-12-15"
+  },
+  "aider/aider-model": {
+    "hash": "494d56245b5f",
+    "date": "2026-12-15"
+  },
+  "aider/aider-model-cmd": {
+    "hash": "503940507752",
+    "date": "2026-12-15"
+  },
+  "aider/aider-multiline": {
+    "hash": "8a4887d57a4e",
+    "date": "2026-12-15"
+  },
+  "aider/aider-ok": {
+    "hash": "0e06e86c91ba",
+    "date": "2026-12-15"
+  },
+  "aider/aider-ollama": {
+    "hash": "2f7d3ead320f",
+    "date": "2026-12-15"
+  },
+  "aider/aider-paste": {
+    "hash": "fa50efcffa90",
+    "date": "2026-12-15"
+  },
+  "aider/aider-read-only": {
+    "hash": "218a6021ec18",
+    "date": "2026-12-15"
+  },
+  "aider/aider-reasoning": {
+    "hash": "682716813b71",
+    "date": "2026-12-15"
+  },
+  "aider/aider-run": {
+    "hash": "ac2f65fd790f",
+    "date": "2026-12-15"
+  },
+  "aider/aider-save-load": {
+    "hash": "17a7a9640036",
+    "date": "2026-12-15"
+  },
+  "aider/aider-start": {
+    "hash": "3a12ac86952a",
+    "date": "2026-12-15"
+  },
+  "aider/aider-test": {
+    "hash": "5e5886240e58",
+    "date": "2026-12-15"
+  },
+  "aider/aider-tokens": {
+    "hash": "152c99aa97a8",
+    "date": "2026-12-15"
+  },
+  "aider/aider-undo": {
+    "hash": "e22bb2ff4266",
+    "date": "2026-12-15"
+  },
+  "aider/aider-upgrade": {
+    "hash": "344fecdb3370",
+    "date": "2026-12-15"
+  },
+  "aider/aider-voice": {
+    "hash": "2ae7f6676540",
+    "date": "2026-12-15"
+  },
+  "aider/aider-watch-files": {
+    "hash": "85ef264d6a51",
+    "date": "2026-12-15"
+  },
+  "aider/aider-web": {
+    "hash": "b770edc75301",
+    "date": "2026-12-15"
+  },
   "aws": {
     "hash": "138f176914af",
     "date": "2026-11-11"
@@ -239,6 +415,366 @@
     "hash": "17ace943ee6f",
     "date": "2026-11-13"
   },
+  "claude-code": {
+    "hash": "7ee41b9f08e8",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-add-dir": {
+    "hash": "0f0716684dae",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-allowed-tools": {
+    "hash": "8ded4b26eeb1",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-auth-login": {
+    "hash": "9d43477b0914",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-auth-status": {
+    "hash": "9864dff030fa",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-background": {
+    "hash": "6d393be6401b",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-bundled-skills": {
+    "hash": "b32cd3797bea",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-claude-md": {
+    "hash": "e575a885fc1f",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-continue": {
+    "hash": "4ec54ab88140",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-dangerously-skip-permissions": {
+    "hash": "3b1cd7ab0301",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-doctor": {
+    "hash": "3a0f00e61c4e",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-hooks": {
+    "hash": "6abd9ca6cd03",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-import": {
+    "hash": "cc9a6bc343cf",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-input-prefixes": {
+    "hash": "cd8a5e29ff8d",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-install": {
+    "hash": "3d28fcef2977",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-keyboard-shortcuts": {
+    "hash": "3f93626bab55",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-mcp-add": {
+    "hash": "a90432f0ec83",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-mcp-config": {
+    "hash": "4532b5d5b386",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-mcp-list": {
+    "hash": "00525b95881b",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-mcp-login": {
+    "hash": "585064dd133e",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-model": {
+    "hash": "824470736140",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-multiline-input": {
+    "hash": "563277079e62",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-output-json": {
+    "hash": "72887d56ef72",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-permission-mode": {
+    "hash": "a03bb11e5ef1",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-plugins": {
+    "hash": "34a9e479ccc1",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-print": {
+    "hash": "747d4e088b96",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-resume": {
+    "hash": "179c70f294af",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-session-utilities": {
+    "hash": "054ea932f08d",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-settings-json": {
+    "hash": "7fe9931d01d5",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-setup-token": {
+    "hash": "c3639b7e4a9d",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-skills": {
+    "hash": "e4a9ad11660d",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-clear": {
+    "hash": "dbb89fe5aef0",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-code-review": {
+    "hash": "3969503619da",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-compact": {
+    "hash": "a543b35feb2e",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-context": {
+    "hash": "f65602af186a",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-init": {
+    "hash": "d84dda650fc4",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-mcp": {
+    "hash": "8fd66427b0cf",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-model": {
+    "hash": "2b0089c02c05",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-permissions": {
+    "hash": "49dcb61af151",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-plan": {
+    "hash": "27f29a605bea",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-resume": {
+    "hash": "c3a21da1a30a",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-rewind": {
+    "hash": "cd3a7f24891e",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-slash-usage": {
+    "hash": "c754727a1d58",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-start": {
+    "hash": "b58005e50779",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-subagents": {
+    "hash": "fbc0407de0f4",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-system-prompt": {
+    "hash": "50d99006656a",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-ultrareview": {
+    "hash": "030767f7db09",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-update": {
+    "hash": "096be8e47f18",
+    "date": "2026-12-15"
+  },
+  "claude-code/claude-code-worktree": {
+    "hash": "638b70807063",
+    "date": "2026-12-15"
+  },
+  "codex-cli": {
+    "hash": "939ea0c7612e",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-agents": {
+    "hash": "92f39c77ac2d",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-agents-md": {
+    "hash": "34e7afbfdc23",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-approval": {
+    "hash": "60e85c4da8de",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-approve-for-me": {
+    "hash": "b52bbef9edeb",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-archive": {
+    "hash": "fabe562ee33c",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-completion": {
+    "hash": "a68271c9cd2e",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-config": {
+    "hash": "fb1661f94046",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-doctor": {
+    "hash": "3d3801bd2564",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-exec": {
+    "hash": "121444a7b01b",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-exec-resume": {
+    "hash": "9a721cc26aab",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-features": {
+    "hash": "82735346ae89",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-fork": {
+    "hash": "798da6ecc56b",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-install": {
+    "hash": "98ba187f1481",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-keyboard-shortcuts": {
+    "hash": "0f3f1a9bea2c",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-login": {
+    "hash": "03dcf0770ed6",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-mcp-add": {
+    "hash": "4050692c8825",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-mcp-list": {
+    "hash": "357f4adaca15",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-mcp-login": {
+    "hash": "24dbe60d0e2f",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-model": {
+    "hash": "44006de78aa1",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-plugin": {
+    "hash": "3ffe87374bc4",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-profile": {
+    "hash": "9a5061ec5509",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-resume": {
+    "hash": "a9fd7d5c3749",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-review": {
+    "hash": "41247362a246",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-sandbox": {
+    "hash": "dcae8a7ace1a",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-sandbox-run": {
+    "hash": "faa4c413ec1e",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-compact": {
+    "hash": "851a46c80a12",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-init": {
+    "hash": "0968673caecb",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-mcp": {
+    "hash": "27a65e22a1ba",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-model": {
+    "hash": "9bc15954949f",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-more": {
+    "hash": "45731aff1c82",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-new": {
+    "hash": "7e7456b7b7d2",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-permissions": {
+    "hash": "ae51bb1b8cd0",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-plan": {
+    "hash": "279ac22a0b94",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-resume": {
+    "hash": "35d4cf8fda86",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-review": {
+    "hash": "af3ae3055ed7",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-side": {
+    "hash": "ad388ed67463",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-slash-status": {
+    "hash": "ee4b0833fc5a",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-start": {
+    "hash": "49e50e87002e",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-update": {
+    "hash": "5e184a4e637c",
+    "date": "2026-12-15"
+  },
+  "codex-cli/codex-cli-yolo": {
+    "hash": "d42c73a026c8",
+    "date": "2026-12-15"
+  },
   "composer": {
     "hash": "f27e297b94be",
     "date": "2026-11-11"
@@ -346,6 +882,270 @@
   "composer/composer-why-not": {
     "hash": "486473eefda2",
     "date": "2026-11-13"
+  },
+  "copilot-cli": {
+    "hash": "632998a8df14",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-allow-all": {
+    "hash": "91d40e683c63",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-allow-tool": {
+    "hash": "9e90d0998931",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-autopilot": {
+    "hash": "b177b6fa99ca",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-completion": {
+    "hash": "d49e0d493918",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-config": {
+    "hash": "eb7048e81526",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-gh-copilot-legacy": {
+    "hash": "00971e3e6d7a",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-install": {
+    "hash": "13032973a04f",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-instructions": {
+    "hash": "fe07207c75f7",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-keyboard-shortcuts": {
+    "hash": "a4b13dfdf25f",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-login": {
+    "hash": "60e58373824d",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-mcp-add": {
+    "hash": "467ca701f603",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-mcp-list": {
+    "hash": "a117da21c8c2",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-model": {
+    "hash": "5d4414b7f8c8",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-plugin": {
+    "hash": "baa2abcaf68c",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-prompt": {
+    "hash": "1ba8e78f466c",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-resume": {
+    "hash": "329518817b73",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-sandbox": {
+    "hash": "a28421ab65ae",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-skill": {
+    "hash": "ce613159c345",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-compact": {
+    "hash": "ffc40af07342",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-delegate": {
+    "hash": "880adb8aa4c0",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-fleet": {
+    "hash": "e4d6a619c86b",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-init": {
+    "hash": "a1ada146c61d",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-mcp": {
+    "hash": "866dd433bfcd",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-model": {
+    "hash": "8449c21e3082",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-more": {
+    "hash": "b81d75fb5d0a",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-permissions": {
+    "hash": "56fe46ce5a32",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-plan": {
+    "hash": "1816fb1eaf43",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-resume": {
+    "hash": "5b566541e0d5",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-slash-review": {
+    "hash": "8cd77c450191",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-start": {
+    "hash": "ea36c4774883",
+    "date": "2026-12-15"
+  },
+  "copilot-cli/copilot-cli-update": {
+    "hash": "2d29f527d459",
+    "date": "2026-12-15"
+  },
+  "cursor-cli": {
+    "hash": "2cd3241eb5a9",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-about": {
+    "hash": "6241c2d8e3ab",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-acp": {
+    "hash": "377fc13ee5c9",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-api-key": {
+    "hash": "f836b3b600e5",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-cloud-handoff": {
+    "hash": "a341d0c3fcf8",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-config": {
+    "hash": "f0613df83976",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-force": {
+    "hash": "c0f7825d4ef0",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-input-prefixes": {
+    "hash": "363c9c6671bf",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-install": {
+    "hash": "8edb087061fc",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-keyboard-shortcuts": {
+    "hash": "6312122f8ced",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-login": {
+    "hash": "70504c2f71fd",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-mcp-enable": {
+    "hash": "2a190a81f6b3",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-mcp-list": {
+    "hash": "d8363abb879a",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-mcp-login": {
+    "hash": "7b9951314290",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-mode": {
+    "hash": "c757fe5d0a7b",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-model": {
+    "hash": "12fe2b837671",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-output-format": {
+    "hash": "400d404117a6",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-permissions": {
+    "hash": "21aac6b36cb9",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-print": {
+    "hash": "fb26ad052f87",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-resume": {
+    "hash": "bae19dede106",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-rules": {
+    "hash": "ff2b702c9a7b",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-sandbox": {
+    "hash": "f403340e390b",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-session-commands": {
+    "hash": "04a4f29dc405",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-slash-clear": {
+    "hash": "c4a4b26b03e3",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-slash-goal": {
+    "hash": "38bbe8cffca8",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-slash-model": {
+    "hash": "b310fd89dfa2",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-slash-plan": {
+    "hash": "712ad1e10dcb",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-slash-resume": {
+    "hash": "eac0bc9cb2f6",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-slash-run-everything": {
+    "hash": "b32314979044",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-slash-summarize": {
+    "hash": "e62ce3557d68",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-start": {
+    "hash": "59f299ec5950",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-status": {
+    "hash": "9940bd775b59",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-update": {
+    "hash": "0515cf8360d8",
+    "date": "2026-12-15"
+  },
+  "cursor-cli/cursor-cli-worktree": {
+    "hash": "4d95b045c054",
+    "date": "2026-12-15"
   },
   "docker": {
     "hash": "df60ee947231",
@@ -674,6 +1474,158 @@
   "filament/filament-widget": {
     "hash": "b3a94c4026cb",
     "date": "2026-11-13"
+  },
+  "gemini-cli": {
+    "hash": "2f89f8df3324",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-agents": {
+    "hash": "6345569666e2",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-approval-mode": {
+    "hash": "8749e0d675c8",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-at-file": {
+    "hash": "8052d5c18031",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-auth": {
+    "hash": "28d7370dd67c",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-chat": {
+    "hash": "4c7085ff5092",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-clear": {
+    "hash": "0dc9ea470cfc",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-compress": {
+    "hash": "3ca7be13a8c1",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-copy-quit": {
+    "hash": "06585dc37ec1",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-custom-commands": {
+    "hash": "3f825d3f221c",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-directory": {
+    "hash": "a11e1462bda8",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-extensions": {
+    "hash": "18181710c280",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-gemini-md": {
+    "hash": "8723bf3efb82",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-help": {
+    "hash": "d0c450979986",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-init": {
+    "hash": "502aa0414bdb",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-install": {
+    "hash": "cc3fa67ac263",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-keyboard-shortcuts": {
+    "hash": "60b2892971d0",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-mcp-add": {
+    "hash": "156269c2557e",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-mcp-manage": {
+    "hash": "7771b626548c",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-mcp-slash": {
+    "hash": "092939db3131",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-memory": {
+    "hash": "4c65d5e8708f",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-model": {
+    "hash": "b88218bb6d5f",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-other-slash": {
+    "hash": "915644f48320",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-plan": {
+    "hash": "c92bb2151d77",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-prompt": {
+    "hash": "d870c34afbb4",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-release-channels": {
+    "hash": "60ffc1926fb5",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-restore": {
+    "hash": "53f3988e4e8a",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-resume": {
+    "hash": "455df6cde55f",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-rewind": {
+    "hash": "7a99f9c03a4a",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-sandbox": {
+    "hash": "5085e0d85e69",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-settings": {
+    "hash": "03bae73611bb",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-settings-json": {
+    "hash": "a97a30d00881",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-shell-mode": {
+    "hash": "e0c43d5a6da1",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-skills": {
+    "hash": "1b2c0573a350",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-start": {
+    "hash": "81c6640d3851",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-stats": {
+    "hash": "a69fb4b01b8a",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-tools": {
+    "hash": "498efbea410a",
+    "date": "2026-12-15"
+  },
+  "gemini-cli/gemini-cli-worktree": {
+    "hash": "fcad04d39127",
+    "date": "2026-12-15"
   },
   "git": {
     "hash": "85f0dc4f7494",
@@ -3282,6 +4234,302 @@
   "npm/npm-whoami": {
     "hash": "6decb51415c3",
     "date": "2026-11-11"
+  },
+  "ollama": {
+    "hash": "a742612eeb37",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-api-chat": {
+    "hash": "48b609f1ba0e",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-api-cloud": {
+    "hash": "ec4e747ff34f",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-api-embed": {
+    "hash": "a6663e6c1bb6",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-api-generate": {
+    "hash": "2502f5393b4b",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-api-models": {
+    "hash": "bc8c4693b1aa",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-api-openai": {
+    "hash": "377bfee3e4b0",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-claude-code": {
+    "hash": "6bb48f8032bf",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-cloud": {
+    "hash": "593e836c94bf",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-cp": {
+    "hash": "b9b7dfce36b6",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-create": {
+    "hash": "6029a067f318",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-env-context-length": {
+    "hash": "5c3a7007368f",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-env-host": {
+    "hash": "e7ceac1a01c3",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-env-keep-alive": {
+    "hash": "19b547a03159",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-env-models": {
+    "hash": "8d7e2ee6178d",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-env-server": {
+    "hash": "1fc43fbeac74",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-install": {
+    "hash": "d1fc31b9ffd7",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-launch": {
+    "hash": "0b862a26ad44",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-list": {
+    "hash": "cdb60ea999b4",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-menu": {
+    "hash": "1bda52acacc2",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-modelfile": {
+    "hash": "23161627901f",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-multiline": {
+    "hash": "8520b76608d9",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-ps": {
+    "hash": "5e8162ee9cfd",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-pull": {
+    "hash": "d71fa097a31a",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-push": {
+    "hash": "dc3166babc3a",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-repl-basics": {
+    "hash": "84cdc4c9e31b",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-repl-keys": {
+    "hash": "dbf3b9d6423f",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-repl-save-load": {
+    "hash": "9203c054f737",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-repl-set": {
+    "hash": "2fbbcb435fdc",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-repl-set-parameter": {
+    "hash": "fcbac2642b4f",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-repl-show": {
+    "hash": "b1cc89586418",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-rm": {
+    "hash": "4483d73e8032",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-run": {
+    "hash": "6e29bff9d646",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-run-ask": {
+    "hash": "d0b153644d48",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-serve": {
+    "hash": "70ae692fdaf5",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-show": {
+    "hash": "a72bcb50822a",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-signin": {
+    "hash": "a6a772520ebe",
+    "date": "2026-12-15"
+  },
+  "ollama/ollama-stop": {
+    "hash": "7925ce1df0c5",
+    "date": "2026-12-15"
+  },
+  "opencode": {
+    "hash": "9a4f063c82de",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-acp": {
+    "hash": "5f00bc3ad115",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-agent-files": {
+    "hash": "fc5db0db3e1b",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-agents": {
+    "hash": "3e75ef514cda",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-agents-md": {
+    "hash": "66342e36ec29",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-api": {
+    "hash": "2cd932109b61",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-at-file": {
+    "hash": "da31f7f941ec",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-auth": {
+    "hash": "63ee6f2ea84f",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-btw": {
+    "hash": "f8a0db605367",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-config": {
+    "hash": "bb1afe4dafc7",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-connect": {
+    "hash": "7e32de665907",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-custom-commands": {
+    "hash": "8effa9370eb9",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-diff": {
+    "hash": "829d42a10e39",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-editor-themes": {
+    "hash": "5d29292580e6",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-install": {
+    "hash": "30154fb41b1a",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-keybinds": {
+    "hash": "fc24546acf58",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-mcp": {
+    "hash": "bf412eb1e936",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-mini": {
+    "hash": "e0733360321d",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-models": {
+    "hash": "390d1ecc8039",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-models-cli": {
+    "hash": "7526cf1ad87a",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-pair": {
+    "hash": "cc63b0e88473",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-permissions": {
+    "hash": "d3ecea7b59a5",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-plugin": {
+    "hash": "e1645b5d0da2",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-run": {
+    "hash": "ca7c2cb76dfc",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-serve": {
+    "hash": "2f412ac9abba",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-service": {
+    "hash": "ea03a6c8c560",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-session": {
+    "hash": "2c1ec8e46c3b",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-sessions": {
+    "hash": "0187af00105c",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-shell-mode": {
+    "hash": "1950cda578b2",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-shortcuts": {
+    "hash": "cc3faf1a8ffe",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-skills": {
+    "hash": "3751731e7b96",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-start": {
+    "hash": "65c4c864b039",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-stats-debug": {
+    "hash": "deaefed6c1fd",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-undo-redo": {
+    "hash": "d04ffa89c02b",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-uninstall": {
+    "hash": "7c6b0be13de9",
+    "date": "2026-12-15"
+  },
+  "opencode/opencode-upgrade": {
+    "hash": "fa59537096b5",
+    "date": "2026-12-15"
   },
   "pnpm": {
     "hash": "09594085d306",

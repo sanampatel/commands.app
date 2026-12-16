@@ -1,0 +1,1586 @@
+[
+  {
+    "id": "aider-install",
+    "name": "aider-install",
+    "description": "Install aider in its own isolated Python environment (Python 3.12 is installed for it if needed).",
+    "category": "Install & Setup",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "python -m pip install aider-install && aider-install",
+        "description": "Recommended installer when Python 3.8-3.13 is already available"
+      },
+      {
+        "command": "curl -LsSf https://aider.chat/install.sh | sh",
+        "description": "One-liner for macOS and Linux"
+      },
+      {
+        "command": "wget -qO- https://aider.chat/install.sh | sh",
+        "description": "One-liner for systems without curl"
+      },
+      {
+        "command": "powershell -ExecutionPolicy ByPass -c \"irm https://aider.chat/install.ps1 | iex\"",
+        "description": "One-liner for Windows"
+      },
+      {
+        "command": "uv tool install --force --python python3.12 --with pip aider-chat@latest",
+        "description": "Install with uv"
+      },
+      {
+        "command": "pipx install aider-chat",
+        "description": "Install with pipx (Python 3.9-3.12)"
+      },
+      {
+        "command": "python -m pip install -U --upgrade-strategy only-if-needed aider-chat",
+        "description": "Plain pip install, ideally inside a virtualenv"
+      }
+    ],
+    "notes": [
+      "The PyPI package is aider-chat; the command it installs is aider",
+      "The docs advise against system package managers, which often install aider with incorrect dependencies",
+      "If you get 'aider: command not found', try python -m aider",
+      "Optional: run playwright install --with-deps chromium so /web can scrape JavaScript-heavy pages"
+    ],
+    "relatedCommands": [
+      "aider-upgrade",
+      "aider-api-keys",
+      "aider-start"
+    ]
+  },
+  {
+    "id": "aider-upgrade",
+    "name": "aider --upgrade",
+    "description": "Upgrade aider to the latest release from PyPI, or check which version you have.",
+    "category": "Install & Setup",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--upgrade, --update",
+        "description": "Upgrade aider to the latest version from PyPI"
+      },
+      {
+        "flag": "--version",
+        "description": "Show the version number and exit"
+      },
+      {
+        "flag": "--just-check-update",
+        "description": "Check for updates and return status in the exit code"
+      },
+      {
+        "flag": "--check-update / --no-check-update",
+        "description": "Check for new versions on launch (default: on)"
+      },
+      {
+        "flag": "--show-release-notes / --no-show-release-notes",
+        "description": "Show release notes on first run of a new version"
+      },
+      {
+        "flag": "--install-main-branch",
+        "description": "Install the latest version from the main branch"
+      }
+    ],
+    "examples": [
+      {
+        "command": "aider --upgrade",
+        "description": "Upgrade to the latest PyPI release"
+      },
+      {
+        "command": "aider --version",
+        "description": "Print the installed version and exit"
+      },
+      {
+        "command": "aider --just-check-update",
+        "description": "Check for an update and report it via the exit code"
+      },
+      {
+        "command": "aider --install-main-branch",
+        "description": "Install the unreleased main branch from GitHub"
+      }
+    ],
+    "relatedCommands": [
+      "aider-install"
+    ]
+  },
+  {
+    "id": "aider-api-keys",
+    "name": "aider --api-key",
+    "description": "Give aider the API key for your LLM provider on the command line, in the environment, a .env file or the YAML config.",
+    "category": "Install & Setup",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--api-key <provider>=<key>",
+        "description": "Set an API key for any provider (repeatable)",
+        "example": "--api-key gemini=xxx"
+      },
+      {
+        "flag": "--anthropic-api-key <key>",
+        "description": "Dedicated switch for the Anthropic key"
+      },
+      {
+        "flag": "--openai-api-key <key>",
+        "description": "Dedicated switch for the OpenAI key"
+      },
+      {
+        "flag": "--openai-api-base <url>",
+        "description": "Base URL for an OpenAI-compatible API"
+      },
+      {
+        "flag": "--set-env <VAR>=<value>",
+        "description": "Set any environment variable for provider settings (repeatable)"
+      },
+      {
+        "flag": "--env-file <file>",
+        "description": "Load a specific .env file (default: .env in the git root)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "aider --model sonnet --api-key anthropic=<key>",
+        "description": "Pass an Anthropic key for this run"
+      },
+      {
+        "command": "aider --model deepseek --api-key deepseek=<key>",
+        "description": "--api-key provider=<key> sets PROVIDER_API_KEY"
+      },
+      {
+        "command": "export OPENAI_API_KEY=<key>",
+        "description": "Set a key in the environment (Mac/Linux)"
+      },
+      {
+        "command": "setx OPENAI_API_KEY <key>",
+        "description": "Set a key on Windows (restart the shell afterwards)"
+      },
+      {
+        "command": "echo 'GEMINI_API_KEY=<key>' >> .env",
+        "description": "Store a key in the .env file at the repo root"
+      }
+    ],
+    "notes": [
+      "In .aider.conf.yml only openai-api-key and anthropic-api-key have dedicated entries; use the api-key list for other providers",
+      "Keep keys in .env or your shell profile rather than in shell history"
+    ],
+    "relatedCommands": [
+      "aider-env-file",
+      "aider-conf-yml",
+      "aider-model"
+    ]
+  },
+  {
+    "id": "aider-start",
+    "name": "aider",
+    "description": "Start a chat session in your git repo, optionally adding the files you want aider to edit.",
+    "category": "Sessions",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--file <file>",
+        "description": "File to edit (repeatable); same as listing files as arguments"
+      },
+      {
+        "flag": "--read <file>",
+        "description": "Read-only file for reference (repeatable)"
+      },
+      {
+        "flag": "--restore-chat-history",
+        "description": "Restore previous chat messages from .aider.chat.history.md"
+      },
+      {
+        "flag": "--subtree-only",
+        "description": "Only consider files in the current subdirectory of the repo"
+      },
+      {
+        "flag": "--map-tokens <n>",
+        "description": "Token budget for the repo map; 0 disables it"
+      },
+      {
+        "flag": "--vim",
+        "description": "Use vi key bindings at the prompt"
+      },
+      {
+        "flag": "--dark-mode / --light-mode",
+        "description": "Colors for dark or light terminal backgrounds"
+      },
+      {
+        "flag": "--notifications",
+        "description": "Notify you when the LLM finishes and is waiting for input"
+      },
+      {
+        "flag": "--chat-language <lang>",
+        "description": "Language to use in the chat"
+      },
+      {
+        "flag": "--no-git",
+        "description": "Don't look for a git repo (keep your own backups)"
+      },
+      {
+        "flag": "--browser, --gui",
+        "description": "Use the experimental browser UI instead of the terminal"
+      }
+    ],
+    "examples": [
+      {
+        "command": "aider",
+        "description": "Start with no files; aider works out which files to edit from the repo map"
+      },
+      {
+        "command": "aider app.py utils.py",
+        "description": "Add two files to the chat so aider can edit them"
+      },
+      {
+        "command": "aider src/*.py",
+        "description": "Add files with a wildcard"
+      },
+      {
+        "command": "aider --read CONVENTIONS.md app.py",
+        "description": "Add a read-only reference file plus an editable file"
+      },
+      {
+        "command": "aider --model sonnet --api-key anthropic=<key>",
+        "description": "Pick a model and key at launch"
+      },
+      {
+        "command": "aider --restore-chat-history",
+        "description": "Resume with the previous session's chat history"
+      }
+    ],
+    "notes": [
+      "Only add the files that need editing; aider pulls context from the rest of the repo via its repo map",
+      "Adding too many files confuses the LLM and costs more tokens",
+      "Aider offers to create a git repo if you launch it outside one"
+    ],
+    "relatedCommands": [
+      "aider-add",
+      "aider-model",
+      "aider-read-only",
+      "aider-git-flags"
+    ]
+  },
+  {
+    "id": "aider-model",
+    "name": "aider --model",
+    "description": "Choose the main LLM at launch, using a full model name or a built-in alias.",
+    "category": "Models",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--model <name>",
+        "description": "Model for the main chat",
+        "example": "--model sonnet"
+      },
+      {
+        "flag": "--weak-model <name>",
+        "description": "Cheaper model for commit messages and chat history summaries"
+      },
+      {
+        "flag": "--editor-model <name>",
+        "description": "Model that turns architect proposals into file edits"
+      },
+      {
+        "flag": "--list-models, --models <partial>",
+        "description": "List known models matching a partial name"
+      },
+      {
+        "flag": "--alias <alias>:<model>",
+        "description": "Add a model alias (repeatable)"
+      },
+      {
+        "flag": "--edit-format <format>",
+        "description": "Override the edit format the LLM uses (default depends on model)"
+      },
+      {
+        "flag": "--model-settings-file <file>",
+        "description": "Settings for unknown models (default .aider.model.settings.yml)"
+      },
+      {
+        "flag": "--model-metadata-file <file>",
+        "description": "Context window and costs for unknown models (default .aider.model.metadata.json)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "aider --model sonnet",
+        "description": "Use the sonnet alias (Anthropic)"
+      },
+      {
+        "command": "aider --model o3-mini --api-key openai=<key>",
+        "description": "Use an OpenAI model"
+      },
+      {
+        "command": "aider --model deepseek --api-key deepseek=<key>",
+        "description": "Use the deepseek alias"
+      },
+      {
+        "command": "aider --model openrouter/<provider>/<model>",
+        "description": "Use any model through OpenRouter"
+      },
+      {
+        "command": "aider --list-models gemini",
+        "description": "List known models whose name matches gemini"
+      },
+      {
+        "command": "aider --alias fast:gpt-4o-mini --model fast",
+        "description": "Define and use your own alias"
+      }
+    ],
+    "notes": [
+      "Built-in aliases include sonnet, opus, haiku, 4o, deepseek, r1, flash and gemini; the model each points to changes between releases, so check the Model Aliases docs page",
+      "Command line aliases override config-file aliases, which override built-in ones",
+      "The old shortcut switches like --sonnet, --opus, --4o and --deepseek are deprecated: use --model"
+    ],
+    "relatedCommands": [
+      "aider-model-cmd",
+      "aider-architect-mode",
+      "aider-reasoning",
+      "aider-api-keys"
+    ]
+  },
+  {
+    "id": "aider-architect-mode",
+    "name": "aider --architect",
+    "description": "Start in architect mode: the main model proposes a solution and an editor model turns it into file edits.",
+    "category": "Models",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--architect",
+        "description": "Use the architect edit format for the main chat"
+      },
+      {
+        "flag": "--editor-model <name>",
+        "description": "Model for the editing step (default depends on --model)"
+      },
+      {
+        "flag": "--editor-edit-format <format>",
+        "description": "Edit format for the editor model; editor-diff and editor-whole are recommended"
+      },
+      {
+        "flag": "--auto-accept-architect / --no-auto-accept-architect",
+        "description": "Apply architect changes automatically (default: on)"
+      },
+      {
+        "flag": "--chat-mode <mode>",
+        "description": "Launch in any mode: code, architect, ask or help"
+      }
+    ],
+    "examples": [
+      {
+        "command": "aider --architect",
+        "description": "Launch in architect mode with default editor model"
+      },
+      {
+        "command": "aider --architect --model o3-mini --editor-model sonnet",
+        "description": "Reasoning model plans, Sonnet edits"
+      },
+      {
+        "command": "aider --architect --no-auto-accept-architect",
+        "description": "Ask before applying the architect's proposal"
+      }
+    ],
+    "notes": [
+      "Architect mode makes two LLM requests per change, so it is slower and costs more"
+    ],
+    "relatedCommands": [
+      "aider-architect",
+      "aider-model"
+    ]
+  },
+  {
+    "id": "aider-reasoning",
+    "name": "aider --thinking-tokens",
+    "description": "Control how much reasoning a model does, by thinking-token budget or reasoning effort.",
+    "category": "Models",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--thinking-tokens <n>",
+        "description": "Thinking token budget such as 1024, 8k or 0.01M; 0 disables"
+      },
+      {
+        "flag": "--reasoning-effort <value>",
+        "description": "reasoning_effort API parameter, e.g. low, medium, high"
+      },
+      {
+        "flag": "--no-check-model-accepts-settings",
+        "description": "Send the setting even if aider thinks the model doesn't support it"
+      }
+    ],
+    "examples": [
+      {
+        "command": "aider --model sonnet --thinking-tokens 8k",
+        "description": "Give a thinking-token budget"
+      },
+      {
+        "command": "aider --model o3-mini --reasoning-effort high",
+        "description": "Set reasoning effort for OpenAI reasoning models"
+      },
+      {
+        "command": "/think-tokens 4k",
+        "description": "Change the budget in-chat; /think-tokens 0 disables thinking"
+      },
+      {
+        "command": "/reasoning-effort low",
+        "description": "Change reasoning effort in-chat"
+      }
+    ],
+    "notes": [
+      "Aider warns and ignores the setting when a model's metadata says it does not accept it"
+    ],
+    "relatedCommands": [
+      "aider-model"
+    ]
+  },
+  {
+    "id": "aider-ollama",
+    "name": "aider --model ollama_chat/<model>",
+    "description": "Use a local model served by Ollama.",
+    "category": "Models",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "export OLLAMA_API_BASE=http://127.0.0.1:11434",
+        "description": "Point aider at the Ollama server (Mac/Linux)"
+      },
+      {
+        "command": "OLLAMA_CONTEXT_LENGTH=8192 ollama serve",
+        "description": "Start Ollama with a bigger context window"
+      },
+      {
+        "command": "aider --model ollama_chat/<model>",
+        "description": "Start aider with the local model"
+      }
+    ],
+    "notes": [
+      "Prefer the ollama_chat/ prefix over ollama/",
+      "Set OLLAMA_API_KEY if your Ollama endpoint requires a key",
+      "Aider sizes Ollama's context window to fit each request plus 8k tokens for the reply, so data isn't silently discarded"
+    ],
+    "relatedCommands": [
+      "aider-model"
+    ]
+  },
+  {
+    "id": "aider-code",
+    "name": "/code",
+    "description": "Ask for code changes; with no message, switch to code mode (the default).",
+    "category": "Chat Modes",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/code add a --verbose flag to the CLI",
+        "description": "Send one message in code mode"
+      },
+      {
+        "command": "/code",
+        "description": "Switch back to code mode"
+      }
+    ],
+    "notes": [
+      "A good workflow: discuss in /ask, then switch to /code and just say 'go ahead'"
+    ],
+    "relatedCommands": [
+      "aider-ask",
+      "aider-architect",
+      "aider-chat-mode",
+      "aider-ok"
+    ]
+  },
+  {
+    "id": "aider-ask",
+    "name": "/ask",
+    "description": "Ask questions about the code without editing any files; with no message, switch to ask mode.",
+    "category": "Chat Modes",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/ask what does the auth middleware do?",
+        "description": "Ask a single question"
+      },
+      {
+        "command": "/ask",
+        "description": "Stay in ask mode (prompt shows ask>)"
+      }
+    ],
+    "notes": [
+      "Plan the change in ask mode, then switch to /code to apply it"
+    ],
+    "relatedCommands": [
+      "aider-code",
+      "aider-chat-mode"
+    ]
+  },
+  {
+    "id": "aider-architect",
+    "name": "/architect",
+    "description": "Send a request through architect/editor mode (two models); with no message, switch to architect mode.",
+    "category": "Chat Modes",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/architect refactor the payment module into smaller functions",
+        "description": "Plan and edit using two models"
+      },
+      {
+        "command": "/architect",
+        "description": "Switch to architect mode (prompt shows architect>)"
+      }
+    ],
+    "relatedCommands": [
+      "aider-architect-mode",
+      "aider-code",
+      "aider-model-cmd"
+    ]
+  },
+  {
+    "id": "aider-chat-mode",
+    "name": "/chat-mode",
+    "description": "Switch the active chat mode for all following messages.",
+    "category": "Chat Modes",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/chat-mode ask",
+        "description": "Stay in ask mode until you switch again"
+      },
+      {
+        "command": "/chat-mode help",
+        "description": "Ask questions about aider itself"
+      },
+      {
+        "command": "aider --chat-mode architect",
+        "description": "Launch in a given mode"
+      }
+    ],
+    "notes": [
+      "Modes: code, ask, architect, help",
+      "/code, /ask, /architect and /help followed by a message apply to that one message only"
+    ],
+    "relatedCommands": [
+      "aider-code",
+      "aider-ask",
+      "aider-architect"
+    ]
+  },
+  {
+    "id": "aider-ok",
+    "name": "/ok",
+    "description": "Tell aider to go ahead and make the changes just discussed (shortcut for /code Ok, please go ahead...).",
+    "category": "Chat Modes",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/ok",
+        "description": "Apply the plan from the previous /ask discussion"
+      },
+      {
+        "command": "/ok but keep the old function as a wrapper",
+        "description": "Any extra text is appended as instructions"
+      }
+    ],
+    "notes": [
+      "Listed in the current docs but only on aider's main branch; not in the 0.86.2 PyPI release"
+    ],
+    "relatedCommands": [
+      "aider-code",
+      "aider-ask"
+    ],
+    "status": "preview"
+  },
+  {
+    "id": "aider-add",
+    "name": "/add",
+    "description": "Add files to the chat so aider can edit them.",
+    "category": "Files & Context",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/add src/app.py src/models.py",
+        "description": "Add specific files"
+      },
+      {
+        "command": "/add src/*.py",
+        "description": "Add files with a wildcard"
+      },
+      {
+        "command": "/add src",
+        "description": "Add every file under a directory, recursively"
+      },
+      {
+        "command": "/add screenshot.png",
+        "description": "Add an image for vision-capable models"
+      },
+      {
+        "command": "/ls",
+        "description": "List repo files and show which are in the chat or read-only"
+      }
+    ],
+    "notes": [
+      "Add only what needs editing; aider gets wider context from the repo map",
+      "With --watch-files, saving a file that contains an AI comment also adds it"
+    ],
+    "relatedCommands": [
+      "aider-read-only",
+      "aider-drop",
+      "aider-watch-files"
+    ]
+  },
+  {
+    "id": "aider-read-only",
+    "name": "/read-only",
+    "description": "Add reference files the LLM can read but not edit, or turn added files read-only.",
+    "category": "Files & Context",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/read-only CONVENTIONS.md",
+        "description": "Add a conventions file as read-only"
+      },
+      {
+        "command": "/read-only ../other-repo/docs/api.md",
+        "description": "Reference a file outside the repo"
+      },
+      {
+        "command": "aider --read CONVENTIONS.md",
+        "description": "Same thing at launch"
+      }
+    ],
+    "notes": [
+      "Commands accept any unique prefix, so /read works too",
+      "Read-only files are cached when prompt caching is on, which makes them cheap to keep around"
+    ],
+    "relatedCommands": [
+      "aider-add",
+      "aider-conventions"
+    ]
+  },
+  {
+    "id": "aider-drop",
+    "name": "/drop",
+    "description": "Remove files from the chat to free up context.",
+    "category": "Files & Context",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/drop src/old_module.py",
+        "description": "Drop one file"
+      },
+      {
+        "command": "/drop",
+        "description": "Drop all files"
+      }
+    ],
+    "relatedCommands": [
+      "aider-add",
+      "aider-tokens",
+      "aider-clear-reset"
+    ]
+  },
+  {
+    "id": "aider-tokens",
+    "name": "/tokens",
+    "description": "Report the tokens used by the current chat context, file by file, with estimated cost.",
+    "category": "Files & Context",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/tokens",
+        "description": "See what is filling the context window"
+      }
+    ],
+    "notes": [
+      "Use /drop or /clear when the context gets large"
+    ],
+    "relatedCommands": [
+      "aider-drop",
+      "aider-clear-reset",
+      "aider-map"
+    ]
+  },
+  {
+    "id": "aider-clear-reset",
+    "name": "/clear, /reset",
+    "description": "/clear wipes the chat history; /reset also drops every file from the chat.",
+    "category": "Files & Context",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/clear",
+        "description": "Clear chat history but keep files"
+      },
+      {
+        "command": "/reset",
+        "description": "Drop all files and clear chat history"
+      }
+    ],
+    "relatedCommands": [
+      "aider-drop",
+      "aider-tokens"
+    ]
+  },
+  {
+    "id": "aider-map",
+    "name": "/map",
+    "description": "Print the repository map aider sends the LLM; /map-refresh forces it to be rebuilt.",
+    "category": "Files & Context",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--map-tokens <n>",
+        "description": "Token budget for the repo map; 0 disables it"
+      },
+      {
+        "flag": "--map-refresh <mode>",
+        "description": "auto, always, files or manual (default: auto)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/map",
+        "description": "Show the current repo map"
+      },
+      {
+        "command": "/map-refresh",
+        "description": "Force a refresh of the repo map"
+      },
+      {
+        "command": "aider --map-tokens 1024",
+        "description": "Force the repo map on with a 1024-token budget"
+      }
+    ],
+    "notes": [
+      "Aider may disable the repo map by default for weaker models that get confused by it"
+    ],
+    "relatedCommands": [
+      "aider-tokens"
+    ]
+  },
+  {
+    "id": "aider-web",
+    "name": "/web",
+    "description": "Scrape a web page, convert it to markdown and add it to the chat.",
+    "category": "Files & Context",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/web https://docs.example.com/api",
+        "description": "Add a docs page to the chat"
+      },
+      {
+        "command": "python -m aider.scrape https://aider.chat/docs/usage/tips.html",
+        "description": "Preview the markdown aider would produce"
+      }
+    ],
+    "notes": [
+      "Pasting a URL into the chat also prompts aider to add it (turn off with --no-detect-urls)",
+      "Install Playwright (playwright install --with-deps chromium) for JavaScript-heavy or bot-blocking sites"
+    ],
+    "relatedCommands": [
+      "aider-paste"
+    ]
+  },
+  {
+    "id": "aider-paste",
+    "name": "/paste",
+    "description": "Paste an image or text from the clipboard into the chat.",
+    "category": "Files & Context",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/paste",
+        "description": "Paste a clipboard screenshot or text"
+      },
+      {
+        "command": "/paste login-error",
+        "description": "Paste an image and give it a name"
+      }
+    ],
+    "notes": [
+      "Images work with vision-capable models; you can also /add image files or pass them on the command line"
+    ],
+    "relatedCommands": [
+      "aider-add",
+      "aider-web"
+    ]
+  },
+  {
+    "id": "aider-undo",
+    "name": "/undo",
+    "description": "Undo the last git commit if aider made it, discarding that change.",
+    "category": "Git",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/undo",
+        "description": "Revert aider's last commit"
+      }
+    ],
+    "notes": [
+      "Only works on commits aider made; it will not undo your own commits"
+    ],
+    "relatedCommands": [
+      "aider-diff",
+      "aider-commit",
+      "aider-git-flags"
+    ]
+  },
+  {
+    "id": "aider-diff",
+    "name": "/diff",
+    "description": "Show the diff of changes made since your last message.",
+    "category": "Git",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/diff",
+        "description": "Review what aider just changed"
+      }
+    ],
+    "relatedCommands": [
+      "aider-undo",
+      "aider-commit"
+    ]
+  },
+  {
+    "id": "aider-commit",
+    "name": "/commit",
+    "description": "Commit edits made outside the chat, with an AI-written message unless you supply one.",
+    "category": "Git",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/commit",
+        "description": "Commit dirty files with a generated message"
+      },
+      {
+        "command": "/commit fix typo in README",
+        "description": "Commit with your own message"
+      },
+      {
+        "command": "aider --commit",
+        "description": "From the shell: commit all pending changes with a generated message, then exit"
+      }
+    ],
+    "notes": [
+      "The --weak-model writes commit messages, in Conventional Commits style by default"
+    ],
+    "relatedCommands": [
+      "aider-git",
+      "aider-git-flags",
+      "aider-undo"
+    ]
+  },
+  {
+    "id": "aider-git",
+    "name": "/git",
+    "description": "Run a raw git command from the chat; its output is not added to the chat.",
+    "category": "Git",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/git log --oneline -5",
+        "description": "Show recent commits"
+      },
+      {
+        "command": "/git checkout -b feature/search",
+        "description": "Create a branch for aider's work"
+      }
+    ],
+    "notes": [
+      "To put git output in the chat (e.g. to review a diff), use /run git diff ... instead"
+    ],
+    "relatedCommands": [
+      "aider-run",
+      "aider-commit"
+    ]
+  },
+  {
+    "id": "aider-git-flags",
+    "name": "aider --no-auto-commits",
+    "description": "Control how aider uses git: auto-commits, dirty-file commits, attribution and commit hooks.",
+    "category": "Git",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--auto-commits / --no-auto-commits",
+        "description": "Commit each LLM change (default: on)"
+      },
+      {
+        "flag": "--dirty-commits / --no-dirty-commits",
+        "description": "Commit pre-existing uncommitted changes first (default: on)"
+      },
+      {
+        "flag": "--git / --no-git",
+        "description": "Use a git repo at all (default: on)"
+      },
+      {
+        "flag": "--git-commit-verify",
+        "description": "Run git hooks; by default aider commits with --no-verify"
+      },
+      {
+        "flag": "--attribute-co-authored-by / --no-attribute-co-authored-by",
+        "description": "Add a Co-authored-by trailer (default: on)"
+      },
+      {
+        "flag": "--attribute-author / --attribute-committer",
+        "description": "Append (aider) to the git author/committer name"
+      },
+      {
+        "flag": "--attribute-commit-message-author",
+        "description": "Prefix messages of aider-authored commits with 'aider: '"
+      },
+      {
+        "flag": "--commit-prompt <prompt>",
+        "description": "Custom prompt for generating commit messages"
+      },
+      {
+        "flag": "--show-diffs",
+        "description": "Show diffs when committing"
+      },
+      {
+        "flag": "--gitignore / --no-gitignore",
+        "description": "Add .aider* to .gitignore (default: on)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "aider --no-auto-commits",
+        "description": "Leave aider's edits uncommitted so you can review them"
+      },
+      {
+        "command": "aider --no-dirty-commits",
+        "description": "Don't commit your uncommitted work before aider edits"
+      },
+      {
+        "command": "aider --git-commit-verify",
+        "description": "Run pre-commit hooks on aider's commits"
+      },
+      {
+        "command": "aider --no-attribute-co-authored-by",
+        "description": "Drop the Co-authored-by trailer"
+      }
+    ],
+    "notes": [
+      "WARNING: with --no-git aider cannot /undo, so keep your own backups"
+    ],
+    "relatedCommands": [
+      "aider-undo",
+      "aider-commit",
+      "aider-aiderignore"
+    ]
+  },
+  {
+    "id": "aider-run",
+    "name": "/run",
+    "description": "Run a shell command and optionally add its output to the chat (alias: !).",
+    "category": "Run, Lint & Test",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/run python myscript.py",
+        "description": "Run your code and share the error with aider"
+      },
+      {
+        "command": "!npm test",
+        "description": "Same thing with the ! shortcut"
+      },
+      {
+        "command": "/run git diff HEAD~3",
+        "description": "Put recent history in the chat for review"
+      }
+    ],
+    "notes": [
+      "Aider asks before adding the output to the chat"
+    ],
+    "relatedCommands": [
+      "aider-test",
+      "aider-lint",
+      "aider-git"
+    ]
+  },
+  {
+    "id": "aider-test",
+    "name": "/test",
+    "description": "Run a test command and, if it fails, add the output to the chat so aider fixes it.",
+    "category": "Run, Lint & Test",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--test-cmd <cmd>",
+        "description": "Command used to run tests"
+      },
+      {
+        "flag": "--auto-test / --no-auto-test",
+        "description": "Run tests after each change (default: off)"
+      },
+      {
+        "flag": "--test",
+        "description": "Run tests, fix problems found, then exit"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/test pytest -x",
+        "description": "Run tests; failures go to the LLM"
+      },
+      {
+        "command": "/test",
+        "description": "Run the command configured with --test-cmd"
+      },
+      {
+        "command": "aider --test-cmd 'npm test' --auto-test",
+        "description": "Run tests after every AI edit"
+      },
+      {
+        "command": "aider --test --test-cmd pytest",
+        "description": "Run tests, fix failures, then exit"
+      }
+    ],
+    "notes": [
+      "The command must print errors and exit non-zero on failure"
+    ],
+    "relatedCommands": [
+      "aider-lint",
+      "aider-run"
+    ]
+  },
+  {
+    "id": "aider-lint",
+    "name": "/lint",
+    "description": "Lint and fix the in-chat files, or all dirty files if none are in the chat.",
+    "category": "Run, Lint & Test",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--lint-cmd <cmd>",
+        "description": "Lint command; use 'language: cmd' for per-language linters (repeatable)"
+      },
+      {
+        "flag": "--auto-lint / --no-auto-lint",
+        "description": "Lint files after each edit (default: on)"
+      },
+      {
+        "flag": "--lint",
+        "description": "Lint and fix provided or dirty files, then exit"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/lint",
+        "description": "Lint and fix current files"
+      },
+      {
+        "command": "aider --lint-cmd 'python: flake8 --select=E9'",
+        "description": "Use your own linter for Python"
+      },
+      {
+        "command": "aider --lint",
+        "description": "Lint and fix dirty files, then exit"
+      }
+    ],
+    "notes": [
+      "Aider has built-in linters for most popular languages",
+      "Formatters that exit non-zero after changing files look like lint errors; wrap them in a script that runs twice"
+    ],
+    "relatedCommands": [
+      "aider-test",
+      "aider-run"
+    ]
+  },
+  {
+    "id": "aider-model-cmd",
+    "name": "/model",
+    "description": "Switch the main model mid-chat; /editor-model and /weak-model switch the other two.",
+    "category": "In-Chat Commands",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/model sonnet",
+        "description": "Switch the main model"
+      },
+      {
+        "command": "/model",
+        "description": "Show the current model and its announcements"
+      },
+      {
+        "command": "/editor-model gpt-4o",
+        "description": "Change the editor model used in architect mode"
+      },
+      {
+        "command": "/weak-model <model>",
+        "description": "Change the model used for commit messages and summaries"
+      },
+      {
+        "command": "/models claude",
+        "description": "Search the list of known models"
+      }
+    ],
+    "relatedCommands": [
+      "aider-model",
+      "aider-architect"
+    ]
+  },
+  {
+    "id": "aider-voice",
+    "name": "/voice",
+    "description": "Record your voice and transcribe it into a chat message.",
+    "category": "In-Chat Commands",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--voice-language <code>",
+        "description": "Language for voice input (ISO 639-1)"
+      },
+      {
+        "flag": "--voice-format <wav|webm|mp3>",
+        "description": "Recording format; webm and mp3 need ffmpeg"
+      },
+      {
+        "flag": "--voice-input-device <name>",
+        "description": "Input device to record from"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/voice",
+        "description": "Start recording; press Enter when done"
+      },
+      {
+        "command": "aider --voice-language en",
+        "description": "Set the transcription language (ISO 639-1)"
+      },
+      {
+        "command": "brew install portaudio",
+        "description": "macOS prerequisite (Linux: sudo apt-get install libportaudio2)"
+      }
+    ],
+    "notes": [
+      "Windows needs no PortAudio install"
+    ],
+    "relatedCommands": [
+      "aider-editor"
+    ]
+  },
+  {
+    "id": "aider-editor",
+    "name": "/editor",
+    "description": "Open your text editor to write the next prompt (alias /edit).",
+    "category": "In-Chat Commands",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/editor",
+        "description": "Compose a long prompt in your editor"
+      },
+      {
+        "command": "export AIDER_EDITOR=\"code --wait\"",
+        "description": "Use VS Code as the editor"
+      },
+      {
+        "command": "aider --editor vim",
+        "description": "Pick the editor at launch"
+      }
+    ],
+    "notes": [
+      "Aider checks AIDER_EDITOR, then VISUAL, then EDITOR; defaults are vim on macOS, vi on Linux and notepad on Windows",
+      "The editor must block until closed (hence code --wait)"
+    ],
+    "relatedCommands": [
+      "aider-multiline",
+      "aider-keys"
+    ]
+  },
+  {
+    "id": "aider-save-load",
+    "name": "/save, /load",
+    "description": "Save the commands that rebuild the current file set, and load/run commands from a file.",
+    "category": "In-Chat Commands",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/save session.txt",
+        "description": "Save /add and /read-only commands for the current files"
+      },
+      {
+        "command": "/load session.txt",
+        "description": "Re-run the saved commands"
+      },
+      {
+        "command": "aider --load session.txt",
+        "description": "Run the commands at launch"
+      }
+    ],
+    "relatedCommands": [
+      "aider-add",
+      "aider-read-only"
+    ]
+  },
+  {
+    "id": "aider-copy-context",
+    "name": "/copy-context",
+    "description": "Copy the chat context as markdown to paste into an LLM web chat; /copy copies aider's last reply.",
+    "category": "In-Chat Commands",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--copy-paste",
+        "description": "Enable automatic copy/paste of chat between aider and a web UI"
+      },
+      {
+        "flag": "--apply-clipboard-edits",
+        "description": "Apply clipboard contents as edits using the main model's edit format"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/copy-context",
+        "description": "Copy files and context for a web UI"
+      },
+      {
+        "command": "/copy",
+        "description": "Copy the last assistant message"
+      },
+      {
+        "command": "aider --copy-paste",
+        "description": "Auto copy/paste between aider and a web chat UI"
+      }
+    ],
+    "relatedCommands": [
+      "aider-paste"
+    ]
+  },
+  {
+    "id": "aider-help",
+    "name": "/help",
+    "description": "Ask questions about using aider; other housekeeping commands are listed here.",
+    "category": "In-Chat Commands",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "/help how do I use aider with ollama?",
+        "description": "Ask aider about itself"
+      },
+      {
+        "command": "/settings",
+        "description": "Print the current settings"
+      },
+      {
+        "command": "/report",
+        "description": "Open a GitHub issue to report a problem"
+      },
+      {
+        "command": "/exit",
+        "description": "Quit aider (also /quit)"
+      }
+    ],
+    "notes": [
+      "Every command accepts a unique prefix, e.g. /tok for /tokens"
+    ],
+    "relatedCommands": [
+      "aider-chat-mode"
+    ]
+  },
+  {
+    "id": "aider-watch-files",
+    "name": "aider --watch-files",
+    "description": "Watch the repo for AI comments added in any editor: AI! asks for changes, AI? asks a question.",
+    "category": "IDE Integration",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--watch-files / --no-watch-files",
+        "description": "Watch files for AI coding comments (default: off)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "aider --watch-files",
+        "description": "Run aider in a terminal next to your editor"
+      },
+      {
+        "command": "# Add error handling for NaN and negatives. AI!",
+        "description": "Comment that triggers an edit"
+      },
+      {
+        "command": "// What does this function return when the list is empty? AI?",
+        "description": "Comment that triggers an answer"
+      },
+      {
+        "command": "-- add an index on user_id ai!",
+        "description": "SQL-style comments work too; lowercase is fine"
+      }
+    ],
+    "notes": [
+      "Only one-line comments starting with #, // or -- are recognized, and they must start or end with AI, AI! or AI?",
+      "Plain AI comments are collected; the next AI! or AI? triggers aider with all of them",
+      "Saving a file with an AI comment adds that file to the chat"
+    ],
+    "relatedCommands": [
+      "aider-add",
+      "aider-undo"
+    ]
+  },
+  {
+    "id": "aider-message",
+    "name": "aider --message",
+    "description": "Send one instruction, apply the edits and exit; useful in scripts and loops.",
+    "category": "Scripting",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--message, --msg, -m <text>",
+        "description": "Send one message, process the reply, then exit"
+      },
+      {
+        "flag": "--message-file, -f <file>",
+        "description": "Read the message from a file, then exit"
+      },
+      {
+        "flag": "--yes-always",
+        "description": "Answer yes to every confirmation"
+      },
+      {
+        "flag": "--no-stream",
+        "description": "Disable streaming output"
+      },
+      {
+        "flag": "--dry-run",
+        "description": "Do everything except modify files"
+      },
+      {
+        "flag": "--no-auto-commits",
+        "description": "Leave the result uncommitted"
+      }
+    ],
+    "examples": [
+      {
+        "command": "aider --message \"make a script that prints hello\" hello.js",
+        "description": "One-shot edit"
+      },
+      {
+        "command": "aider -m \"add type hints\" --yes-always app.py",
+        "description": "Run without confirmation prompts"
+      },
+      {
+        "command": "aider --message-file task.md src/*.py",
+        "description": "Read the instruction from a file"
+      },
+      {
+        "command": "for FILE in *.py; do aider --message \"add docstrings\" $FILE; done",
+        "description": "Apply the same change to many files"
+      }
+    ],
+    "notes": [
+      "WARNING: --yes-always says yes to every confirmation (creating and adding files, adding URLs, etc.) with no review; run it on a clean git tree so /undo or git can revert",
+      "Even with --yes-always, shell commands the LLM suggests need an explicit yes, so they are skipped in unattended runs",
+      "Aider can also be scripted from Python (aider.coders.Coder), but that API is not officially supported"
+    ],
+    "relatedCommands": [
+      "aider-git-flags",
+      "aider-test"
+    ]
+  },
+  {
+    "id": "aider-multiline",
+    "name": "Multi-line input",
+    "description": "Ways to send a multi-line message at the aider prompt.",
+    "category": "Keyboard Shortcuts",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "{\nline one\nline two\n}",
+        "description": "Wrap the message in { and } on their own lines"
+      },
+      {
+        "command": "{python\nprint(\"}\")\npython}",
+        "description": "Use a tag when the text contains a closing brace"
+      },
+      {
+        "command": "/multiline-mode",
+        "description": "Swap Enter and Meta-Enter so Enter inserts a newline"
+      },
+      {
+        "command": "aider --multiline",
+        "description": "Start in multiline mode"
+      }
+    ],
+    "notes": [
+      "Meta-Enter (Esc then Enter in some terminals) inserts a newline without sending",
+      "Pasting multi-line text directly also works",
+      "Shift-Enter can't be used for newlines because terminals can't detect it portably"
+    ],
+    "relatedCommands": [
+      "aider-editor",
+      "aider-keys"
+    ]
+  },
+  {
+    "id": "aider-keys",
+    "name": "Keyboard shortcuts",
+    "description": "Emacs-style keybindings at the aider prompt (use --vim for vi mode).",
+    "category": "Keyboard Shortcuts",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "Ctrl-C",
+        "description": "Interrupt the LLM safely; the partial reply stays in the chat"
+      },
+      {
+        "command": "Ctrl-R",
+        "description": "Reverse search message history (redo in vi mode)"
+      },
+      {
+        "command": "Ctrl-Up / Ctrl-Down",
+        "description": "Scroll through previously sent messages"
+      },
+      {
+        "command": "Ctrl-X Ctrl-E",
+        "description": "Open the current input in your external editor"
+      },
+      {
+        "command": "Ctrl-L",
+        "description": "Clear the screen"
+      },
+      {
+        "command": "Ctrl-A / Ctrl-E",
+        "description": "Jump to start / end of line"
+      },
+      {
+        "command": "Ctrl-K",
+        "description": "Delete to end of line"
+      }
+    ],
+    "notes": [
+      "Up and Down arrows move between lines in the current message; use Ctrl-Up/Ctrl-Down or Ctrl-P/Ctrl-N for history"
+    ],
+    "relatedCommands": [
+      "aider-multiline",
+      "aider-editor"
+    ]
+  },
+  {
+    "id": "aider-conf-yml",
+    "name": ".aider.conf.yml",
+    "description": "YAML config file that sets almost any command line option.",
+    "category": "Config",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--config, -c <file>",
+        "description": "Use one specific config file instead of the search order"
+      }
+    ],
+    "examples": [
+      {
+        "command": "model: sonnet\nauto-commits: false\nread: [CONVENTIONS.md]",
+        "description": "Example .aider.conf.yml"
+      },
+      {
+        "command": "aider --config ~/work/.aider.conf.yml",
+        "description": "Load only this config file"
+      }
+    ],
+    "notes": [
+      "Searched in your home dir, the git repo root, then the current dir; later files take priority",
+      "Keys are option names without the leading dashes; lists can be YAML bullets or [a, b]",
+      "A complete sample is linked from aider.chat/docs/config/aider_conf.html"
+    ],
+    "relatedCommands": [
+      "aider-env-file",
+      "aider-conventions"
+    ]
+  },
+  {
+    "id": "aider-env-file",
+    "name": ".env",
+    "description": "Store API keys and AIDER_* option environment variables in a .env file.",
+    "category": "Config",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "ANTHROPIC_API_KEY=<key>\nAIDER_MODEL=sonnet\nAIDER_AUTO_COMMITS=false",
+        "description": "Example .env"
+      },
+      {
+        "command": "aider --env-file ~/.aider.env",
+        "description": "Load a specific .env file"
+      }
+    ],
+    "notes": [
+      "Searched in your home dir, the git repo root and the current dir, plus --env-file; later files win",
+      "Every option has an AIDER_ variable, e.g. --dark-mode is AIDER_DARK_MODE",
+      "WARNING: don't commit a .env that contains API keys"
+    ],
+    "relatedCommands": [
+      "aider-conf-yml",
+      "aider-api-keys"
+    ]
+  },
+  {
+    "id": "aider-conventions",
+    "name": "CONVENTIONS.md",
+    "description": "Give aider your coding rules in a markdown file loaded read-only into every chat.",
+    "category": "Config",
+    "technologyId": "aider",
+    "examples": [
+      {
+        "command": "aider --read CONVENTIONS.md",
+        "description": "Load conventions for this session"
+      },
+      {
+        "command": "/read-only CONVENTIONS.md",
+        "description": "Add them mid-chat"
+      },
+      {
+        "command": "read: [CONVENTIONS.md, docs/style.md]",
+        "description": "Always load them via .aider.conf.yml"
+      }
+    ],
+    "notes": [
+      "Load conventions read-only so they are cached when prompt caching is enabled",
+      "Community examples: github.com/Aider-AI/conventions"
+    ],
+    "relatedCommands": [
+      "aider-read-only",
+      "aider-conf-yml"
+    ]
+  },
+  {
+    "id": "aider-aiderignore",
+    "name": ".aiderignore",
+    "description": "Hide parts of a large repo from aider using .gitignore syntax.",
+    "category": "Config",
+    "technologyId": "aider",
+    "flags": [
+      {
+        "flag": "--aiderignore <file>",
+        "description": "Ignore file to use (default: .aiderignore in git root)"
+      },
+      {
+        "flag": "--subtree-only",
+        "description": "Ignore the repo outside the current directory"
+      },
+      {
+        "flag": "--add-gitignore-files",
+        "description": "Allow files listed in .gitignore to be added to the chat"
+      }
+    ],
+    "examples": [
+      {
+        "command": "printf '/*\\n!frontend/\\n!frontend/**\\n' > .aiderignore",
+        "description": "Ignore everything except frontend/"
+      },
+      {
+        "command": "aider --aiderignore .aiderignore.backend",
+        "description": "Use a different ignore file"
+      },
+      {
+        "command": "cd services/api && aider --subtree-only",
+        "description": "Only consider the current subtree"
+      }
+    ],
+    "relatedCommands": [
+      "aider-start",
+      "aider-git-flags"
+    ]
+  }
+]

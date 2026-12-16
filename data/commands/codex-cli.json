@@ -1,0 +1,1736 @@
+[
+  {
+    "id": "codex-cli-install",
+    "name": "Install Codex CLI",
+    "description": "Install or update the codex binary with the standalone installer, npm or Homebrew.",
+    "category": "Install & Setup",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "curl -fsSL https://chatgpt.com/codex/install.sh | sh",
+        "description": "Install or update on macOS/Linux with the standalone installer"
+      },
+      {
+        "command": "npm install -g @openai/codex",
+        "description": "Install or update with npm"
+      },
+      {
+        "command": "brew install --cask codex",
+        "description": "Install with Homebrew"
+      },
+      {
+        "command": "brew upgrade --cask codex",
+        "description": "Update a Homebrew install"
+      },
+      {
+        "command": "powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"",
+        "description": "Install or update on Windows (run in a new PowerShell window)"
+      },
+      {
+        "command": "codex --version",
+        "description": "Print the installed version"
+      }
+    ],
+    "notes": [
+      "The npm package is @openai/codex; the command it installs is codex",
+      "Re-running the install script or npm install -g updates to the latest release; codex update self-updates when the install method supports it",
+      "Run codex in a project directory and choose Sign in with ChatGPT on first launch"
+    ],
+    "relatedCommands": [
+      "codex-cli-login",
+      "codex-cli-update",
+      "codex-cli-doctor"
+    ]
+  },
+  {
+    "id": "codex-cli-login",
+    "name": "codex login",
+    "description": "Sign in with your ChatGPT account (browser OAuth), an API key or an access token.",
+    "category": "Install & Setup",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--with-api-key",
+        "description": "Read an OpenAI API key from stdin (usage-based billing)"
+      },
+      {
+        "flag": "--with-access-token",
+        "description": "Read a Codex access token from stdin"
+      },
+      {
+        "flag": "--device-auth",
+        "description": "Use the OAuth device code flow instead of opening a browser"
+      },
+      {
+        "flag": "status",
+        "description": "Subcommand: print the active auth mode; exits 0 when credentials exist"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex login",
+        "description": "Open the browser to sign in with ChatGPT"
+      },
+      {
+        "command": "codex login --device-auth",
+        "description": "Sign in with a device code on a headless or remote machine"
+      },
+      {
+        "command": "printenv OPENAI_API_KEY | codex login --with-api-key",
+        "description": "Sign in with an API key read from stdin"
+      },
+      {
+        "command": "codex login status",
+        "description": "Show the active auth mode (exit code 0 when logged in)"
+      },
+      {
+        "command": "codex logout",
+        "description": "Remove saved ChatGPT and API key credentials"
+      }
+    ],
+    "notes": [
+      "ChatGPT sign-in uses your plan's Codex limits; an API key bills your OpenAI Platform account at API rates and some cloud features are unavailable",
+      "Credentials are cached in ~/.codex/auth.json or the OS keyring (cli_auth_credentials_store); treat auth.json like a password",
+      "For CI, prefer setting CODEX_API_KEY only for the codex exec invocation that needs it",
+      "Device code login (beta) must be enabled in your ChatGPT security or workspace settings"
+    ],
+    "relatedCommands": [
+      "codex-cli-exec",
+      "codex-cli-doctor"
+    ]
+  },
+  {
+    "id": "codex-cli-update",
+    "name": "codex update",
+    "description": "Check for and install the latest Codex CLI release when the install method supports self-update.",
+    "category": "Install & Setup",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "codex update",
+        "description": "Update to the latest release"
+      },
+      {
+        "command": "codex --version",
+        "description": "Confirm the new version"
+      }
+    ],
+    "notes": [
+      "If self-update is not supported, re-run your install method (npm install -g @openai/codex, brew upgrade --cask codex or the install script)"
+    ],
+    "relatedCommands": [
+      "codex-cli-install",
+      "codex-cli-doctor"
+    ]
+  },
+  {
+    "id": "codex-cli-doctor",
+    "name": "codex doctor",
+    "description": "Diagnose the local install, config, auth, network, Git, terminal and session health.",
+    "category": "Install & Setup",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--json",
+        "description": "Emit a redacted machine-readable report"
+      },
+      {
+        "flag": "--network-only",
+        "description": "Only run config, network, provider HTTP and WebSocket checks"
+      },
+      {
+        "flag": "--summary",
+        "description": "Only show grouped check rows and the final count"
+      },
+      {
+        "flag": "--all",
+        "description": "Expand long lists in detailed output"
+      },
+      {
+        "flag": "--ascii",
+        "description": "Use ASCII status labels and separators"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex doctor",
+        "description": "Run all checks with detailed output"
+      },
+      {
+        "command": "codex doctor --summary",
+        "description": "Show only grouped results and the final count"
+      },
+      {
+        "command": "codex doctor --json > codex-doctor.json",
+        "description": "Save a redacted machine-readable report for a support issue"
+      }
+    ],
+    "relatedCommands": [
+      "codex-cli-install",
+      "codex-cli-login"
+    ]
+  },
+  {
+    "id": "codex-cli-completion",
+    "name": "codex completion",
+    "description": "Print a shell completion script for bash, zsh, fish, elvish or PowerShell.",
+    "category": "Install & Setup",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "eval \"$(codex completion zsh)\"",
+        "description": "Load zsh completions (add to ~/.zshrc)"
+      },
+      {
+        "command": "codex completion zsh > \"${fpath[1]}/_codex\"",
+        "description": "Install zsh completions to a file on $fpath"
+      },
+      {
+        "command": "codex completion fish > ~/.config/fish/completions/codex.fish",
+        "description": "Install fish completions"
+      }
+    ],
+    "notes": [
+      "Defaults to bash when no shell is given",
+      "If zsh reports command not found: compdef, run autoload -Uz compinit && compinit first"
+    ]
+  },
+  {
+    "id": "codex-cli-start",
+    "name": "codex",
+    "description": "Start the interactive terminal UI, optionally with a first prompt.",
+    "category": "Sessions",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "-m, --model <MODEL>",
+        "description": "Model to use for this session"
+      },
+      {
+        "flag": "-i, --image <FILE>...",
+        "description": "Attach image(s) to the first prompt; repeat or comma-separate"
+      },
+      {
+        "flag": "-C, --cd <DIR>",
+        "description": "Working root for the agent"
+      },
+      {
+        "flag": "--add-dir <DIR>",
+        "description": "Extra directory Codex may write to (repeatable)"
+      },
+      {
+        "flag": "--search",
+        "description": "Live web search instead of the default cached results"
+      },
+      {
+        "flag": "--worktree",
+        "description": "Run in a new managed Git worktree"
+      },
+      {
+        "flag": "-p, --profile <NAME>",
+        "description": "Layer ~/.codex/<NAME>.config.toml over your config"
+      },
+      {
+        "flag": "--oss",
+        "description": "Use a local open-source model provider (LM Studio or Ollama)"
+      },
+      {
+        "flag": "--local-provider <lmstudio|ollama>",
+        "description": "Pick the local provider used with --oss"
+      },
+      {
+        "flag": "--no-alt-screen",
+        "description": "Inline mode that keeps terminal scrollback"
+      },
+      {
+        "flag": "--cloud",
+        "description": "Open the session on Codex Cloud"
+      },
+      {
+        "flag": "--env <ENV_ID>",
+        "description": "Saved Cloud environment to use with --cloud"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex",
+        "description": "Open the TUI in the current repository"
+      },
+      {
+        "command": "codex \"explain this codebase\"",
+        "description": "Start a session with a first prompt"
+      },
+      {
+        "command": "codex -C services/api \"add input validation to the signup handler\"",
+        "description": "Use another directory as the working root"
+      },
+      {
+        "command": "codex -i screenshot.png \"why does this layout break on mobile?\"",
+        "description": "Attach an image to the first prompt"
+      },
+      {
+        "command": "codex --search \"upgrade to the latest Next.js and fix breaking changes\"",
+        "description": "Enable live web search for this run"
+      },
+      {
+        "command": "codex --worktree \"try a different caching approach\"",
+        "description": "Start in a new managed Git worktree"
+      }
+    ],
+    "notes": [
+      "Create a Git checkpoint before a task so you can revert Codex's changes",
+      "You can also paste an image into the composer instead of using -i"
+    ],
+    "relatedCommands": [
+      "codex-cli-model",
+      "codex-cli-resume",
+      "codex-cli-exec",
+      "codex-cli-sandbox",
+      "codex-cli-approval"
+    ]
+  },
+  {
+    "id": "codex-cli-model",
+    "name": "codex --model",
+    "description": "Pick the model and reasoning effort for a session or a single run.",
+    "category": "Sessions",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "-m, --model <MODEL>",
+        "description": "Override the model set in config.toml"
+      },
+      {
+        "flag": "-c model_reasoning_effort=<level>",
+        "description": "Reasoning effort, e.g. low, medium, high, xhigh; available levels depend on the model"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex -m gpt-6.2-sol",
+        "description": "Start the TUI with a specific model"
+      },
+      {
+        "command": "codex exec -m gpt-6.2-sol \"review the current changes\"",
+        "description": "Choose the model for a non-interactive run"
+      },
+      {
+        "command": "codex -c model_reasoning_effort=\"high\" \"find the race condition in the job queue\"",
+        "description": "Raise reasoning effort for one run"
+      },
+      {
+        "command": "/model --reasoning=high",
+        "description": "Inside a session: keep the model, change its reasoning effort"
+      }
+    ],
+    "notes": [
+      "Set defaults in ~/.codex/config.toml with model = \"...\" and model_reasoning_effort = \"medium\"",
+      "Which models appear depends on your plan or workspace; /model shows the ones you can use"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-model",
+      "codex-cli-config"
+    ]
+  },
+  {
+    "id": "codex-cli-resume",
+    "name": "codex resume",
+    "description": "Reopen a saved interactive session from a picker, by ID/name or the most recent one.",
+    "category": "Sessions",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--last",
+        "description": "Continue the most recent session in this directory"
+      },
+      {
+        "flag": "--all",
+        "description": "Show sessions from all directories"
+      },
+      {
+        "flag": "--include-non-interactive",
+        "description": "Also list codex exec sessions"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex resume",
+        "description": "Pick a session from the current directory"
+      },
+      {
+        "command": "codex resume --last",
+        "description": "Continue the most recent session without the picker"
+      },
+      {
+        "command": "codex resume --all",
+        "description": "Pick from sessions in all directories"
+      },
+      {
+        "command": "codex resume 7f9f9a2e-1b3c-4c7a-9b0e-2d3f4a5b6c7d \"now add tests\"",
+        "description": "Resume a session by ID and send a prompt"
+      }
+    ],
+    "notes": [
+      "The session argument accepts a UUID or a session name (set with /rename)",
+      "Model and sandbox overrides work with resume, --worktree does not"
+    ],
+    "relatedCommands": [
+      "codex-cli-fork",
+      "codex-cli-exec-resume",
+      "codex-cli-slash-resume"
+    ]
+  },
+  {
+    "id": "codex-cli-fork",
+    "name": "codex fork",
+    "description": "Copy a saved session into a new chat so you can try another approach without touching the original.",
+    "category": "Sessions",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--last",
+        "description": "Fork the most recent session"
+      },
+      {
+        "flag": "--all",
+        "description": "Show sessions from all directories"
+      },
+      {
+        "flag": "--worktree",
+        "description": "Fork into a managed Git worktree (needs an explicit session ID)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex fork",
+        "description": "Pick a session to fork"
+      },
+      {
+        "command": "codex fork --last",
+        "description": "Fork the most recent session in this directory"
+      },
+      {
+        "command": "codex fork --last --all",
+        "description": "Fork the most recent session in any directory"
+      },
+      {
+        "command": "codex fork 7f9f9a2e-1b3c-4c7a-9b0e-2d3f4a5b6c7d --worktree",
+        "description": "Fork a session into a new managed Git worktree"
+      }
+    ],
+    "relatedCommands": [
+      "codex-cli-resume",
+      "codex-cli-slash-resume"
+    ]
+  },
+  {
+    "id": "codex-cli-agents",
+    "name": "codex agents",
+    "description": "Open the agent command center to browse chats and switch between agents.",
+    "category": "Sessions",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--remote <ADDR>",
+        "description": "Remote app server (ws://, wss:// or unix://)"
+      },
+      {
+        "flag": "-C, --cd <DIR>",
+        "description": "Directory for new tasks on a remote server"
+      },
+      {
+        "flag": "--cloud",
+        "description": "Open new sessions on Codex Cloud"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex agents",
+        "description": "Browse and switch sessions on the local background server"
+      },
+      {
+        "command": "codex agents --remote wss://devbox.example.com:4500",
+        "description": "Connect the command center to a remote app server"
+      }
+    ],
+    "notes": [
+      "Same as typing /agents in a session; press / or F3 to search chats"
+    ],
+    "relatedCommands": [
+      "codex-cli-resume",
+      "codex-cli-fork"
+    ]
+  },
+  {
+    "id": "codex-cli-archive",
+    "name": "codex archive",
+    "description": "Hide a saved session from the picker, restore it, or delete it permanently.",
+    "category": "Sessions",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--force",
+        "description": "codex delete only: skip the prompt (session must be a UUID)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex archive release-prep",
+        "description": "Archive a session by name or ID"
+      },
+      {
+        "command": "codex unarchive release-prep",
+        "description": "Restore an archived session"
+      },
+      {
+        "command": "codex delete 7f9f9a2e-1b3c-4c7a-9b0e-2d3f4a5b6c7d",
+        "description": "Permanently delete a session (asks to confirm)"
+      }
+    ],
+    "notes": [
+      "Archiving also archives subagent sessions the chat spawned",
+      "WARNING: codex delete removes the transcript for good; archive instead if you may need it"
+    ],
+    "relatedCommands": [
+      "codex-cli-resume"
+    ]
+  },
+  {
+    "id": "codex-cli-exec",
+    "name": "codex exec",
+    "description": "Run Codex non-interactively for scripts and CI; the final message goes to stdout.",
+    "category": "Headless & Scripting",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--json",
+        "description": "Print events to stdout as JSONL"
+      },
+      {
+        "flag": "-o, --output-last-message <FILE>",
+        "description": "Write the final agent message to a file"
+      },
+      {
+        "flag": "--output-schema <FILE>",
+        "description": "JSON Schema for the final response"
+      },
+      {
+        "flag": "-s, --sandbox <MODE>",
+        "description": "read-only (default for exec), workspace-write or danger-full-access"
+      },
+      {
+        "flag": "--ephemeral",
+        "description": "Don't persist session files to disk"
+      },
+      {
+        "flag": "--skip-git-repo-check",
+        "description": "Allow running outside a Git repository"
+      },
+      {
+        "flag": "--trust",
+        "description": "Save trust for this project so project config and MCP servers load"
+      },
+      {
+        "flag": "--ignore-user-config",
+        "description": "Don't load ~/.codex/config.toml (auth still works)"
+      },
+      {
+        "flag": "--ignore-rules",
+        "description": "Skip user and project execpolicy .rules files"
+      },
+      {
+        "flag": "--approve-for-me",
+        "description": "Route approval requests through automatic review in workspace-write"
+      },
+      {
+        "flag": "--color <always|never|auto>",
+        "description": "Color output setting"
+      },
+      {
+        "flag": "-m, --model <MODEL>",
+        "description": "Model for this run"
+      },
+      {
+        "flag": "-i, --image <FILE>...",
+        "description": "Attach images to the prompt"
+      },
+      {
+        "flag": "--worktree",
+        "description": "Run in a new managed Git worktree"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex exec \"summarize the repository structure and list the top 5 risky areas\"",
+        "description": "One-shot task; progress on stderr, answer on stdout"
+      },
+      {
+        "command": "codex exec --sandbox workspace-write \"fix the failing test in tests/api\"",
+        "description": "Allow edits inside the workspace"
+      },
+      {
+        "command": "git diff | codex exec \"write a commit message for this diff\"",
+        "description": "Pipe context in; it is appended to the prompt"
+      },
+      {
+        "command": "cat task.md | codex exec -",
+        "description": "Read the whole prompt from stdin"
+      },
+      {
+        "command": "codex exec --json \"summarize the repo structure\" | jq",
+        "description": "Stream JSONL events"
+      },
+      {
+        "command": "codex exec \"Extract project metadata\" --output-schema ./schema.json -o ./metadata.json",
+        "description": "Force a JSON Schema-shaped final answer and save it"
+      },
+      {
+        "command": "CODEX_API_KEY=<api-key> codex exec --ephemeral \"triage open bug reports\"",
+        "description": "Use an API key for one CI run without saving session files"
+      }
+    ],
+    "notes": [
+      "Short alias: codex e",
+      "--full-auto was removed; use --sandbox workspace-write or --approve-for-me in scripts",
+      "Project .codex/ config and project MCP servers load only for trusted projects; pass --trust once to save trust",
+      "Don't export OPENAI_API_KEY or CODEX_API_KEY job-wide in CI jobs that run repository code; for GitHub Actions use the Codex GitHub Action"
+    ],
+    "relatedCommands": [
+      "codex-cli-exec-resume",
+      "codex-cli-review",
+      "codex-cli-sandbox",
+      "codex-cli-login"
+    ]
+  },
+  {
+    "id": "codex-cli-exec-resume",
+    "name": "codex exec resume",
+    "description": "Continue a previous non-interactive run with a follow-up prompt.",
+    "category": "Headless & Scripting",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--last",
+        "description": "Resume the newest recorded session"
+      },
+      {
+        "flag": "--all",
+        "description": "Search sessions in all directories"
+      },
+      {
+        "flag": "-i, --image <FILE>",
+        "description": "Attach images to the follow-up prompt"
+      },
+      {
+        "flag": "--json",
+        "description": "Print events as JSONL"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex exec resume --last \"fix the race conditions you found\"",
+        "description": "Continue the most recent run in this directory"
+      },
+      {
+        "command": "codex exec resume 7f9f9a2e-1b3c-4c7a-9b0e-2d3f4a5b6c7d \"now add tests\"",
+        "description": "Continue a specific session"
+      },
+      {
+        "command": "codex exec fork 7f9f9a2e-1b3c-4c7a-9b0e-2d3f4a5b6c7d \"try an alternative approach\"",
+        "description": "Fork a saved session into a new non-interactive run"
+      }
+    ],
+    "notes": [
+      "The resumed run reuses the session's working directory and sandbox; put -C, --sandbox or --add-dir before resume to override"
+    ],
+    "relatedCommands": [
+      "codex-cli-exec",
+      "codex-cli-resume"
+    ]
+  },
+  {
+    "id": "codex-cli-review",
+    "name": "codex review",
+    "description": "Run a non-interactive code review of uncommitted changes, a branch diff or a commit.",
+    "category": "Headless & Scripting",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--uncommitted",
+        "description": "Review staged, unstaged and untracked changes"
+      },
+      {
+        "flag": "--base <BRANCH>",
+        "description": "Review changes against a base branch"
+      },
+      {
+        "flag": "--commit <SHA>",
+        "description": "Review the changes introduced by a commit"
+      },
+      {
+        "flag": "--title <TITLE>",
+        "description": "Commit title to show in the summary (only with --commit)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex review --uncommitted",
+        "description": "Review staged, unstaged and untracked changes"
+      },
+      {
+        "command": "codex review --base main",
+        "description": "Review the current branch against main"
+      },
+      {
+        "command": "codex review --commit HEAD~1 --title \"Add rate limiting\"",
+        "description": "Review the changes from one commit"
+      },
+      {
+        "command": "codex review \"focus on SQL injection and missing auth checks\"",
+        "description": "Review with custom instructions"
+      },
+      {
+        "command": "codex exec review --base main --json",
+        "description": "Run the review through exec to get JSONL output"
+      }
+    ],
+    "notes": [
+      "Pick one target: --uncommitted, --base, --commit or a custom prompt; they conflict with each other",
+      "The review does not modify your working tree"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-review",
+      "codex-cli-exec"
+    ]
+  },
+  {
+    "id": "codex-cli-sandbox",
+    "name": "codex --sandbox",
+    "description": "Choose what model-generated shell commands may touch: read-only, workspace-write or full access.",
+    "category": "Permissions & Sandbox",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "read-only",
+        "description": "Read files and run commands without writes"
+      },
+      {
+        "flag": "workspace-write",
+        "description": "Edit files and run commands inside the workspace and --add-dir roots"
+      },
+      {
+        "flag": "danger-full-access",
+        "description": "No sandbox restrictions on commands"
+      },
+      {
+        "flag": "--add-dir <DIR>",
+        "description": "Extra writable directory (prefer this over danger-full-access)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex --sandbox workspace-write --ask-for-approval on-request",
+        "description": "Auto preset: edit and run commands in the workspace, ask for anything beyond"
+      },
+      {
+        "command": "codex --sandbox read-only --ask-for-approval on-request",
+        "description": "Read-only: review and explain without edits"
+      },
+      {
+        "command": "codex exec --sandbox read-only --ask-for-approval never \"audit the auth flow\"",
+        "description": "Read-only CI run that never prompts"
+      },
+      {
+        "command": "codex --add-dir ../shared-lib \"update both packages\"",
+        "description": "Grant write access to one more directory"
+      }
+    ],
+    "notes": [
+      "Set a default with sandbox_mode = \"workspace-write\" in ~/.codex/config.toml",
+      "WARNING: danger-full-access lets commands write anywhere and reach the network; use only in an isolated VM or container"
+    ],
+    "relatedCommands": [
+      "codex-cli-approval",
+      "codex-cli-approve-for-me",
+      "codex-cli-yolo",
+      "codex-cli-slash-permissions"
+    ]
+  },
+  {
+    "id": "codex-cli-approval",
+    "name": "codex --ask-for-approval",
+    "description": "Set when Codex must stop and ask before running a command (-a on-request or never).",
+    "category": "Permissions & Sandbox",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "on-request",
+        "description": "The model decides when to ask for approval (interactive default)"
+      },
+      {
+        "flag": "never",
+        "description": "Never ask; pair with a read-only or workspace-write sandbox"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex -a on-request",
+        "description": "The model asks when it needs to go beyond the sandbox"
+      },
+      {
+        "command": "codex -a never \"Summarize the current instructions.\"",
+        "description": "Never prompt; failures go straight back to the model"
+      }
+    ],
+    "notes": [
+      "approval_policy = \"untrusted\" is no longer supported and on-failure is deprecated; use on-request or never",
+      "Admins can restrict allowed values in requirements.toml"
+    ],
+    "relatedCommands": [
+      "codex-cli-sandbox",
+      "codex-cli-approve-for-me",
+      "codex-cli-yolo"
+    ]
+  },
+  {
+    "id": "codex-cli-approve-for-me",
+    "name": "codex --approve-for-me",
+    "description": "Let an automatic reviewer approve or deny eligible requests, using on-request approvals in the workspace-write sandbox.",
+    "category": "Permissions & Sandbox",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--not-so-yolo",
+        "description": "Alias of --approve-for-me"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex --approve-for-me \"upgrade the test dependencies and fix failures\"",
+        "description": "Interactive run with auto-review of approval requests"
+      },
+      {
+        "command": "codex exec --approve-for-me \"run the migration script and fix errors\"",
+        "description": "Replacement for the removed --full-auto in scripts"
+      }
+    ],
+    "notes": [
+      "Conflicts with --sandbox and --yolo; the interactive CLI also rejects --ask-for-approval with it",
+      "If the reviewer denies something you want, run /approve to retry it once",
+      "Auto-review makes extra model calls, so it adds to usage",
+      "Persistent equivalent: approvals_reviewer = \"auto_review\" in config.toml"
+    ],
+    "relatedCommands": [
+      "codex-cli-sandbox",
+      "codex-cli-approval",
+      "codex-cli-yolo"
+    ]
+  },
+  {
+    "id": "codex-cli-yolo",
+    "name": "codex --yolo",
+    "description": "Run every command with no approvals and no sandbox (--dangerously-bypass-approvals-and-sandbox).",
+    "category": "Permissions & Sandbox",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--dangerously-bypass-approvals-and-sandbox",
+        "description": "Full flag name"
+      },
+      {
+        "flag": "--yolo",
+        "description": "Short alias"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex --dangerously-bypass-approvals-and-sandbox",
+        "description": "Start a session with no sandbox and no prompts"
+      },
+      {
+        "command": "codex exec --yolo \"run the full test suite and fix failures\"",
+        "description": "Unattended run inside a disposable container"
+      }
+    ],
+    "notes": [
+      "WARNING: Codex can delete files, push code and reach the network without asking; only use inside an externally sandboxed VM or container",
+      "With --yolo, web search defaults to live results instead of the cache",
+      "Admins can block this with requirements.toml"
+    ],
+    "relatedCommands": [
+      "codex-cli-sandbox",
+      "codex-cli-approve-for-me"
+    ]
+  },
+  {
+    "id": "codex-cli-sandbox-run",
+    "name": "codex sandbox",
+    "description": "Run any command under the same sandbox policy Codex uses for its own commands.",
+    "category": "Permissions & Sandbox",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "-P, --permission-profile <NAME>",
+        "description": "Named permissions profile from your config"
+      },
+      {
+        "flag": "-C, --cd <DIR>",
+        "description": "Working directory for the command"
+      },
+      {
+        "flag": "--log-denials",
+        "description": "Capture macOS sandbox denials and print them after exit"
+      },
+      {
+        "flag": "--allow-unix-socket <PATH>",
+        "description": "Allow AF_UNIX sockets under this path (repeatable)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex sandbox -- npm test",
+        "description": "Run a command in the Codex sandbox"
+      },
+      {
+        "command": "codex sandbox --log-denials -- ./scripts/build.sh",
+        "description": "Print macOS sandbox denials after the command exits"
+      }
+    ],
+    "notes": [
+      "Useful for checking why a command fails inside Codex but works in your shell"
+    ],
+    "relatedCommands": [
+      "codex-cli-sandbox"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-model",
+    "name": "/model",
+    "description": "Switch the model and reasoning effort mid-session.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/model",
+        "description": "Open the model picker"
+      },
+      {
+        "command": "/model --reasoning=high",
+        "description": "Keep the model, raise reasoning effort"
+      },
+      {
+        "command": "/fast",
+        "description": "Toggle the model's Fast service tier, when available"
+      }
+    ],
+    "notes": [
+      "Run /status afterwards to confirm the active model",
+      "/fast only appears when the current model advertises a Fast tier"
+    ],
+    "relatedCommands": [
+      "codex-cli-model",
+      "codex-cli-slash-status"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-permissions",
+    "name": "/permissions",
+    "description": "Change what Codex may do without asking, e.g. switch between Auto and Read Only.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/permissions",
+        "description": "Open the approval preset picker"
+      },
+      {
+        "command": "/permissions :workspace --approval-policy=on-request --reviewer=user",
+        "description": "Select a permission profile and approval policy directly"
+      },
+      {
+        "command": "/approve",
+        "description": "Retry one action that automatic review denied"
+      }
+    ],
+    "notes": [
+      "Built-in profiles are :read-only, :workspace and :danger-full-access"
+    ],
+    "relatedCommands": [
+      "codex-cli-sandbox",
+      "codex-cli-approval",
+      "codex-cli-approve-for-me"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-review",
+    "name": "/review",
+    "description": "Ask Codex to review your working tree; /diff shows the raw Git diff including untracked files.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/review",
+        "description": "Review local changes"
+      },
+      {
+        "command": "/diff",
+        "description": "Show the Git diff, including untracked files"
+      }
+    ],
+    "notes": [
+      "Uses the session model unless review_model is set in config.toml"
+    ],
+    "relatedCommands": [
+      "codex-cli-review"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-compact",
+    "name": "/compact",
+    "description": "Summarize the conversation so far to free context window space.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/compact",
+        "description": "Compact a long chat"
+      },
+      {
+        "command": "/recap",
+        "description": "Get a summary without compacting context"
+      }
+    ],
+    "notes": [
+      "Check remaining context with /status"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-status",
+      "codex-cli-slash-new"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-init",
+    "name": "/init",
+    "description": "Generate an AGENTS.md scaffold in the current directory.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/init",
+        "description": "Create AGENTS.md, then edit and commit it"
+      }
+    ],
+    "relatedCommands": [
+      "codex-cli-agents-md"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-status",
+    "name": "/status",
+    "description": "Show the active model, approval policy, writable roots and token usage.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/status",
+        "description": "Inspect the session"
+      },
+      {
+        "command": "/usage weekly",
+        "description": "Show weekly ChatGPT token activity"
+      },
+      {
+        "command": "/debug-config",
+        "description": "Show config layers and policy requirements"
+      }
+    ],
+    "notes": [
+      "/status also shows the remote address and server version when connected remotely"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-model",
+      "codex-cli-config"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-new",
+    "name": "/new",
+    "description": "Start a fresh chat in the same CLI session; /clear also clears the terminal.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/new",
+        "description": "Start a new chat"
+      },
+      {
+        "command": "/new bug bash",
+        "description": "Start a new chat named bug bash"
+      },
+      {
+        "command": "/clear",
+        "description": "Clear the screen and start a new chat"
+      }
+    ],
+    "notes": [
+      "Ctrl+L only clears the terminal view and keeps the current chat"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-resume",
+      "codex-cli-slash-compact"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-resume",
+    "name": "/resume",
+    "description": "Resume a saved chat, fork the current one, or rename it.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/resume",
+        "description": "Pick a saved chat (Cwd, Repo or All scope)"
+      },
+      {
+        "command": "/fork",
+        "description": "Branch the current chat into a new one"
+      },
+      {
+        "command": "/rename auth-refactor",
+        "description": "Name the current chat so you can find it later"
+      }
+    ],
+    "notes": [
+      "Press Ctrl+T in the resume picker to preview a chat"
+    ],
+    "relatedCommands": [
+      "codex-cli-resume",
+      "codex-cli-fork",
+      "codex-cli-slash-new"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-plan",
+    "name": "/plan",
+    "description": "Switch to plan mode so Codex proposes a plan before writing code.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/plan Propose a migration plan for this service",
+        "description": "Enter plan mode with a first request"
+      },
+      {
+        "command": "/goal Finish the migration and keep tests green",
+        "description": "Set a persistent goal for a larger task"
+      },
+      {
+        "command": "/goal pause",
+        "description": "Pause the goal (also: edit, resume, clear)"
+      }
+    ],
+    "notes": [
+      "/plan is unavailable while Codex is already working",
+      "Goals are limited to 4,000 characters; point the goal at a file for longer specs"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-side"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-side",
+    "name": "/side",
+    "description": "Open a side chat for a quick question without disturbing the main chat (alias /btw).",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/side Check whether this plan has an obvious risk",
+        "description": "Ask a focused side question"
+      },
+      {
+        "command": "/btw what does this regex match?",
+        "description": "Same, using the alias"
+      }
+    ],
+    "notes": [
+      "Not available inside another side chat or during review mode"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-plan"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-mcp",
+    "name": "/mcp",
+    "description": "List the MCP servers and tools available in this session.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "/mcp",
+        "description": "List configured MCP tools"
+      },
+      {
+        "command": "/mcp verbose",
+        "description": "Include server diagnostics"
+      },
+      {
+        "command": "/mcp login figma",
+        "description": "Sign in to an OAuth MCP server from the session"
+      }
+    ],
+    "relatedCommands": [
+      "codex-cli-mcp-add",
+      "codex-cli-mcp-list"
+    ]
+  },
+  {
+    "id": "codex-cli-slash-more",
+    "name": "More slash commands",
+    "description": "Other built-in slash commands in the Codex TUI; type / to open the popup and filter.",
+    "category": "Slash Commands",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "/quit, /exit",
+        "description": "Exit the CLI"
+      },
+      {
+        "flag": "/mention <path>",
+        "description": "Attach a file or folder to the chat"
+      },
+      {
+        "flag": "/skills",
+        "description": "Browse and apply a skill"
+      },
+      {
+        "flag": "/plugins",
+        "description": "Browse, install and toggle plugins"
+      },
+      {
+        "flag": "/apps",
+        "description": "Insert an app (connector) as $app-slug"
+      },
+      {
+        "flag": "/hooks",
+        "description": "Inspect, trust or disable lifecycle hooks"
+      },
+      {
+        "flag": "/memories",
+        "description": "Turn memory use or generation on or off"
+      },
+      {
+        "flag": "/agents",
+        "description": "Open the agent command center"
+      },
+      {
+        "flag": "/subagents",
+        "description": "Switch to a subagent thread"
+      },
+      {
+        "flag": "/worktree",
+        "description": "Start or continue the chat in a managed Git worktree"
+      },
+      {
+        "flag": "/cd <path>, /pwd",
+        "description": "Change or show the working directory"
+      },
+      {
+        "flag": "/copy",
+        "description": "Copy a response, code block or quote"
+      },
+      {
+        "flag": "/export [file]",
+        "description": "Export the conversation as Markdown"
+      },
+      {
+        "flag": "/ps, /stop",
+        "description": "Show or stop background terminals"
+      },
+      {
+        "flag": "/import",
+        "description": "Import Claude Code or Cursor setup, projects and chats"
+      },
+      {
+        "flag": "/config",
+        "description": "Search and change terminal preferences"
+      },
+      {
+        "flag": "/keymap",
+        "description": "Remap TUI shortcuts"
+      },
+      {
+        "flag": "/vim",
+        "description": "Toggle Vim mode in the composer"
+      },
+      {
+        "flag": "/theme",
+        "description": "Choose a syntax-highlighting theme"
+      },
+      {
+        "flag": "/statusline, /title",
+        "description": "Configure footer and terminal title items"
+      },
+      {
+        "flag": "/experimental",
+        "description": "Toggle experimental features"
+      },
+      {
+        "flag": "/feedback",
+        "description": "Send feedback or save a diagnostic ZIP"
+      },
+      {
+        "flag": "/logout",
+        "description": "Sign out"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/mention src/lib/api.ts",
+        "description": "Attach a file to the chat"
+      },
+      {
+        "command": "/export session.md",
+        "description": "Export the conversation as Markdown"
+      },
+      {
+        "command": "/cd ../other-repo",
+        "description": "Continue the idle chat in another directory"
+      }
+    ],
+    "notes": [
+      "While a turn is running, type a slash command and press Tab to queue it for the next turn"
+    ],
+    "relatedCommands": [
+      "codex-cli-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "codex-cli-keyboard-shortcuts",
+    "name": "Keyboard shortcuts",
+    "description": "Composer shortcuts and input prefixes in the interactive Codex TUI.",
+    "category": "Keyboard Shortcuts",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "@",
+        "description": "Search workspace files and add the path to the prompt"
+      },
+      {
+        "flag": "!<command>",
+        "description": "Run a local shell command"
+      },
+      {
+        "flag": "/",
+        "description": "Open the slash command popup; Tab completes arguments"
+      },
+      {
+        "flag": "$app-slug",
+        "description": "Mention an app (connector); insert one with /apps"
+      },
+      {
+        "flag": "Enter (while working)",
+        "description": "Inject new instructions into the current turn"
+      },
+      {
+        "flag": "Tab (while working)",
+        "description": "Queue a follow-up prompt, slash command or shell command for the next turn"
+      },
+      {
+        "flag": "Esc Esc",
+        "description": "With an empty composer, edit the previous message and fork from that point"
+      },
+      {
+        "flag": "Ctrl+C",
+        "description": "Close the session (same as /exit)"
+      },
+      {
+        "flag": "Up / Down",
+        "description": "Restore draft history"
+      },
+      {
+        "flag": "Ctrl+R",
+        "description": "Search prompt history; Enter to use, Esc to cancel"
+      },
+      {
+        "flag": "Ctrl+O",
+        "description": "Copy the latest completed response"
+      },
+      {
+        "flag": "Ctrl+G",
+        "description": "Open the prompt in $VISUAL / $EDITOR"
+      },
+      {
+        "flag": "Ctrl+L",
+        "description": "Clear the terminal view but keep the chat"
+      },
+      {
+        "flag": "Alt+R",
+        "description": "Toggle raw scrollback mode"
+      },
+      {
+        "flag": "F8",
+        "description": "Start or stop voice, when supported"
+      }
+    ],
+    "examples": [
+      {
+        "command": "@src/server/routes.ts",
+        "description": "Type @ to fuzzy-find a file and insert its path"
+      },
+      {
+        "command": "!git status",
+        "description": "Run a shell command under the current sandbox and approval settings"
+      }
+    ],
+    "notes": [
+      "Remap bindings with /keymap or the [tui.keymap] tables in config.toml"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-more"
+    ]
+  },
+  {
+    "id": "codex-cli-config",
+    "name": "~/.codex/config.toml",
+    "description": "User-level defaults for model, approvals, sandbox, MCP servers and TUI settings.",
+    "category": "Config & Memory",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "-c, --config <key=value>",
+        "description": "Override any config key for one run (dotted paths for nested keys)"
+      },
+      {
+        "flag": "--enable / --disable <FEATURE>",
+        "description": "Force a feature flag on or off for one run"
+      },
+      {
+        "flag": "--strict-config",
+        "description": "Error on unrecognized config fields"
+      },
+      {
+        "flag": "web_search",
+        "description": "\"cached\" (default), \"indexed\", \"live\" or \"disabled\""
+      },
+      {
+        "flag": "CODEX_HOME",
+        "description": "Env var that moves ~/.codex (config, auth, sessions)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "$EDITOR ~/.codex/config.toml",
+        "description": "Edit your user config (e.g. model, model_reasoning_effort, approval_policy, sandbox_mode)"
+      },
+      {
+        "command": "codex -c model_reasoning_effort=\"high\" -c sandbox_workspace_write.network_access=true",
+        "description": "One-off overrides with dotted keys (values parse as TOML)"
+      },
+      {
+        "command": "codex --strict-config",
+        "description": "Fail if config.toml contains keys this version doesn't know"
+      }
+    ],
+    "notes": [
+      "Common keys: model = \"gpt-6.2-sol\", model_reasoning_effort = \"medium\", approval_policy = \"on-request\", sandbox_mode = \"workspace-write\"",
+      "Precedence: CLI flags and -c > project .codex/config.toml (trusted projects only) > --profile file > ~/.codex/config.toml > /etc/codex/config.toml",
+      "Codex 0.177's --help labels -c as deprecated and recommends dedicated flags or config.toml; the docs still use it for one-off overrides",
+      "Run /debug-config to see which layer set a value"
+    ],
+    "relatedCommands": [
+      "codex-cli-profile",
+      "codex-cli-agents-md",
+      "codex-cli-features"
+    ]
+  },
+  {
+    "id": "codex-cli-profile",
+    "name": "codex --profile",
+    "description": "Layer a named config file (~/.codex/<name>.config.toml) on top of your base config.",
+    "category": "Config & Memory",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "-p, --profile <NAME>",
+        "description": "Profile file name without .config.toml"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex --profile deep-review",
+        "description": "Start the TUI with the deep-review profile"
+      },
+      {
+        "command": "codex exec -p ci \"run the linters and summarize\"",
+        "description": "Use a profile for a scripted run"
+      }
+    ],
+    "notes": [
+      "Since Codex 0.134, profiles are separate files with top-level keys; [profiles.<name>] tables in config.toml and the profile = selector are no longer read",
+      "Profile names can use letters, numbers, hyphens and underscores"
+    ],
+    "relatedCommands": [
+      "codex-cli-config"
+    ]
+  },
+  {
+    "id": "codex-cli-agents-md",
+    "name": "AGENTS.md",
+    "description": "Markdown instructions Codex reads before every task, from global and project scopes.",
+    "category": "Config & Memory",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "mkdir -p ~/.codex && $EDITOR ~/.codex/AGENTS.md",
+        "description": "Create global instructions for every repo"
+      },
+      {
+        "command": "codex --ask-for-approval never \"Summarize the current instructions.\"",
+        "description": "Check which instructions Codex loaded"
+      },
+      {
+        "command": "codex --cd services/payments \"List the instruction sources you loaded.\"",
+        "description": "Verify nested overrides in a subdirectory"
+      }
+    ],
+    "notes": [
+      "Load order: ~/.codex/AGENTS.override.md or AGENTS.md, then one file per directory from the Git root down to the cwd (AGENTS.override.md wins over AGENTS.md)",
+      "Files closer to the working directory appear later and take priority",
+      "Combined size is capped by project_doc_max_bytes (32 KiB default); project_doc_fallback_filenames adds other file names",
+      "Generate a starter file with /init"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-init",
+      "codex-cli-config"
+    ]
+  },
+  {
+    "id": "codex-cli-features",
+    "name": "codex features",
+    "description": "List feature flags and turn them on or off persistently in config.toml.",
+    "category": "Config & Memory",
+    "technologyId": "codex-cli",
+    "examples": [
+      {
+        "command": "codex features list",
+        "description": "Show known features with their stage and state"
+      },
+      {
+        "command": "codex features enable memories",
+        "description": "Enable a feature for future sessions"
+      },
+      {
+        "command": "codex features disable memories",
+        "description": "Disable it again"
+      }
+    ],
+    "notes": [
+      "For a single run use --enable <FEATURE> or --disable <FEATURE>; inside the TUI use /experimental",
+      "codex features doesn't accept --profile"
+    ],
+    "relatedCommands": [
+      "codex-cli-config"
+    ]
+  },
+  {
+    "id": "codex-cli-mcp-add",
+    "name": "codex mcp add",
+    "description": "Register a stdio or streamable HTTP MCP server in ~/.codex/config.toml.",
+    "category": "MCP",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "-- <COMMAND>...",
+        "description": "Command that launches a stdio server"
+      },
+      {
+        "flag": "--url <URL>",
+        "description": "Streamable HTTP server URL"
+      },
+      {
+        "flag": "--env <KEY=VALUE>",
+        "description": "Environment variable for stdio servers (repeatable)"
+      },
+      {
+        "flag": "--bearer-token-env-var <ENV_VAR>",
+        "description": "Env var holding a bearer token (HTTP only)"
+      },
+      {
+        "flag": "--oauth-client-id <ID>",
+        "description": "Pre-registered OAuth client ID"
+      },
+      {
+        "flag": "--oauth-client-secret <SECRET>",
+        "description": "OAuth client secret for that client"
+      },
+      {
+        "flag": "--oauth-resource <RESOURCE>",
+        "description": "OAuth resource parameter for login"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex mcp add context7 -- npx -y @upstash/context7-mcp",
+        "description": "Add a stdio server"
+      },
+      {
+        "command": "codex mcp add myserver --env API_KEY=$MY_API_KEY -- node ./mcp/server.js",
+        "description": "Add a stdio server with environment variables"
+      },
+      {
+        "command": "codex mcp add figma --url https://mcp.figma.com/mcp",
+        "description": "Add a streamable HTTP server"
+      },
+      {
+        "command": "codex mcp add internal --url https://mcp.example.com --bearer-token-env-var MCP_TOKEN",
+        "description": "HTTP server with a bearer token from an env var"
+      }
+    ],
+    "notes": [
+      "Servers are stored as [mcp_servers.<name>] tables; edit config.toml directly for options like enabled or required",
+      "With required = true, codex exec exits with an error if the server fails to start"
+    ],
+    "relatedCommands": [
+      "codex-cli-mcp-list",
+      "codex-cli-mcp-login",
+      "codex-cli-slash-mcp"
+    ]
+  },
+  {
+    "id": "codex-cli-mcp-list",
+    "name": "codex mcp list",
+    "description": "List, inspect or remove configured MCP servers.",
+    "category": "MCP",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--json",
+        "description": "Machine-readable output (list and get)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex mcp list",
+        "description": "List configured servers"
+      },
+      {
+        "command": "codex mcp get context7 --json",
+        "description": "Show one server's raw config"
+      },
+      {
+        "command": "codex mcp remove context7",
+        "description": "Delete a server definition"
+      }
+    ],
+    "relatedCommands": [
+      "codex-cli-mcp-add",
+      "codex-cli-mcp-login"
+    ]
+  },
+  {
+    "id": "codex-cli-mcp-login",
+    "name": "codex mcp login",
+    "description": "Authenticate to, or sign out of, an OAuth-enabled streamable HTTP MCP server.",
+    "category": "MCP",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "--no-browser",
+        "description": "Print the authorization URL instead of opening a browser"
+      },
+      {
+        "flag": "--scopes <SCOPE,SCOPE>",
+        "description": "Comma-separated OAuth scopes"
+      },
+      {
+        "flag": "--oauth-client-registration <auto|cimd|dcr>",
+        "description": "Client registration strategy for this login"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex mcp login figma",
+        "description": "Sign in via the browser"
+      },
+      {
+        "command": "codex mcp login figma --no-browser",
+        "description": "Print the URL; paste the redirect URL back (headless)"
+      },
+      {
+        "command": "codex mcp login figma --scopes read,write",
+        "description": "Request specific OAuth scopes"
+      },
+      {
+        "command": "codex mcp logout figma",
+        "description": "Remove stored OAuth credentials"
+      }
+    ],
+    "notes": [
+      "OAuth login and logout only work with streamable HTTP servers that support OAuth"
+    ],
+    "relatedCommands": [
+      "codex-cli-mcp-add",
+      "codex-cli-mcp-list"
+    ]
+  },
+  {
+    "id": "codex-cli-plugin",
+    "name": "codex plugin",
+    "description": "Install, list and remove plugins and manage plugin marketplaces.",
+    "category": "Plugins",
+    "technologyId": "codex-cli",
+    "flags": [
+      {
+        "flag": "add <PLUGIN[@MARKETPLACE]>",
+        "description": "Install a plugin; or pass PLUGIN with -m <MARKETPLACE>"
+      },
+      {
+        "flag": "list",
+        "description": "List plugins; --available --json includes uninstalled ones"
+      },
+      {
+        "flag": "remove",
+        "description": "Uninstall a plugin and its local cache"
+      },
+      {
+        "flag": "marketplace add|list|upgrade|remove",
+        "description": "Manage marketplace sources (owner/repo[@ref], Git URL or local dir)"
+      },
+      {
+        "flag": "--json",
+        "description": "Machine-readable output"
+      }
+    ],
+    "examples": [
+      {
+        "command": "codex plugin list",
+        "description": "List installed and available plugins"
+      },
+      {
+        "command": "codex plugin marketplace add owner/repo --ref main",
+        "description": "Add a Git marketplace (GitHub shorthand, pinned ref)"
+      },
+      {
+        "command": "codex plugin add my-plugin@my-marketplace",
+        "description": "Install a plugin from a marketplace"
+      },
+      {
+        "command": "codex plugin remove my-plugin@my-marketplace",
+        "description": "Uninstall a plugin"
+      },
+      {
+        "command": "codex plugin marketplace upgrade",
+        "description": "Refresh Git marketplace snapshots"
+      }
+    ],
+    "notes": [
+      "Inside the TUI, /plugins opens the plugin browser; Space toggles an installed plugin"
+    ],
+    "relatedCommands": [
+      "codex-cli-slash-more",
+      "codex-cli-mcp-add"
+    ]
+  }
+]

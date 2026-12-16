@@ -1,0 +1,1516 @@
+[
+  {
+    "id": "copilot-cli-install",
+    "name": "Install Copilot CLI",
+    "description": "Install the agentic copilot command with npm, Homebrew, WinGet or the install script.",
+    "category": "Install & Setup",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "npm install -g @github/copilot",
+        "description": "Install with npm on any platform (Node.js 22+)"
+      },
+      {
+        "command": "brew install --cask copilot-cli",
+        "description": "Install with Homebrew on macOS or Linux"
+      },
+      {
+        "command": "winget install GitHub.Copilot",
+        "description": "Install with WinGet on Windows"
+      },
+      {
+        "command": "curl -fsSL https://gh.io/copilot-install | bash",
+        "description": "Install with the script on macOS or Linux"
+      },
+      {
+        "command": "npm install -g @github/copilot@prerelease",
+        "description": "Install the prerelease channel"
+      },
+      {
+        "command": "gh copilot",
+        "description": "Install (on first run) and launch Copilot CLI through the GitHub CLI"
+      }
+    ],
+    "notes": [
+      "Requires an active GitHub Copilot subscription (or your own model provider); org admins can disable Copilot CLI",
+      "Prerelease variants: brew install --cask copilot-cli@prerelease, winget install GitHub.Copilot.Prerelease",
+      "Script options: PREFIX sets the install dir, VERSION pins a release, | sudo bash installs to /usr/local/bin",
+      "If ~/.npmrc has ignore-scripts=true, run npm_config_ignore_scripts=false npm install -g @github/copilot"
+    ],
+    "relatedCommands": [
+      "copilot-cli-login",
+      "copilot-cli-update",
+      "copilot-cli-start"
+    ]
+  },
+  {
+    "id": "copilot-cli-login",
+    "name": "copilot login",
+    "description": "Authenticate Copilot CLI with your GitHub account via OAuth or a token.",
+    "category": "Install & Setup",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--host HOST",
+        "description": "GitHub host URL (defaults to COPILOT_GH_HOST, then GH_HOST, then github.com)"
+      },
+      {
+        "flag": "--web-flow",
+        "description": "Force the browser-based flow"
+      },
+      {
+        "flag": "--device-code",
+        "description": "Force the OAuth device code flow"
+      },
+      {
+        "flag": "--with-token",
+        "description": "Read an auth token from stdin"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot login",
+        "description": "Sign in (browser flow locally, device code over SSH or in CI)"
+      },
+      {
+        "command": "copilot login --device-code",
+        "description": "Force the device code flow"
+      },
+      {
+        "command": "copilot login --host https://example.ghe.com",
+        "description": "Sign in to GitHub Enterprise Cloud with data residency"
+      },
+      {
+        "command": "copilot login --with-token < mytoken.txt",
+        "description": "Read a token from stdin instead of OAuth"
+      },
+      {
+        "command": "COPILOT_GITHUB_TOKEN=github_pat_... copilot",
+        "description": "Use a fine-grained PAT from the environment"
+      }
+    ],
+    "notes": [
+      "Token env vars are checked in order: COPILOT_GITHUB_TOKEN, GH_TOKEN, GITHUB_TOKEN",
+      "Fine-grained PATs need the Copilot Requests permission; classic ghp_ tokens are not supported",
+      "Tokens go to the system credential store, or a plain-text file under ~/.copilot/ if none exists",
+      "Inside a session use /login, /logout and /user [show|list|switch]"
+    ],
+    "relatedCommands": [
+      "copilot-cli-install",
+      "copilot-cli-prompt"
+    ]
+  },
+  {
+    "id": "copilot-cli-update",
+    "name": "copilot update",
+    "description": "Download and install the latest Copilot CLI version.",
+    "category": "Install & Setup",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "copilot update",
+        "description": "Update to the latest version"
+      },
+      {
+        "command": "copilot version",
+        "description": "Show the version and check for updates"
+      },
+      {
+        "command": "copilot --no-auto-update",
+        "description": "Start without auto-updating to a newer cached version"
+      }
+    ],
+    "notes": [
+      "In a session: /update (or /upgrade); /update prerelease or /update stable also saves the channel",
+      "/changelog shows release notes, e.g. /changelog last 3"
+    ],
+    "relatedCommands": [
+      "copilot-cli-install"
+    ]
+  },
+  {
+    "id": "copilot-cli-completion",
+    "name": "copilot completion",
+    "description": "Print a tab-completion script for bash, zsh or fish.",
+    "category": "Install & Setup",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "source <(copilot completion bash)",
+        "description": "Enable bash completion for the current shell"
+      },
+      {
+        "command": "copilot completion zsh > \"${fpath[1]}/_copilot\"",
+        "description": "Install zsh completion (restart the shell)"
+      },
+      {
+        "command": "copilot completion fish > ~/.config/fish/completions/copilot.fish",
+        "description": "Install fish completion"
+      }
+    ],
+    "notes": [
+      "Completion also covers copilot config keys and values"
+    ]
+  },
+  {
+    "id": "copilot-cli-gh-copilot-legacy",
+    "name": "gh copilot suggest / explain",
+    "description": "The retired gh-copilot extension commands; use the agentic copilot CLI instead.",
+    "category": "Install & Setup",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "copilot -p \"suggest a command to find files larger than 100MB\"",
+        "description": "Replacement for gh copilot suggest"
+      },
+      {
+        "command": "copilot -p \"explain: tar -xzvf archive.tar.gz -C /opt\"",
+        "description": "Replacement for gh copilot explain"
+      },
+      {
+        "command": "gh copilot",
+        "description": "Recent gh versions forward gh copilot to the new Copilot CLI, installing it on first run"
+      }
+    ],
+    "notes": [
+      "The gh-copilot extension stopped working on 2025-10-25 and its \"Copilot in the CLI\" enterprise policy was turned off"
+    ],
+    "relatedCommands": [
+      "copilot-cli-install",
+      "copilot-cli-prompt"
+    ],
+    "status": "deprecated"
+  },
+  {
+    "id": "copilot-cli-start",
+    "name": "copilot",
+    "description": "Start an interactive Copilot CLI session in the current directory.",
+    "category": "Sessions",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "-i, --interactive=PROMPT",
+        "description": "Start interactive and run this prompt"
+      },
+      {
+        "flag": "-C DIRECTORY",
+        "description": "Change the working directory before starting"
+      },
+      {
+        "flag": "--add-dir=PATH",
+        "description": "Allow file access to another directory (repeatable)"
+      },
+      {
+        "flag": "-w, --worktree[=NAME]",
+        "description": "Create or reuse a Git worktree and start in it"
+      },
+      {
+        "flag": "-n, --name=NAME",
+        "description": "Name the new session"
+      },
+      {
+        "flag": "--agent=AGENT",
+        "description": "Use a custom agent"
+      },
+      {
+        "flag": "--model=MODEL",
+        "description": "Model to use (auto lets Copilot choose)"
+      },
+      {
+        "flag": "--plan",
+        "description": "Start in plan mode"
+      },
+      {
+        "flag": "--autopilot",
+        "description": "Keep working until the task is complete"
+      },
+      {
+        "flag": "--experimental",
+        "description": "Enable experimental features"
+      },
+      {
+        "flag": "--no-custom-instructions",
+        "description": "Don't load AGENTS.md and related instruction files"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot",
+        "description": "Launch the interactive UI"
+      },
+      {
+        "command": "copilot -i \"Fix the failing tests in src/auth\"",
+        "description": "Start a session and run a first prompt"
+      },
+      {
+        "command": "copilot -C ~/code/api",
+        "description": "Change the working directory first"
+      },
+      {
+        "command": "copilot --add-dir ../shared-lib",
+        "description": "Allow access to an extra directory"
+      },
+      {
+        "command": "copilot -w fix-login-bug",
+        "description": "Start inside a new Git worktree"
+      },
+      {
+        "command": "copilot -n auth-refactor",
+        "description": "Name the session so --resume can find it"
+      }
+    ],
+    "notes": [
+      "Run copilot help for all options; help topics include config, commands, permissions and environment",
+      "Use /add-dir and /cwd inside a session to change directories"
+    ],
+    "relatedCommands": [
+      "copilot-cli-model",
+      "copilot-cli-resume",
+      "copilot-cli-prompt",
+      "copilot-cli-autopilot"
+    ]
+  },
+  {
+    "id": "copilot-cli-model",
+    "name": "copilot --model",
+    "description": "Choose the AI model and reasoning effort for a session or programmatic run.",
+    "category": "Sessions",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--model=MODEL",
+        "description": "Model ID, or auto"
+      },
+      {
+        "flag": "--effort=LEVEL, --reasoning-effort=LEVEL",
+        "description": "low, medium, high, xhigh or max"
+      },
+      {
+        "flag": "--context TIER",
+        "description": "Context window tier for tiered-pricing models: default or long_context"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot --model claude-sonnet-5.5",
+        "description": "Start with a specific model"
+      },
+      {
+        "command": "copilot --model auto",
+        "description": "Let Copilot pick a model automatically"
+      },
+      {
+        "command": "copilot --effort high -p \"find the race condition in worker.ts\"",
+        "description": "Raise reasoning effort for one run"
+      },
+      {
+        "command": "COPILOT_MODEL=gpt-5.4 copilot",
+        "description": "Set the model with an environment variable"
+      }
+    ],
+    "notes": [
+      "Switch mid-session with /model; /model --global saves the default for future sessions",
+      "An explicit --model overrides a custom agent's model unless the agent requires its own"
+    ],
+    "relatedCommands": [
+      "copilot-cli-slash-model",
+      "copilot-cli-start"
+    ]
+  },
+  {
+    "id": "copilot-cli-resume",
+    "name": "copilot --resume",
+    "description": "Resume a previous session from a picker, by ID or name, or continue the latest one.",
+    "category": "Sessions",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--continue",
+        "description": "Most recent session for the repo/branch, falling back to cwd, then global"
+      },
+      {
+        "flag": "-r, --resume[=VALUE]",
+        "description": "Picker, or a session ID, ID prefix or name"
+      },
+      {
+        "flag": "--session-id ID",
+        "description": "Exact session or task ID; no prefix or name matching"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot --continue",
+        "description": "Resume the most recent session for this repo and branch"
+      },
+      {
+        "command": "copilot --resume",
+        "description": "Pick a session from a list"
+      },
+      {
+        "command": "copilot --resume=auth-refactor",
+        "description": "Resume a session by name or ID prefix"
+      },
+      {
+        "command": "copilot --session-id 7f9f9a2e-1b3c-4c7a-9b0e-2d3f4a5b6c7d",
+        "description": "Resume an exact session ID (or create one with that UUID)"
+      }
+    ],
+    "notes": [
+      "--resume and --continue conflict with each other and with --worktree",
+      "In the picker: s cycles sort order, x deletes a session, Left/Right switches All, Local and Remote",
+      "Inside a session use /resume (alias /continue)"
+    ],
+    "relatedCommands": [
+      "copilot-cli-slash-resume",
+      "copilot-cli-start"
+    ]
+  },
+  {
+    "id": "copilot-cli-autopilot",
+    "name": "copilot --autopilot",
+    "description": "Let the agent keep working on a task until it is done instead of stopping after each step.",
+    "category": "Sessions",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--autopilot",
+        "description": "Enable autopilot continuation"
+      },
+      {
+        "flag": "--mode=MODE",
+        "description": "Initial mode: interactive, plan or autopilot"
+      },
+      {
+        "flag": "--max-autopilot-continues=COUNT",
+        "description": "Max automatic continuations outside an active objective (default 5)"
+      },
+      {
+        "flag": "--max-ai-credits=CREDITS",
+        "description": "Soft cap on AI credits per response"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot --autopilot -i \"Migrate the tests from Jest to Vitest\"",
+        "description": "Start an autopilot session with a task"
+      },
+      {
+        "command": "copilot --plan --mode autopilot",
+        "description": "Plan first, then continue into autopilot automatically"
+      },
+      {
+        "command": "/goal Refactor the auth module --max-ai-credits 5",
+        "description": "Inside a session: start autopilot with a credit cap"
+      }
+    ],
+    "notes": [
+      "Shift+Tab cycles standard, plan and autopilot modes during a session",
+      "--plan can't be combined with --autopilot; use --plan --mode autopilot instead",
+      "Combine with explicit tool permissions so autopilot isn't blocked by prompts"
+    ],
+    "relatedCommands": [
+      "copilot-cli-slash-plan",
+      "copilot-cli-allow-tool",
+      "copilot-cli-start"
+    ]
+  },
+  {
+    "id": "copilot-cli-prompt",
+    "name": "copilot -p",
+    "description": "Run a single prompt non-interactively and exit, for scripts and CI.",
+    "category": "Headless & Scripting",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "-p, --prompt=PROMPT",
+        "description": "Run the prompt and exit"
+      },
+      {
+        "flag": "-s, --silent",
+        "description": "Output only the agent response, no usage stats"
+      },
+      {
+        "flag": "--output-format=FORMAT",
+        "description": "text (default) or json (JSONL)"
+      },
+      {
+        "flag": "--no-ask-user",
+        "description": "Disable the ask_user tool so the agent never waits for input"
+      },
+      {
+        "flag": "--attachment PATH",
+        "description": "Attach a file or image to the prompt (repeatable)"
+      },
+      {
+        "flag": "--fleet",
+        "description": "Run the prompt with parallel subagents"
+      },
+      {
+        "flag": "--trust-folder",
+        "description": "Trust this folder's hooks and workspace MCP servers for this run only"
+      },
+      {
+        "flag": "--assisted-approval",
+        "description": "Let a safety review approve eligible permission requests"
+      },
+      {
+        "flag": "--share=PATH",
+        "description": "Export the transcript to Markdown after completion"
+      },
+      {
+        "flag": "--share-gist",
+        "description": "Publish the transcript as a secret gist"
+      },
+      {
+        "flag": "--secret-env-vars=VAR",
+        "description": "Redact an env var from shell and MCP environments"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot -p \"Summarize what src/auth/login.ts does in no more than 100 words\" -s",
+        "description": "Print only the answer"
+      },
+      {
+        "command": "echo \"Explain this file: ./complex.ts\" | copilot",
+        "description": "Pipe a prompt in"
+      },
+      {
+        "command": "copilot -p 'Write a commit message in plain text for the staged changes' -s --allow-tool='shell(git:*)'",
+        "description": "Let it run git without prompting"
+      },
+      {
+        "command": "copilot -p 'Fix all ESLint errors in this project' --allow-tool='write, shell(npm:*), shell(npx:*)' --no-ask-user",
+        "description": "Unattended fix with scoped permissions"
+      },
+      {
+        "command": "copilot -p \"Explain @src/app.js\" --output-format json",
+        "description": "Include a file with @ and emit JSONL"
+      },
+      {
+        "command": "copilot -p \"Run the test suite and summarize coverage\" --share ./session.md",
+        "description": "Save the transcript to Markdown afterwards"
+      }
+    ],
+    "notes": [
+      "Exits nonzero if interrupted (130 for Ctrl+C, 143 for SIGTERM) or if the final response is empty",
+      "Grant only the permissions the task needs with --allow-tool and --allow-url; with --assisted-approval, requests that still need a human are denied in unattended runs",
+      "Piped input is ignored when you also pass -p",
+      "Slash commands work in prompts, e.g. copilot -p '/review the changes on this branch compared to main' -s",
+      "In CI, authenticate with COPILOT_GITHUB_TOKEN set to a fine-grained PAT"
+    ],
+    "relatedCommands": [
+      "copilot-cli-allow-tool",
+      "copilot-cli-allow-all",
+      "copilot-cli-login"
+    ]
+  },
+  {
+    "id": "copilot-cli-allow-tool",
+    "name": "copilot --allow-tool",
+    "description": "Pre-approve or block specific tools, shell commands, paths and URLs.",
+    "category": "Permissions",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--allow-tool=TOOL",
+        "description": "Allow without prompting; quoted comma-separated list for several"
+      },
+      {
+        "flag": "--deny-tool=TOOL",
+        "description": "Never allow; deny always beats allow, even with --allow-all"
+      },
+      {
+        "flag": "--available-tools=TOOL",
+        "description": "Only these tools exist for the model"
+      },
+      {
+        "flag": "--excluded-tools=TOOL",
+        "description": "Remove these tools from the model"
+      },
+      {
+        "flag": "--allow-url=URL / --deny-url=URL",
+        "description": "Allow or block URLs and domains"
+      },
+      {
+        "flag": "--add-dir=PATH",
+        "description": "Allow file access to another directory"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot --allow-tool='shell(git:*)' --deny-tool='shell(git push)'",
+        "description": "Allow all git commands except git push"
+      },
+      {
+        "command": "copilot --allow-tool='write' --allow-tool='shell(npm:*)'",
+        "description": "Allow file writes and npm commands"
+      },
+      {
+        "command": "copilot --allow-tool='MyMCP(create_issue)'",
+        "description": "Allow one MCP server tool"
+      },
+      {
+        "command": "copilot --deny-tool='write(secret.txt)'",
+        "description": "Block writes to one file"
+      },
+      {
+        "command": "copilot --allow-url=github.com --add-dir ../shared",
+        "description": "Allow a domain and an extra directory"
+      }
+    ],
+    "notes": [
+      "Patterns: shell(cmd), shell(cmd:*), write, write(path), read(path), url(domain), memory, SERVER-NAME or SERVER-NAME(tool)",
+      "shell(git:*) matches git push and git pull but not gitea",
+      "/reset-allowed-tools clears approvals saved during the session"
+    ],
+    "relatedCommands": [
+      "copilot-cli-allow-all",
+      "copilot-cli-slash-permissions",
+      "copilot-cli-prompt"
+    ]
+  },
+  {
+    "id": "copilot-cli-allow-all",
+    "name": "copilot --allow-all",
+    "description": "Grant every tool, path and URL permission with no prompts (alias --yolo).",
+    "category": "Permissions",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--allow-all, --yolo",
+        "description": "Equivalent to --allow-all-tools --allow-all-paths --allow-all-urls"
+      },
+      {
+        "flag": "--allow-all-tools",
+        "description": "Run any tool without approval prompts (env COPILOT_ALLOW_ALL)"
+      },
+      {
+        "flag": "--allow-all-paths",
+        "description": "Disable file path verification"
+      },
+      {
+        "flag": "--allow-all-urls",
+        "description": "Allow all URLs without confirmation"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot --allow-all",
+        "description": "Interactive session with all permissions"
+      },
+      {
+        "command": "copilot --yolo -p \"Upgrade all dependencies and fix the build\"",
+        "description": "Unattended run in a disposable environment"
+      },
+      {
+        "command": "copilot --allow-all-tools --deny-tool='shell(rm:*)'",
+        "description": "Allow all tools except rm"
+      }
+    ],
+    "notes": [
+      "WARNING: Copilot can edit or delete files and run any command without asking; use only in a container, VM or throwaway checkout",
+      "Deny rules still apply; admins can block these options with permissions.disableBypassPermissionsMode",
+      "Safer middle ground: /permissions assisted lets a safety check approve low-risk requests"
+    ],
+    "relatedCommands": [
+      "copilot-cli-allow-tool",
+      "copilot-cli-slash-permissions",
+      "copilot-cli-sandbox"
+    ]
+  },
+  {
+    "id": "copilot-cli-sandbox",
+    "name": "copilot --sandbox",
+    "description": "Run shell commands inside the OS-level sandbox that restricts filesystem and network access.",
+    "category": "Permissions",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--sandbox",
+        "description": "Enable sandboxing for this session without changing settings"
+      },
+      {
+        "flag": "--no-sandbox",
+        "description": "Disable sandboxing for this session (ignored if policy enforces it)"
+      },
+      {
+        "flag": "/sandbox [config|status|policy|enable|disable]",
+        "description": "Manage the sandbox inside a session"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot --sandbox",
+        "description": "Enable the sandbox for this session only"
+      },
+      {
+        "command": "copilot --sandbox -p \"Run the test suite and summarize failures\"",
+        "description": "Sandboxed programmatic run"
+      },
+      {
+        "command": "/sandbox status",
+        "description": "Inside a session: show the effective restrictions"
+      }
+    ],
+    "notes": [
+      "copilot sandbox ca manages the sandbox proxy certificate authority outside a session"
+    ],
+    "relatedCommands": [
+      "copilot-cli-allow-all",
+      "copilot-cli-allow-tool"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-model",
+    "name": "/model",
+    "description": "Switch the model, reasoning effort or context window from inside a session.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--session, -s",
+        "description": "Change only this session (default)"
+      },
+      {
+        "flag": "--global",
+        "description": "Set the default for future sessions"
+      },
+      {
+        "flag": "--repo / --local",
+        "description": "Pin the default in repository settings"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/model",
+        "description": "Open the model picker"
+      },
+      {
+        "command": "/model claude-opus-5.5",
+        "description": "Switch this session to a specific model"
+      },
+      {
+        "command": "/model --global gpt-5.4",
+        "description": "Save a default model for future sessions"
+      }
+    ],
+    "notes": [
+      "Alias: /models"
+    ],
+    "relatedCommands": [
+      "copilot-cli-model"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-permissions",
+    "name": "/permissions",
+    "description": "Switch permission mode between default, assisted and allow-all, or reset approvals.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "/permissions show",
+        "description": "Show the current mode"
+      },
+      {
+        "command": "/permissions assisted",
+        "description": "Let a safety check auto-approve low-risk requests"
+      },
+      {
+        "command": "/yolo on",
+        "description": "Allow everything (alias of /permissions allow-all)"
+      },
+      {
+        "command": "/permissions reset",
+        "description": "Re-prompt for tools and paths approved this session"
+      }
+    ],
+    "notes": [
+      "WARNING: /allow-all and /yolo approve every tool, path and URL without asking",
+      "/reset-allowed-tools also returns the mode to manual and clears approvals saved for this location"
+    ],
+    "relatedCommands": [
+      "copilot-cli-allow-all",
+      "copilot-cli-allow-tool"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-review",
+    "name": "/review",
+    "description": "Run the code review agent on your changes; /security-review focuses on vulnerabilities.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "/review",
+        "description": "Review current changes"
+      },
+      {
+        "command": "/review focus on error handling in the API layer",
+        "description": "Review with a focus"
+      },
+      {
+        "command": "/security-review",
+        "description": "Prioritized security findings for local changes"
+      },
+      {
+        "command": "/diff",
+        "description": "Open diff mode to browse and comment on changes"
+      }
+    ],
+    "notes": [
+      "In diff mode: c comments on a line, b toggles unstaged vs branch diff, Enter submits comments, Esc exits",
+      "/rubber-duck asks a second agent for an opinion on plans, code and tests"
+    ],
+    "relatedCommands": [
+      "copilot-cli-slash-delegate"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-compact",
+    "name": "/compact",
+    "description": "Summarize the conversation to free context window space.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "/compact",
+        "description": "Compact the conversation"
+      },
+      {
+        "command": "/compact focus on the auth module",
+        "description": "Steer what the summary keeps"
+      },
+      {
+        "command": "/context",
+        "description": "Show context window token usage"
+      }
+    ],
+    "notes": [
+      "/usage shows session token totals per model"
+    ],
+    "relatedCommands": [
+      "copilot-cli-slash-resume"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-init",
+    "name": "/init",
+    "description": "Analyze the repo and create or update .github/copilot-instructions.md.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "/init",
+        "description": "Generate project instructions from inside a session"
+      },
+      {
+        "command": "copilot init",
+        "description": "Same thing from your shell"
+      },
+      {
+        "command": "/init suppress",
+        "description": "Hide the missing-instructions reminder for this repo"
+      }
+    ],
+    "notes": [
+      "If the file exists, Copilot suggests improvements you can accept or reject"
+    ],
+    "relatedCommands": [
+      "copilot-cli-instructions"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-resume",
+    "name": "/resume",
+    "description": "Switch to another session, start a new one, fork, rewind or rename.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "/resume",
+        "description": "Pick another session (alias /continue)"
+      },
+      {
+        "command": "/new",
+        "description": "Start a new conversation (aliases /clear, /reset)"
+      },
+      {
+        "command": "/fork try-redis-cache",
+        "description": "Fork the current session into a new named one"
+      },
+      {
+        "command": "/undo",
+        "description": "Roll the session back to an earlier turn, optionally restoring files (alias /rewind)"
+      },
+      {
+        "command": "/rename auth-refactor",
+        "description": "Rename the current session"
+      }
+    ],
+    "notes": [
+      "WARNING: a rewind can't be undone and later turns are removed; /fork first to keep a copy",
+      "/new worktree starts an empty session in a new Git worktree"
+    ],
+    "relatedCommands": [
+      "copilot-cli-resume",
+      "copilot-cli-slash-compact"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-plan",
+    "name": "/plan",
+    "description": "Have Copilot write an implementation plan before it changes code.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "/plan Add rate limiting to the public API",
+        "description": "Create a plan for a task"
+      },
+      {
+        "command": "/autopilot",
+        "description": "Start or refocus autopilot mode (alias /goal)"
+      }
+    ],
+    "notes": [
+      "Shift+Tab cycles standard, plan and autopilot modes"
+    ],
+    "relatedCommands": [
+      "copilot-cli-autopilot",
+      "copilot-cli-slash-fleet"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-fleet",
+    "name": "/fleet",
+    "description": "Split a task across parallel subagents to finish faster.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "/fleet Add unit tests for every module in src/utils",
+        "description": "Run parts of a task in parallel"
+      },
+      {
+        "command": "copilot --fleet -p \"Update all READMEs to the new install steps\"",
+        "description": "Fleet mode from the shell"
+      },
+      {
+        "command": "/tasks",
+        "description": "View and manage running subagents and shell tasks"
+      }
+    ],
+    "notes": [
+      "/agent lets you pick a custom agent; /subagents configures subagent models"
+    ],
+    "relatedCommands": [
+      "copilot-cli-slash-plan"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-delegate",
+    "name": "/delegate",
+    "description": "Hand the task to Copilot coding agent on GitHub, which opens a pull request.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "/delegate Add dark mode support to the settings page",
+        "description": "Delegate work as an AI-generated PR"
+      },
+      {
+        "command": "/pr create",
+        "description": "Open a pull request for the current branch"
+      }
+    ],
+    "notes": [
+      "/pr also supports view, fix, auto and automerge for the current branch"
+    ],
+    "relatedCommands": [
+      "copilot-cli-slash-review"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-more",
+    "name": "More slash commands",
+    "description": "Other built-in slash commands; type /help in a session for the full list.",
+    "category": "Slash Commands",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "/help",
+        "description": "Show help for interactive commands"
+      },
+      {
+        "flag": "/exit, /quit",
+        "description": "Close the current session"
+      },
+      {
+        "flag": "/cwd, /cd [PATH]",
+        "description": "Show or change the working directory"
+      },
+      {
+        "flag": "/add-dir PATH, /list-dirs",
+        "description": "Allow another directory, list allowed ones"
+      },
+      {
+        "flag": "/ask, /btw [QUESTION]",
+        "description": "Side question that isn't added to history"
+      },
+      {
+        "flag": "/agent",
+        "description": "Browse and select a custom agent"
+      },
+      {
+        "flag": "/skills",
+        "description": "Manage skills (list, info, add, remove, reload)"
+      },
+      {
+        "flag": "/instructions",
+        "description": "View and toggle custom instruction files"
+      },
+      {
+        "flag": "/env",
+        "description": "Show loaded instructions, MCP servers, skills, agents, hooks and plugins"
+      },
+      {
+        "flag": "/session [info|files|plan|checkpoints]",
+        "description": "Session details and management"
+      },
+      {
+        "flag": "/share [link|file|html|gist]",
+        "description": "Share or export the session (alias /export)"
+      },
+      {
+        "flag": "/copy",
+        "description": "Copy the last response"
+      },
+      {
+        "flag": "/usage",
+        "description": "Session usage and per-model token totals"
+      },
+      {
+        "flag": "/research TOPIC",
+        "description": "Deep research with GitHub search and web sources"
+      },
+      {
+        "flag": "/settings, /config",
+        "description": "Open the settings dashboard"
+      },
+      {
+        "flag": "/theme, /statusline, /vim",
+        "description": "Appearance and editing preferences"
+      },
+      {
+        "flag": "/terminal-setup",
+        "description": "Enable Shift+Enter / Ctrl+Enter multiline input"
+      },
+      {
+        "flag": "/ide",
+        "description": "Connect to an IDE workspace"
+      },
+      {
+        "flag": "/feedback",
+        "description": "Send feedback about the CLI"
+      },
+      {
+        "flag": "/after, /every",
+        "description": "Schedule one-off or recurring prompts (experimental mode only)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/help",
+        "description": "List all interactive commands"
+      },
+      {
+        "command": "/cwd ../other-repo",
+        "description": "Change the working directory"
+      },
+      {
+        "command": "/share file session ./session.md",
+        "description": "Export the session to a Markdown file"
+      }
+    ],
+    "relatedCommands": [
+      "copilot-cli-keyboard-shortcuts"
+    ]
+  },
+  {
+    "id": "copilot-cli-keyboard-shortcuts",
+    "name": "Keyboard shortcuts",
+    "description": "Input prefixes and key bindings in the interactive Copilot CLI.",
+    "category": "Keyboard Shortcuts",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "@ FILENAME",
+        "description": "Include a file's contents in context"
+      },
+      {
+        "flag": "# NUMBER",
+        "description": "Include a GitHub issue or pull request"
+      },
+      {
+        "flag": "! COMMAND",
+        "description": "Run a local shell command (not added to context); ! alone enters shell mode"
+      },
+      {
+        "flag": "$",
+        "description": "Lone $ hands the terminal to a real interactive shell until you exit"
+      },
+      {
+        "flag": "?",
+        "description": "Quick help on an empty prompt"
+      },
+      {
+        "flag": "Esc",
+        "description": "Cancel; press twice to interrupt the running turn"
+      },
+      {
+        "flag": "Ctrl+C",
+        "description": "Cancel or clear input; twice to exit"
+      },
+      {
+        "flag": "Ctrl+D",
+        "description": "Shut down"
+      },
+      {
+        "flag": "Shift+Tab",
+        "description": "Cycle standard, plan and autopilot modes"
+      },
+      {
+        "flag": "Ctrl+Q or Ctrl+Enter",
+        "description": "Queue a message while the agent is busy"
+      },
+      {
+        "flag": "Shift+Enter / Option+Enter / Alt+Enter",
+        "description": "Insert a newline"
+      },
+      {
+        "flag": "Ctrl+R",
+        "description": "Reverse search command history"
+      },
+      {
+        "flag": "Ctrl+G or Ctrl+X then e",
+        "description": "Edit the prompt in $EDITOR"
+      },
+      {
+        "flag": "Ctrl+X then /",
+        "description": "Run a slash command without losing the prompt you are typing"
+      },
+      {
+        "flag": "Ctrl+X then b",
+        "description": "Move the running task or shell command to the background"
+      },
+      {
+        "flag": "Ctrl+V / Alt+V",
+        "description": "Paste clipboard / clipboard image as an attachment"
+      },
+      {
+        "flag": "Ctrl+O / Ctrl+E",
+        "description": "Expand recent / all timeline items (empty prompt)"
+      },
+      {
+        "flag": "Ctrl+T",
+        "description": "Show or hide reasoning"
+      },
+      {
+        "flag": "Ctrl+F",
+        "description": "Search the timeline"
+      },
+      {
+        "flag": "Ctrl+L",
+        "description": "Clear the screen"
+      },
+      {
+        "flag": "Ctrl+Z",
+        "description": "Suspend to the background (Unix)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "Explain @src/server.ts and how it uses #123",
+        "description": "Mention a file with @ and an issue or PR with #"
+      },
+      {
+        "command": "!npm test",
+        "description": "Run a shell command without sending it to Copilot"
+      }
+    ],
+    "notes": [
+      "Run /terminal-setup if Shift+Enter doesn't insert a newline in your terminal",
+      "With an empty prompt, Up recalls the last queued or steering prompt; Ctrl+P walks history without that"
+    ],
+    "relatedCommands": [
+      "copilot-cli-slash-more"
+    ]
+  },
+  {
+    "id": "copilot-cli-instructions",
+    "name": "copilot-instructions.md",
+    "description": "Custom instruction files Copilot CLI loads automatically, including AGENTS.md.",
+    "category": "Config & Memory",
+    "technologyId": "copilot-cli",
+    "examples": [
+      {
+        "command": "copilot init",
+        "description": "Generate .github/copilot-instructions.md for this repo"
+      },
+      {
+        "command": "copilot instruction list",
+        "description": "List instruction sources found for the current directory"
+      },
+      {
+        "command": "mkdir -p ~/.copilot && $EDITOR ~/.copilot/copilot-instructions.md",
+        "description": "Create personal instructions for every repo"
+      }
+    ],
+    "notes": [
+      "Loaded and merged: .github/copilot-instructions.md, AGENTS.md, CLAUDE.md, GEMINI.md, .github/instructions/**/*.instructions.md and .claude/rules/**/*.md (Git root and cwd)",
+      "Personal files: ~/.copilot/copilot-instructions.md and ~/.copilot/instructions/**/*.instructions.md; add more dirs with COPILOT_CUSTOM_INSTRUCTIONS_DIRS",
+      "Instruction files support @path imports; toggle files in a session with /instructions",
+      "Start with --no-custom-instructions to skip them"
+    ],
+    "relatedCommands": [
+      "copilot-cli-slash-init",
+      "copilot-cli-config"
+    ]
+  },
+  {
+    "id": "copilot-cli-config",
+    "name": "copilot config",
+    "description": "Read or change settings in ~/.copilot/settings.json (or repo settings) from the shell.",
+    "category": "Config & Memory",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--list",
+        "description": "List settings"
+      },
+      {
+        "flag": "--json",
+        "description": "JSON output (with --list)"
+      },
+      {
+        "flag": "--rm",
+        "description": "Remove a key or one list item"
+      },
+      {
+        "flag": "--global",
+        "description": "User settings file (default)"
+      },
+      {
+        "flag": "--repo",
+        "description": "Repo .github/copilot/settings.json"
+      },
+      {
+        "flag": "--local",
+        "description": "Repo .github/copilot/settings.local.json"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot config --list",
+        "description": "List settings as key=value lines"
+      },
+      {
+        "command": "copilot config theme",
+        "description": "Print one setting"
+      },
+      {
+        "command": "copilot config footer.showQuota off",
+        "description": "Set a nested value"
+      },
+      {
+        "command": "copilot config allowedUrls github.com",
+        "description": "Append to a list setting"
+      },
+      {
+        "command": "copilot config --rm theme",
+        "description": "Remove a key"
+      },
+      {
+        "command": "copilot config --repo --list --json",
+        "description": "List repository settings as JSON"
+      }
+    ],
+    "notes": [
+      "Config lives in ~/.copilot (override with COPILOT_HOME): settings.json, mcp-config.json, permissions-config.json, agents/, skills/, hooks/",
+      "Interactive equivalent: /settings (alias /config)",
+      "Settings in the old config.json are ignored; that file now holds app state"
+    ],
+    "relatedCommands": [
+      "copilot-cli-instructions",
+      "copilot-cli-mcp-add"
+    ]
+  },
+  {
+    "id": "copilot-cli-mcp-add",
+    "name": "copilot mcp add",
+    "description": "Add a local (stdio) or remote (HTTP/SSE) MCP server to ~/.copilot/mcp-config.json.",
+    "category": "MCP",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--transport <stdio|http|sse>",
+        "description": "Transport type (default stdio)"
+      },
+      {
+        "flag": "-- <command> [args...]",
+        "description": "Command for a local server"
+      },
+      {
+        "flag": "--env KEY=VALUE",
+        "description": "Environment variable (repeatable)"
+      },
+      {
+        "flag": "--header \"HEADER: VALUE\"",
+        "description": "HTTP header for remote servers (repeatable)"
+      },
+      {
+        "flag": "--tools <tools>",
+        "description": "Tool filter: \"*\", a comma-separated list or \"\""
+      },
+      {
+        "flag": "--timeout <ms>",
+        "description": "Tool discovery and call timeout (default 30000)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot mcp add context7 -- npx -y @upstash/context7-mcp",
+        "description": "Add a local stdio server"
+      },
+      {
+        "command": "copilot mcp add --transport http figma https://mcp.figma.com/mcp",
+        "description": "Add a remote HTTP server"
+      },
+      {
+        "command": "copilot mcp add --transport http api https://mcp.example.com --header \"Authorization: Bearer $TOKEN\"",
+        "description": "Remote server with an auth header"
+      },
+      {
+        "command": "copilot --additional-mcp-config @extra-mcp.json",
+        "description": "Add servers for one session only"
+      }
+    ],
+    "notes": [
+      "Project servers in .mcp.json or .github/mcp.json take precedence over user-level ones with the same name",
+      "Config values support $VAR, ${VAR} and ${VAR:-default} expansion"
+    ],
+    "relatedCommands": [
+      "copilot-cli-mcp-list",
+      "copilot-cli-slash-mcp",
+      "copilot-cli-config"
+    ]
+  },
+  {
+    "id": "copilot-cli-mcp-list",
+    "name": "copilot mcp list",
+    "description": "List, inspect, enable, disable or remove configured MCP servers.",
+    "category": "MCP",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "--json",
+        "description": "JSON output for list and get"
+      },
+      {
+        "flag": "--show-secrets",
+        "description": "Show full env and header values (avoid in shared logs)"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot mcp list",
+        "description": "List servers grouped by source"
+      },
+      {
+        "command": "copilot mcp get context7 --json",
+        "description": "Show a server's config and tools"
+      },
+      {
+        "command": "copilot mcp disable context7",
+        "description": "Disable a server for future sessions"
+      },
+      {
+        "command": "copilot mcp remove context7",
+        "description": "Remove a user-level server"
+      },
+      {
+        "command": "copilot --disable-mcp-server=context7",
+        "description": "Disable a server for one session"
+      }
+    ],
+    "notes": [
+      "Workspace servers must be edited in their config files; remove only handles user-level servers",
+      "github-mcp-server is configured automatically when you are signed in; expose more of its tools with --enable-all-github-mcp-tools, or turn built-ins off with --disable-builtin-mcps"
+    ],
+    "relatedCommands": [
+      "copilot-cli-mcp-add",
+      "copilot-cli-slash-mcp"
+    ]
+  },
+  {
+    "id": "copilot-cli-slash-mcp",
+    "name": "/mcp",
+    "description": "Manage MCP servers from inside a session.",
+    "category": "MCP",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "list, show, add, edit, delete",
+        "description": "View and edit server definitions"
+      },
+      {
+        "flag": "enable, disable",
+        "description": "Toggle a server"
+      },
+      {
+        "flag": "auth, reload, search",
+        "description": "Authenticate, reload or search servers"
+      }
+    ],
+    "examples": [
+      {
+        "command": "/mcp",
+        "description": "Open the MCP server list"
+      },
+      {
+        "command": "/mcp show github-mcp-server",
+        "description": "Show the built-in GitHub server's tools and toggle it"
+      },
+      {
+        "command": "/mcp add",
+        "description": "Add a server with an interactive form"
+      },
+      {
+        "command": "/mcp auth figma",
+        "description": "Authenticate a server"
+      }
+    ],
+    "notes": [
+      "/mcp list can run while the agent is busy; other subcommands wait for the turn to finish"
+    ],
+    "relatedCommands": [
+      "copilot-cli-mcp-add",
+      "copilot-cli-mcp-list"
+    ]
+  },
+  {
+    "id": "copilot-cli-plugin",
+    "name": "copilot plugin",
+    "description": "Install, update and manage plugins and plugin marketplaces from the shell.",
+    "category": "Plugins & Skills",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "install SPEC (alias add)",
+        "description": "plugin@marketplace, OWNER/REPO, OWNER/REPO:PATH, Git URL or local path"
+      },
+      {
+        "flag": "uninstall NAME (aliases remove, rm)",
+        "description": "Remove a plugin"
+      },
+      {
+        "flag": "update NAME | --all",
+        "description": "Update one or all plugins"
+      },
+      {
+        "flag": "marketplace add|list|browse|update|remove",
+        "description": "Manage marketplaces"
+      },
+      {
+        "flag": "--plugin-dir=DIRECTORY",
+        "description": "copilot option: load a local plugin for this session"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot plugin list",
+        "description": "List installed plugins"
+      },
+      {
+        "command": "copilot plugin install owner/repo",
+        "description": "Install a plugin from a GitHub repository"
+      },
+      {
+        "command": "copilot plugin install my-plugin@my-marketplace",
+        "description": "Install from a registered marketplace"
+      },
+      {
+        "command": "copilot plugin update --all",
+        "description": "Update every installed plugin"
+      },
+      {
+        "command": "copilot plugin marketplace add owner/marketplace-repo",
+        "description": "Register a marketplace"
+      },
+      {
+        "command": "copilot plugin uninstall my-plugin",
+        "description": "Remove a plugin"
+      }
+    ],
+    "notes": [
+      "copilot plugins (plural) is a legacy alias",
+      "Inside a session use /plugin to open the plugins dashboard"
+    ],
+    "relatedCommands": [
+      "copilot-cli-skill",
+      "copilot-cli-mcp-add"
+    ]
+  },
+  {
+    "id": "copilot-cli-skill",
+    "name": "copilot skill",
+    "description": "Add, list, enable, disable or remove agent skills without opening a session.",
+    "category": "Plugins & Skills",
+    "technologyId": "copilot-cli",
+    "flags": [
+      {
+        "flag": "list [--json]",
+        "description": "List skills"
+      },
+      {
+        "flag": "add <source> [--project]",
+        "description": "Add from a file, URL or directory"
+      },
+      {
+        "flag": "remove <name-or-directory>",
+        "description": "Remove a skill or unregister a directory"
+      },
+      {
+        "flag": "enable / disable <name>",
+        "description": "Toggle a skill"
+      }
+    ],
+    "examples": [
+      {
+        "command": "copilot skill list",
+        "description": "List discovered skills"
+      },
+      {
+        "command": "copilot skill add ./my-skill/SKILL.md",
+        "description": "Install a skill for your user account"
+      },
+      {
+        "command": "copilot skill add --project ./my-skill/SKILL.md",
+        "description": "Install a skill for this repository only"
+      },
+      {
+        "command": "copilot skill disable my-skill",
+        "description": "Disable a skill"
+      }
+    ],
+    "notes": [
+      "Plugin-provided and built-in skills can't be removed; disable them instead",
+      "In a session: /skills list, /skills add, /skills reload"
+    ],
+    "relatedCommands": [
+      "copilot-cli-plugin"
+    ]
+  }
+]

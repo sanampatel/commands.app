@@ -12,6 +12,13 @@ interface TechIconProps {
 
 // Technology id -> tech-stack-icons name (https://www.tech-stack-icons.com).
 const iconMap: Record<string, IconName> = {
+  "claude-code": "claude",
+  "codex-cli": "openai",
+  "copilot-cli": "copilotgithub",
+  "cursor-cli": "cursor",
+  "gemini-cli": "gemini",
+  ollama: "ollama",
+  opencode: "opencode",
   aws: "aws",
   bun: "bunjs",
   docker: "docker",
