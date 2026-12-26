@@ -9,6 +9,13 @@ if (dsn) {
     tracesSampleRate: 0.1,
     // SDK v11 replaced `sendDefaultPii: false` with `dataCollection`: no IP/user data,
     // cookies or HTTP bodies are sent; headers and query params keep sensitive values filtered.
-    dataCollection: { userInfo: false, cookies: false, httpBodies: [] },
+    // Headers that can carry the client IP or user name (x-forwarded-for, x-real-ip,
+    // x-nf-client-connection-ip, ...) are blanked; User-Agent stays.
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+      httpBodies: [],
+    },
   });
 }
